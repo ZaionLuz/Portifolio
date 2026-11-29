@@ -1,10 +1,10 @@
 /* ZAION — original portfolio interface. Crimson surfaces / purple typography, in two tonal ranges. */
 :root{
- --bg:#19050E;--surface:#220714;--surface-2:#2B0B1B;--surface-3:#361224;--ink:#CBB0DA;--heading:#DFC8EC;--muted:#B79BC8;--muted-2:#AE92BF;--line:#55294A;--line-strong:#8A6296;
- --purple:#b045ff;--violet:#7523e0;--pink:#fa3dba;--crimson:#ff315f;--brand-gradient:linear-gradient(105deg,#DFC8EC 4%,#BF95D9 53%,#CFAEE2 100%);
- --accent:#C79BDD;--accent-bright:#DFC8EC;--accent-rgb:199,155,221;--button-ink:#2B0B1B;--terminal:#220714;--terminal-ink:#CBB0DA;--terminal-muted:#B79BC8;--success:#C79BDD;--error:#F0A0C4;--action-ink:#DFC8EC;
+ --bg:#19050E;--surface:#220714;--surface-2:#2B0B1B;--surface-3:#361224;--ink:#D3A7F2;--heading:#DDB9F7;--muted:#B58DDA;--muted-2:#AC84D2;--line:#55294A;--line-strong:#8A62A8;
+ --purple:#b045ff;--violet:#7523e0;--pink:#fa3dba;--crimson:#ff315f;--brand-gradient:linear-gradient(105deg,#DDB9F7 4%,#C08CEB 53%,#CFA0F0 100%);
+ --accent:#C48DF0;--accent-bright:#D7B0F6;--accent-rgb:196,141,240;--button-ink:#2B0B1B;--terminal:#220714;--terminal-ink:#D3A7F2;--terminal-muted:#B58DDA;--success:#C48DF0;--error:#F0A0C4;--action-ink:#DDB9F7;
  --primary-gradient:linear-gradient(115deg,#4A1636,#561A3F 48%,#4A1636);--primary-hover-gradient:linear-gradient(115deg,#561A3F,#611D47 48%,#561A3F);
- --profile-gradient:linear-gradient(145deg,#3A1029,#561A3F 56%,#4A1636);--action-bg:#4A1636;--action-hover:#561A3F;--photo-rgb:25,5,14;--photo-accent:#CBB0DA;
+ --profile-gradient:linear-gradient(145deg,#3A1029,#561A3F 56%,#4A1636);--action-bg:#4A1636;--action-hover:#561A3F;--photo-rgb:25,5,14;--photo-accent:#D3A7F2;
  --chart-1:#ff315f;--chart-2:#ff6d8f;--chart-3:#be2347;--chart-4:#e34765;--chart-5:#8d1936;--chart-6:#ff9ab0;--chart-7:#d35171;--chart-8:#ad3b58;
  --font:"Geist",Inter,Arial,sans-serif;--mono:"Geist Mono","SFMono-Regular",Consolas,monospace;--radius:22px;--small-radius:12px;--header-height:80px;--page-width:1240px;
  color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 22px);font-family:var(--font)
@@ -1016,3 +1016,15 @@ html.motion-reduced .portrait-halo{animation:none}
 .orb-caption{font-size:10px}
 @media(max-width:760px){.orb-tools-list>span{font-size:10px}.orb-learning>span{font-size:10px}.orb-kicker{font-size:7px}.orb-caption{font-size:9px}}
 @media(max-width:380px){.orb-tools-list>span{font-size:9px}.orb-learning>span{font-size:9px}.orb-kicker{font-size:6px}}
+
+/* GitHub dashboard: no frame or dividers; content lines up with the section heading */
+.github-dashboard{border:0;border-radius:0;background:transparent;overflow:visible}
+.github-dashboard .gh-head{padding-inline:0;border-bottom:0}
+.github-dashboard .gh-metrics{border-bottom:0}
+.github-dashboard .gh-metric{padding-inline:0 24px}
+.github-dashboard .gh-metric+.gh-metric{border-left:0}
+.github-dashboard .gh-chart{padding-inline:0 28px;border:0}
+.github-dashboard .gh-editor{padding-inline:28px 0}
+.github-dashboard .gh-notice{padding-inline:0;border-bottom:0;background:transparent}
+.github-dashboard .gh-results{padding-inline:0;border-top:0}
+@media(max-width:760px){.github-dashboard .gh-chart,.github-dashboard .gh-editor{padding-inline:0}}
