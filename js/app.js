@@ -292,9 +292,6 @@
     if (scrollFrame) return;
     scrollFrame = raf(function () {
       scrollFrame = 0;
-      var height = doc.documentElement.scrollHeight - global.innerHeight;
-      var progress = height > 0 ? Math.min(1, Math.max(0, global.scrollY / height)) : 0;
-      var line = $("#scroll-progress"); if (line) line.style.transform = "scaleX(" + progress + ")";
       chooseActiveSection();
       var header = $("#site-header"); if (header) header.classList.toggle("is-scrolled", global.scrollY > 24);
     });

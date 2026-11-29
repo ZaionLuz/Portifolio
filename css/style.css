@@ -85,8 +85,6 @@ html:not(.app-ready) [data-js-only]{display:none!important}
 .command-trigger kbd{font-size:9px;color:var(--muted)}
 .language-toggle{font-family:var(--mono);font-size:11px}
 .menu-open{display:none}
-.scroll-track{height:1px;position:absolute;inset:auto 0 -1px;overflow:hidden;pointer-events:none}
-#scroll-progress{width:100%;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;will-change:transform}
 html:not(.app-ready) .desktop-nav{background:none;border-color:transparent}
 html:not(.app-ready) .site-header{position:relative}
 html:not(.app-ready) #nav-pill{display:none}
@@ -1028,3 +1026,10 @@ html.motion-reduced .portrait-halo{animation:none}
 .github-dashboard .gh-notice{padding-inline:0;border-bottom:0;background:transparent}
 .github-dashboard .gh-results{padding-inline:0;border-top:0}
 @media(max-width:760px){.github-dashboard .gh-chart,.github-dashboard .gh-editor{padding-inline:0}}
+
+/* Contact: no section line, no form card frame, no row dividers, glow fades out before its edges */
+.contact-section{border-top:0}
+.contact-glow{background:radial-gradient(ellipse 24% 55% at 22% 75%,rgba(var(--accent-rgb),.06),transparent 100%)}
+.contact-line{border-bottom:0}
+.contact-form{background:transparent;border:0;border-radius:0;padding:0}
+.form-privacy{border-top:0;padding-top:0}
