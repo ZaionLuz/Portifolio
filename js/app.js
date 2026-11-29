@@ -77,7 +77,7 @@
     state.theme = choose(theme, ["dark", "light"], "dark");
     doc.documentElement.setAttribute("data-theme", state.theme);
     doc.documentElement.style.colorScheme = state.theme;
-    var meta = $('meta[name="theme-color"]'); if (meta) meta.content = state.theme === "dark" ? "#390d27" : "#e9a9c3";
+    var meta = $('meta[name="theme-color"]'); if (meta) meta.content = state.theme === "dark" ? "#19050E" : "#DF9FB8";
     themeButton();
   }
   function flushThemeStyles() {
@@ -101,7 +101,7 @@
     }
     themeAnimation = null; themeTransition = null;
   }
-  function toggleTheme(event) {
+  function toggleTheme() {
     var next = (themeTarget || state.theme) === "dark" ? "light" : "dark";
     explicitTheme = true; save(keys.theme, next);
     themeVersion += 1; var version = themeVersion;
@@ -118,10 +118,6 @@
     if (state.reduced || typeof doc.startViewTransition !== "function") {
       commit(); releaseTheme(version); return;
     }
-    var button = $("#theme-toggle"), rect = button ? button.getBoundingClientRect() : { left: global.innerWidth / 2, top: 20, width: 0, height: 0 };
-    var x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
-    var y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
-    var radius = Math.hypot(Math.max(x, global.innerWidth - x), Math.max(y, global.innerHeight - y));
     try {
       var transition = doc.startViewTransition(commit);
       themeTransition = transition;
@@ -139,8 +135,8 @@
         doc.documentElement.setAttribute("data-theme-transition", "revealing");
         try {
           var animation = doc.documentElement.animate(
-            { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radius + "px at " + x + "px " + y + "px)"] },
-            { duration: 460, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both", pseudoElement: "::view-transition-new(root)" }
+            { opacity: [0, 1] },
+            { duration: 400, easing: "ease-in-out", fill: "both", pseudoElement: "::view-transition-new(root)" }
           );
           themeAnimation = animation;
           animation.finished.then(function () { releaseTheme(version); }, function () { releaseTheme(version); });
