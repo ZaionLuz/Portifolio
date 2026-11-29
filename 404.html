@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+ <meta charset="UTF-8">
+ <script>(function(){document.write('<base href="'+(location.pathname.indexOf('/Portifolio/')===0?'/Portifolio/':'/')+'">');})();</script>
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#2C0B1C">
+ <meta name="color-scheme" content="dark light">
+ <meta name="robots" content="noindex">
+ <title>404 — Zaion Araújo</title>
+ <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="css/style.css">
+ <script>(function(){var t,l;try{t=localStorage.getItem('zaion.theme');l=localStorage.getItem('zaion.lang');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(l!=='en')l='pt';document.documentElement.dataset.lang=l;document.documentElement.lang=l==='en'?'en':'pt-BR';})();</script>
+ <style>
+  .nf{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,4vw,40px) clamp(24px,7vw,110px);position:relative;isolation:isolate}
+  .nf::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 18% 72%,rgba(var(--accent-rgb),.09),transparent 70%)}
+  .nf-brand{display:inline-block;font-size:30px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--accent)}
+  .nf-main{display:grid;align-content:center;justify-items:start;gap:clamp(14px,2.4vw,26px);padding-block:clamp(40px,8vw,90px)}
+  .nf-code{margin:0;font-size:clamp(7rem,28vw,20rem);font-weight:800;letter-spacing:-.07em;line-height:.8;background:var(--brand-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nf-title{margin:0;font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:650;letter-spacing:-.04em;line-height:1.1;color:var(--heading,var(--ink))}
+  .nf-text{margin:0;max-width:52ch;font-size:clamp(15px,1.6vw,18px);color:var(--muted)}
+  .nf-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .nf-trace{font:400 12px/1.6 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+  .nf-trace b{font-weight:500;color:var(--accent)}
+  .nf-foot{font:400 11px/1.6 var(--mono);color:var(--muted);letter-spacing:.04em}
+  @media (max-width:520px){.nf-actions .button{width:100%}}
+ </style>
+</head>
+<body>
+ <div class="nf">
+  <header><a class="nf-brand" href="./" aria-label="Zaion Araújo — início">Z</a></header>
+  <main class="nf-main" id="main">
+   <p class="eyebrow" data-t="eyebrow">ERRO 404 · PÁGINA NÃO ENCONTRADA</p>
+   <p class="nf-code" aria-hidden="true">404</p>
+   <h1 class="nf-title" data-t="title">Essa página não existe.</h1>
+   <p class="nf-text" data-t="text">O endereço pode ter mudado ou nunca ter existido. Volte ao início, veja os projetos ou me chame para conversar sobre sua ideia.</p>
+   <div class="nf-actions">
+    <a class="button button-primary" href="./" data-t="home">Voltar ao início</a>
+    <a class="button button-secondary" href="./#projects" data-t="projects">Ver projetos</a>
+    <a class="button button-secondary" href="https://wa.me/5588997173005" rel="noopener" data-t="whatsapp">Chamar no WhatsApp</a>
+   </div>
+   <p class="nf-trace" id="trace" aria-hidden="true"></p>
+  </main>
+  <footer class="nf-foot">Zaion</footer>
+ </div>
+ <script>
+ (function () {
+  var copy = {
+   pt: { eyebrow: 'ERRO 404 · PÁGINA NÃO ENCONTRADA', title: 'Essa página não existe.', text: 'O endereço pode ter mudado ou nunca ter existido. Volte ao início, veja os projetos ou me chame para conversar sobre sua ideia.', home: 'Voltar ao início', projects: 'Ver projetos', whatsapp: 'Chamar no WhatsApp', homeLabel: 'Zaion Araújo — início', docTitle: '404 — Zaion Araújo' },
+   en: { eyebrow: 'ERROR 404 · PAGE NOT FOUND', title: 'This page does not exist.', text: 'The address may have changed or never existed. Head back home, see the projects or message me to talk about your idea.', home: 'Back to home', projects: 'See projects', whatsapp: 'Message on WhatsApp', homeLabel: 'Zaion Araújo — home', docTitle: '404 — Zaion Araújo' }
+  };
+  var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'pt';
+  var dict = copy[lang];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { var v = dict[el.getAttribute('data-t')]; if (v) el.textContent = v; });
+  var brand = document.querySelector('.nf-brand'); if (brand) brand.setAttribute('aria-label', dict.homeLabel);
+  document.title = dict.docTitle;
+  var trace = document.getElementById('trace');
+  if (trace) {
+   var path = location.pathname + location.search;
+   try { path = decodeURIComponent(path); } catch (e) {}
+   if (path.length > 90) path = path.slice(0, 87) + '…';
+   var get = document.createElement('span'); get.textContent = 'GET ' + path + '  →  ';
+   var code = document.createElement('b'); code.textContent = '404 Not Found';
+   trace.appendChild(get); trace.appendChild(code);
+  }
+ })();
+ </script>
+</body>
+</html>

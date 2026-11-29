@@ -1,0 +1,16 @@
+{
+  "name": "Zaion Araújo — Desenvolvimento & Design",
+  "short_name": "Zaion",
+  "description": "Sites, identidades visuais e soluções digitais em Aracati, Ceará.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2C0B1C",
+  "theme_color": "#2C0B1C",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

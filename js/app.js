@@ -77,7 +77,7 @@
     state.theme = choose(theme, ["dark", "light"], "dark");
     doc.documentElement.setAttribute("data-theme", state.theme);
     doc.documentElement.style.colorScheme = state.theme;
-    var meta = $('meta[name="theme-color"]'); if (meta) meta.content = state.theme === "dark" ? "#19050E" : "#DF9FB8";
+    var meta = $('meta[name="theme-color"]'); if (meta) meta.content = state.theme === "dark" ? "#2C0B1C" : "#DF9FB8";
     themeButton();
   }
   function flushThemeStyles() {

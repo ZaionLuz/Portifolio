@@ -1,0 +1,85 @@
+import { test, expect } from '@playwright/test';
+
+const BASE = 'http://127.0.0.1:4173/Portifolio/';
+
+test('unknown pages return a real 404 with the custom page in Portuguese', async ({ page }) => {
+  const response = await page.goto(BASE + 'pagina-que-nao-existe');
+  expect(response.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Essa página não existe.');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('#trace')).toContainText('GET /Portifolio/pagina-que-nao-existe');
+  await expect(page.locator('#trace')).toContainText('404 Not Found');
+});
+
+test('404 page follows the saved language and theme, and its links lead home', async ({ page }) => {
+  await page.addInitScript(() => {
+    try { localStorage.setItem('zaion.lang', 'en'); localStorage.setItem('zaion.theme', 'light'); } catch (e) {}
+  });
+  await page.goto(BASE + 'nested/missing/path');
+  await expect(page.locator('h1')).toHaveText('This page does not exist.');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  // base href keeps assets and links working from nested missing paths
+  const styled = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(styled).not.toBe('rgba(0, 0, 0, 0)');
+  await page.getByRole('link', { name: 'Back to home' }).click();
+  await expect(page).toHaveURL(/\/Portifolio\/(\?.*)?$/);
+  await expect(page.locator('#hero-title')).toBeVisible();
+});
+
+test('404 page exposes a WhatsApp link and no unsafe content', async ({ page }) => {
+  await page.goto(BASE + 'xss%3Cscript%3Ealert(1)%3C/script%3E');
+  const link = page.getByRole('link', { name: /WhatsApp/ });
+  await expect(link).toHaveAttribute('href', 'https://wa.me/5588997173005');
+  expect(await page.locator('script', { hasText: 'alert(1)' }).count()).toBe(0);
+  await expect(page.locator('#trace')).toContainText('<script>');
+});
+
+test('robots.txt and sitemap.xml are served and point to the site', async ({ request }) => {
+  const robots = await request.get(BASE + 'robots.txt');
+  expect(robots.status()).toBe(200);
+  const robotsText = await robots.text();
+  expect(robotsText).toContain('User-agent: *');
+  expect(robotsText).toContain('Sitemap: https://zaionluz.github.io/Portifolio/sitemap.xml');
+  const sitemap = await request.get(BASE + 'sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  expect(sitemap.headers()['content-type']).toContain('xml');
+  expect(await sitemap.text()).toContain('<loc>https://zaionluz.github.io/Portifolio/</loc>');
+});
+
+test('web manifest is valid and every icon it lists exists', async ({ request, page }) => {
+  await page.goto(BASE);
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', 'site.webmanifest');
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', 'assets/apple-touch-icon.png');
+  const manifestResponse = await request.get(BASE + 'site.webmanifest');
+  expect(manifestResponse.status()).toBe(200);
+  const manifest = await manifestResponse.json();
+  expect(manifest.short_name).toBe('Zaion');
+  expect(manifest.icons.length).toBeGreaterThanOrEqual(3);
+  for (const icon of manifest.icons) {
+    const res = await request.get(BASE + icon.src);
+    expect(res.status(), icon.src).toBe(200);
+    expect(res.headers()['content-type']).toContain('image/png');
+  }
+});
+
+test('structured data parses and describes the person and the business', async ({ page }) => {
+  await page.goto(BASE);
+  const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const data = JSON.parse(raw);
+  const byType = Object.fromEntries(data['@graph'].map((node) => [node['@type'], node]));
+  expect(byType.Person.name).toBe('Zaion Araújo');
+  expect(byType.Person.address.addressLocality).toBe('Aracati');
+  expect(byType.ProfessionalService.name).toBe('ZAION Soluções Digitais');
+  expect(byType.WebSite.url).toBe('https://zaionluz.github.io/Portifolio/');
+});
+
+test('social tags are complete and the portfolio lists exactly the three curated projects', async ({ page }) => {
+  await page.goto(BASE);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /og-zaion\.jpg$/);
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
+  await expect(page.locator('[data-project-card]')).toHaveCount(3);
+  await expect(page.locator('body')).not.toContainText('Vértice');
+});

@@ -17,7 +17,7 @@ Portfólio estático da ZAION Soluções Digitais, em Aracati–CE. A interface 
 - Cópia do e-mail, preparação de mensagem no WhatsApp e resumo profissional imprimível em A4.
 - Conteúdo HTML legível sem JavaScript, animações pausadas quando fora da tela e respeito à preferência de movimento reduzido.
 
-Os trabalhos mantêm seus estágios: Helly Viagens é uma logo final, Maria Marta Andrade é um site publicado, Vértice Metal e Aurora Odontologia são demonstrações. As fichas não atribuem resultados comerciais ou vínculos não informados.
+Os trabalhos mantêm seus estágios: Helly Viagens é uma logo final, Maria Marta Andrade é um site publicado e SeuDente é uma demonstração interativa. As fichas não atribuem resultados comerciais ou vínculos não informados.
 
 A interface usa a paleta roxa, violeta, rosa e carmesim da Zaion. Os projetos aparecem sem caixas ou molduras opacas; as cores próprias das logos e das páginas apresentadas são mantidas. O rodapé mostra somente **Zaion**, sem ponto e sem o complemento comercial.
 
@@ -73,3 +73,5 @@ Os testes usam fixtures explicitamente sintéticas para respostas de API e inter
 ## Publicação
 
 Mantenha o GitHub Pages apontando para a raiz da branch `main`, conforme a configuração existente. O site não depende de Node.js ou Playwright em produção. Ao enviar alterações, o Pages publica os arquivos estáticos; o workflow `Portfolio browser checks` também executa a suíte. Não coloque tokens, credenciais ou dados privados nos scripts.
+
+O site inclui página 404 própria (`404.html`, bilíngue e no tema do portfólio), `robots.txt`, `sitemap.xml`, manifest com ícones de app e dados estruturados (JSON-LD) para buscadores.

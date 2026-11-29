@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zaionluz.github.io/Portifolio/sitemap.xml

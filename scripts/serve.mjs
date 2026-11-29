@@ -13,7 +13,7 @@ const mime = new Map([
   ['.json', 'application/json; charset=utf-8'], ['.png', 'image/png'],
   ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'], ['.webp', 'image/webp'],
   ['.svg', 'image/svg+xml'], ['.ico', 'image/x-icon'], ['.woff2', 'font/woff2'],
-  ['.woff', 'font/woff'], ['.txt', 'text/plain; charset=utf-8'], ['.pdf', 'application/pdf']
+  ['.woff', 'font/woff'], ['.txt', 'text/plain; charset=utf-8'], ['.xml', 'application/xml; charset=utf-8'], ['.webmanifest', 'application/manifest+json; charset=utf-8'], ['.pdf', 'application/pdf']
 ]);
 const withinRoot = (value) => value === root || value.startsWith(root + path.sep);
 const send = (res, status, text) => {
@@ -49,7 +49,19 @@ const server = createServer(async (req, res) => {
     });
     res.end(req.method === 'HEAD' ? undefined : body);
   } catch (error) {
-    send(res, error && error.code === 'ENOENT' ? 404 : 500, 'Not found');
+    if (error && error.code === 'ENOENT') {
+      // Mirrors GitHub Pages: unknown pages get 404.html with a 404 status.
+      if (!path.extname(relative) || path.extname(relative).toLowerCase() === '.html') {
+        try {
+          const page = await readFile(path.resolve(root, '404.html'));
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': page.length, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
+          res.end(req.method === 'HEAD' ? undefined : page);
+          return;
+        } catch { /* fall through to the plain response */ }
+      }
+      return send(res, 404, 'Not found');
+    }
+    send(res, 500, 'Not found');
   }
 });
 server.listen(port, '127.0.0.1', () => {
