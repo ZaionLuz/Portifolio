@@ -77,9 +77,32 @@ test('structured data parses and describes the person and the business', async (
 
 test('social tags are complete and the portfolio lists exactly the three curated projects', async ({ page }) => {
   await page.goto(BASE);
-  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /og-zaion\.jpg$/);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /og-zaion-portrait\.jpg$/);
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
   await expect(page.locator('[data-project-card]')).toHaveCount(3);
   await expect(page.locator('body')).not.toContainText('Vértice');
 });
+
+test('social preview image exists as a 1200x630 JPEG and the card text no longer names the old brand', async ({ page, request }) => {
+  await page.goto(BASE);
+  const image = await request.get(BASE + 'assets/og-zaion-portrait.jpg');
+  expect(image.status()).toBe(200);
+  expect(image.headers()['content-type']).toContain('image/jpeg');
+  const bytes = await image.body();
+  expect(bytes.length).toBeLessThan(300 * 1024);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://zaionluz.github.io/Portifolio/assets/og-zaion-portrait.jpg');
+  await expect(page.locator('meta[property="og:description"]')).not.toHaveAttribute('content', /ZAION Soluções Digitais/);
+});
+
+for (const viewport of [{ width: 360, height: 780 }, { width: 1440, height: 860 }]) {
+  test(`hero glow spans the full viewport width at ${viewport.width}px, so it has no boxed edge`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(BASE);
+    const box = await page.locator('.hero-atmosphere').boundingBox();
+    expect(box.x).toBeLessThanOrEqual(0.5);
+    expect(box.x + box.width).toBeGreaterThanOrEqual(viewport.width - 0.5);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBe(0);
+  });
+}

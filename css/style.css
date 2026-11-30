@@ -1033,3 +1033,6 @@ html.motion-reduced .portrait-halo{animation:none}
 .contact-line{border-bottom:0}
 .contact-form{background:transparent;border:0;border-radius:0;padding:0}
 .form-privacy{border-top:0;padding-top:0}
+
+/* Hero glow spans the full viewport width, so it never shows a boxed edge at the content margin */
+.hero-atmosphere{inset:-80px calc(50% - 50vw) -50px}

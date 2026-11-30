@@ -22,7 +22,7 @@
       "logo": "assets/zaion-logo-transparente.png",
       "originalLogo": "assets/zaion-logo-original.png",
       "favicon": "assets/favicon.svg",
-      "socialImage": "assets/og-zaion.jpg",
+      "socialImage": "assets/og-zaion-portrait.jpg",
       "photo": "assets/zaion-portrait.png"
     },
     "education": {
