@@ -1,18 +1,18 @@
 /* ZAION — original portfolio interface. Crimson surfaces / purple typography, in two tonal ranges. */
 :root{
- --bg:#2C0B1C;--surface:#361024;--surface-2:#411630;--surface-3:#4D1C3A;--ink:#D598F7;--heading:#E2A9FC;--muted:#BB85E4;--muted-2:#B07BDC;--line:#6E3560;--line-strong:#A068C8;
- --purple:#b045ff;--violet:#7523e0;--pink:#fa3dba;--crimson:#ff315f;--brand-gradient:linear-gradient(105deg,#E2A9FC 4%,#C57BF1 53%,#D290F8 100%);
- --accent:#C77DF2;--accent-bright:#DCA2FA;--accent-rgb:199,125,242;--button-ink:#2C0B1C;--terminal:#361024;--terminal-ink:#D598F7;--terminal-muted:#BB85E4;--success:#C77DF2;--error:#F0A0C4;--action-ink:#E2A9FC;
- --primary-gradient:linear-gradient(115deg,#5E1E45,#6A234E 48%,#5E1E45);--primary-hover-gradient:linear-gradient(115deg,#6A234E,#762956 48%,#6A234E);
- --profile-gradient:linear-gradient(145deg,#4A1636,#6A234E 56%,#5E1E45);--action-bg:#5E1E45;--action-hover:#6A234E;--photo-rgb:44,11,28;--photo-accent:#D598F7;
+ --bg:#3C1128;--surface:#471530;--surface-2:#551B3B;--surface-3:#632146;--ink:#C98FFF;--heading:#D8ADFF;--muted:#BA7EF1;--muted-2:#C490F4;--line:#86457A;--line-strong:#A874E0;
+ --purple:#b045ff;--violet:#7523e0;--pink:#fa3dba;--crimson:#ff315f;--brand-gradient:linear-gradient(105deg,#D8ADFF 4%,#AE63FF 53%,#C487FF 100%);
+ --accent:#BF7AFF;--accent-bright:#D3A3FF;--accent-rgb:191,122,255;--button-ink:#2A0A1A;--terminal:#471530;--terminal-ink:#C98FFF;--terminal-muted:#BA7EF1;--success:#BF7AFF;--error:#F0A0C4;--action-ink:#D8ADFF;
+ --primary-gradient:linear-gradient(115deg,#74295A,#843166 48%,#74295A);--primary-hover-gradient:linear-gradient(115deg,#843166,#933A72 48%,#843166);
+ --profile-gradient:linear-gradient(145deg,#5E2049,#843166 56%,#74295A);--action-bg:#74295A;--action-hover:#843166;--photo-rgb:60,17,40;--photo-accent:#C98FFF;
  --chart-1:#ff315f;--chart-2:#ff6d8f;--chart-3:#be2347;--chart-4:#e34765;--chart-5:#8d1936;--chart-6:#ff9ab0;--chart-7:#d35171;--chart-8:#ad3b58;
  --font:"Geist",Inter,Arial,sans-serif;--mono:"Geist Mono","SFMono-Regular",Consolas,monospace;--radius:22px;--small-radius:12px;--header-height:80px;--page-width:1240px;
  color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 22px);font-family:var(--font)
 }
 html[data-theme="light"]{
- --bg:#DF9FB8;--surface:#E6B0C8;--surface-2:#D496B4;--surface-3:#C98AAB;--ink:#461773;--heading:#461773;--muted:#4E2070;--muted-2:#4E2070;--line:#A9638F;--line-strong:#7B4684;
- --brand-gradient:linear-gradient(105deg,#461773 4%,#5E2A82 53%,#4F1C78 100%);--accent:#461773;--accent-bright:#4F1C78;--accent-rgb:70,23,115;--button-ink:#E6B0C8;--action-ink:#edc4ff;
- --terminal:#D496B4;--terminal-ink:#461773;--terminal-muted:#4E2070;--success:#461773;--error:#7F1649;
+ --bg:#E391AC;--surface:#EAA4BB;--surface-2:#E488A7;--surface-3:#E07FA0;--ink:#461773;--heading:#461773;--muted:#431A66;--muted-2:#431A66;--line:#B2577F;--line-strong:#7B4684;
+ --brand-gradient:linear-gradient(105deg,#461773 4%,#5E2A82 53%,#4F1C78 100%);--accent:#461773;--accent-bright:#4F1C78;--accent-rgb:70,23,115;--button-ink:#EAA4BB;--action-ink:#edc4ff;
+ --terminal:#E488A7;--terminal-ink:#461773;--terminal-muted:#431A66;--success:#461773;--error:#7F1649;
  --primary-gradient:linear-gradient(115deg,#642249,#722751 48%,#642249);--primary-hover-gradient:linear-gradient(115deg,#722751,#7c2a58 48%,#722751);
  --profile-gradient:linear-gradient(145deg,#551940,#722751 56%,#642249);--action-bg:#642249;--action-hover:#722751;--photo-rgb:57,13,39;--photo-accent:#e6b4ff;
  --chart-1:#b01649;--chart-2:#cd3f68;--chart-3:#9d2349;--chart-4:#d66b89;--chart-5:#7d1f3d;--chart-6:#b84d6d;--chart-7:#a13759;--chart-8:#db8da4;color-scheme:light
