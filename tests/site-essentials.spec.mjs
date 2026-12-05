@@ -71,7 +71,8 @@ test('structured data parses and describes the person and the business', async (
   const byType = Object.fromEntries(data['@graph'].map((node) => [node['@type'], node]));
   expect(byType.Person.name).toBe('Zaion Araújo');
   expect(byType.Person.address.addressLocality).toBe('Aracati');
-  expect(byType.ProfessionalService.name).toBe('ZAION Soluções Digitais');
+  expect(byType.ProfessionalService).toBeUndefined();
+  expect(byType.Person.jobTitle).toBe('Desenvolvedor e designer digital');
   expect(byType.WebSite.url).toBe('https://zaionluz.github.io/Portifolio/');
 });
 
