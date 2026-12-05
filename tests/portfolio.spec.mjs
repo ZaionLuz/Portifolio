@@ -4,14 +4,12 @@ const BASE = 'http://127.0.0.1:4173/Portifolio/';
 const errors = new WeakMap();
 const fixtures = [
   { name: '-PROJETO-LANDING-PAGE-PREMIUM-', language: 'TypeScript', stars: 0, date: '2026-10-28T03:40:28Z' },
-  { name: 'Portifolio', language: 'HTML', stars: 1, date: '2026-10-30T23:15:01Z' },
-  { name: 'Arquipelago-das-Feras', language: 'Luau', stars: 0, date: '2026-11-04T10:39:44Z' }
+  { name: 'Portifolio', language: 'HTML', stars: 1, date: '2026-10-30T23:15:01Z' }
 ];
 // Deliberately synthetic byte counts used only for the API success test, never portfolio data.
 const languageFixtures = {
   '-PROJETO-LANDING-PAGE-PREMIUM-': { TypeScript: 80, CSS: 20 },
-  Portifolio: { HTML: 50, CSS: 35, JavaScript: 15 },
-  'Arquipelago-das-Feras': { Luau: 100 }
+  Portifolio: { HTML: 50, CSS: 35, JavaScript: 15 }
 };
 async function installGitHub(page, mode = 'live') {
   const observed = { requests: [] };
@@ -310,12 +308,12 @@ test('GitHub queries filter real-shaped metadata, reject unsafe input and cache 
   const observed = await installGitHub(page);
   await ready(page);
   await expect(page.locator('.gh-source')).toHaveAttribute('data-source', 'live');
-  await expect(page.locator('.gh-table [data-gh-repo]')).toHaveCount(3);
+  await expect(page.locator('.gh-table [data-gh-repo]')).toHaveCount(2);
   await expect(page.locator('.gh-chart')).toContainText(/bytes/i);
-  await page.locator('[data-gh-query]').fill("SELECT name, language, stars FROM repos WHERE language = 'Luau'");
+  await page.locator('[data-gh-query]').fill("SELECT name, language, stars FROM repos WHERE language = 'HTML'");
   await page.locator('[data-gh-run]').click();
   await expect(page.locator('.gh-table [data-gh-repo]')).toHaveCount(1);
-  await expect(page.locator('.gh-table')).toContainText('Arquipelago-das-Feras');
+  await expect(page.locator('.gh-table')).toContainText('Portifolio');
   await page.locator('[data-gh-query]').fill('DROP TABLE repos');
   await page.locator('[data-gh-run]').click();
   await expect(page.locator('#gh-query-error')).toBeVisible();
@@ -331,7 +329,7 @@ test('GitHub outage keeps a marked verified snapshot instead of fake live data',
   await expect(page.locator('#github-dashboard')).toHaveAttribute('aria-busy', 'false');
   await expect(page.locator('.gh-source')).toHaveAttribute('data-source', 'snapshot');
   await expect(page.locator('.gh-status')).toContainText(/indisponível|limite/i);
-  await expect(page.locator('.gh-table [data-gh-repo]')).toHaveCount(3);
+  await expect(page.locator('.gh-table [data-gh-repo]')).toHaveCount(2);
   await expect(page.locator('.gh-chart')).toContainText(/linguagem principal/i);
 });
 test('a genuinely empty GitHub account is shown as empty, with no invented projects', async ({ page }) => {

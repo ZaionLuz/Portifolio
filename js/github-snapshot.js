@@ -32,20 +32,6 @@ window.ZaionGitHubSnapshot = {
       "languages": null,
       "fork": false,
       "archived": false
-    },
-    {
-      "name": "Arquipelago-das-Feras",
-      "full_name": "ZaionLuz/Arquipelago-das-Feras",
-      "description": "",
-      "language": "Luau",
-      "stars": 0,
-      "forks": 0,
-      "updated": "2026-11-04T10:39:44Z",
-      "pushed": "2026-11-05T23:48:42Z",
-      "url": "https://github.com/ZaionLuz/Arquipelago-das-Feras",
-      "languages": null,
-      "fork": false,
-      "archived": false
     }
   ]
 };

@@ -10,11 +10,11 @@
  color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 22px);font-family:var(--font)
 }
 html[data-theme="light"]{
- --bg:#F3E9E5;--surface:#FAF4F1;--surface-2:#E9D9D5;--surface-3:#DFCAC5;--ink:#49333A;--heading:#3A272E;--muted:#74636A;--muted-2:#85747B;--line:#DCC3BC;--line-strong:#B98E89;
- --brand-gradient:linear-gradient(105deg,#7D4B4F 4%,#9E6A66 50%,#7D4B4F 100%);--accent:#8A5A58;--accent-bright:#B98E89;--accent-rgb:138,90,88;--button-ink:#3A272E;--action-ink:#3A272E;
- --terminal:#E9D9D5;--terminal-ink:#6D4547;--terminal-muted:#74636A;--success:#6D4547;--error:#7A2A3A;
- --primary-gradient:linear-gradient(115deg,#C9A39D,#D7B8B0 50%,#C9A39D);--primary-hover-gradient:linear-gradient(115deg,#D7B8B0,#E2C6BF 50%,#D7B8B0);
- --profile-gradient:linear-gradient(145deg,#53003A,#610019 56%,#3C0056);--action-bg:#D7B8B0;--action-hover:#C9A39D;--photo-rgb:17,11,18;--photo-accent:#D7B8B0;
+ --bg:#E9D9D5;--section-alt:#E3CFCC;--surface:#F1E3E0;--surface-2:#E3CFCC;--surface-3:#D7B8B0;--ink:#49333A;--heading:#49333A;--muted:#6E5D64;--muted-2:#75656B;--line:#D2B3AC;--line-strong:#B98E89;
+ --brand-gradient:linear-gradient(105deg,#7D4F4D 4%,#A06F6A 50%,#7D4F4D 100%);--accent:#7D4F4D;--accent-bright:#B98E89;--accent-rgb:125,79,77;--button-ink:#2E1E24;--action-ink:#2E1E24;
+ --terminal:#E3CFCC;--terminal-ink:#6D4547;--terminal-muted:#6E5D64;--success:#6D4547;--error:#7A2A3A;
+ --primary-gradient:linear-gradient(115deg,#B98E89,#C9A39D 50%,#B98E89);--primary-hover-gradient:linear-gradient(115deg,#C9A39D,#D7B8B0 50%,#C9A39D);
+ --profile-gradient:linear-gradient(145deg,#53003A,#610019 56%,#3C0056);--action-bg:#B98E89;--action-hover:#C9A39D;--photo-rgb:17,11,18;--photo-accent:#B98E89;
  --chart-1:#6D4547;--chart-2:#B98E89;--chart-3:#53003A;--chart-4:#A8736F;--chart-5:#7D4B4F;--chart-6:#C9A39D;--chart-7:#610019;--chart-8:#9E6A66;color-scheme:light
 }
 *{box-sizing:border-box}
@@ -218,8 +218,8 @@ html:not(.app-ready) #nav-pill{display:none}
 .project-card[data-project-card="helly"] .project-media img{width:auto;height:100%;max-width:100%;aspect-ratio:1;border-radius:50%;padding:0;object-fit:contain}
 .project-card[data-project-card="marta"] .project-media{background:transparent}
 .project-card:hover .project-media img{transform:none;opacity:.96}
-.project-number{position:absolute;top:17px;left:18px;font:500 9px/1.4 var(--mono);color:#1F1A20;padding:7px 10px;background:rgba(252,250,251,.82);border-radius:6px;border:1px solid rgba(31,26,32,.12)}
-.project-media-action{position:absolute;right:17px;bottom:17px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:rgba(252,250,251,.9);color:#1F1A20;border:1px solid rgba(31,26,32,.1);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.project-number{position:absolute;top:17px;left:18px;font:500 9px/1.4 var(--mono);color:#1F1A20;padding:7px 10px;background:rgba(241,227,224,.82);border-radius:6px;border:1px solid rgba(31,26,32,.12)}
+.project-media-action{position:absolute;right:17px;bottom:17px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:rgba(241,227,224,.9);color:#1F1A20;border:1px solid rgba(31,26,32,.1);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .project-card:hover .project-media-action,.project-card:focus-within .project-media-action{opacity:1;transform:translateY(0)}
 .project-media-action .icon{width:16px;height:16px}
 .project-copy{padding:25px 0 20px}
@@ -1037,3 +1037,5 @@ html.motion-reduced .portrait-halo{animation:none}
 /* Hero glow spans the full viewport width, so it never shows a boxed edge at the content margin */
 .hero-atmosphere{inset:-80px calc(50% - 50vw) -50px}
 html[data-theme="light"] .identity-back,html[data-theme="light"] .identity-back .eyebrow,html[data-theme="light"] .identity-profile-grid small{color:#FBEFF6}
+html[data-theme="light"] #about,html[data-theme="light"] #stack,html[data-theme="light"] #services{background:var(--section-alt);box-shadow:0 0 0 100vmax var(--section-alt);clip-path:inset(0 -100vmax)}
+html[data-theme="light"] #contact{background:#E0CAC6;box-shadow:0 0 0 100vmax #E0CAC6;clip-path:inset(0 -100vmax)}
