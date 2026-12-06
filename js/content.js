@@ -98,7 +98,7 @@
       "tech": [],
       "study": {
         "pt": {
-          "intro": "Emblema final da marca Helly Viagens, um serviço de transporte e viagens. Este é um trabalho de identidade visual, e não um site ou sistema.",
+          "intro": "Emblema final da marca Helly Viagens, serviço de transporte e viagens, desenvolvido para um cliente real. Este é um trabalho de identidade visual, e não um site ou sistema.",
           "overview": [
             "Um selo circular em preto e dourado que reúne o nome da marca, a frente de um carro e uma estrada em perspectiva. O emblema existe em duas versões: sobre fundo preto e sem fundo, esta última pensada para aplicação em outras superfícies."
           ],
@@ -110,7 +110,7 @@
           ]
         },
         "en": {
-          "intro": "The final emblem for Helly Viagens, a transport and travel service. This is a visual identity piece, not a website or software system.",
+          "intro": "The final emblem for Helly Viagens, a transport and travel service, created for a real client. This is a visual identity piece, not a website or software system.",
           "overview": [
             "A circular black-and-gold seal that brings together the brand name, the front of a car and a road in perspective. The emblem exists in two versions: on a black background and with a transparent background, the latter meant for use on other surfaces."
           ],
@@ -223,7 +223,7 @@
       ],
       "study": {
         "pt": {
-          "intro": "Site de uma página para o consultório da Dra. Maria Marta Andrade, em Aracati (CE). Está publicado em pages.dev e o repositório registra evolução entre 27 de outubro e 5 de dezembro de 2026.",
+          "intro": "Site de uma página desenvolvido para o consultório da Dra. Maria Marta Andrade, em Aracati (CE), como trabalho para uma cliente real. Está publicado em pages.dev e o repositório registra evolução entre 27 de outubro e 5 de dezembro de 2026.",
           "overview": [
             "É uma aplicação estática, sem backend, formulário, analytics ou cookies de rastreamento. O visitante encontra o consultório, os tratamentos, o endereço, os horários e dois telefones, e pode chamar o consultório pelo WhatsApp com uma mensagem já preenchida."
           ],
@@ -247,7 +247,7 @@
           "challenges": [
             {
               "t": "Informações ainda não confirmadas",
-              "d": "O código foi preparado para não exibir o que não foi verificado: o registro profissional (CRO) só aparece quando preenchido, os dados estruturados (Schema.org) só são ativados com um endereço final definido e o botão de WhatsApp muda de comportamento conforme o canal esteja confirmado. No estado atual, telefones e WhatsApp estão confirmados; CRO e endereço final seguem vazios."
+              "d": "O código foi preparado para não exibir o que não foi verificado: o registro profissional (CRO) só aparece quando preenchido, os dados estruturados (Schema.org) só são ativados com um endereço final definido e o botão de WhatsApp muda de comportamento conforme o canal esteja confirmado."
             },
             {
               "t": "Persuadir sem exagerar",
@@ -255,11 +255,11 @@
             }
           ],
           "result": [
-            "Site publicado e acessível em consultorio-odontologico-marta-andrade.pages.dev. Não há dados de tráfego ou de agendamentos que permitam medir resultado, e a própria revisão do repositório registra que não é possível concluir desempenho comercial. Pendências abertas no código: CRO e endereço final (canonical)."
+            "Site publicado e acessível em consultorio-odontologico-marta-andrade.pages.dev. Não há dados de tráfego ou de agendamentos que permitam medir resultado, e a própria revisão do repositório registra que não é possível concluir desempenho comercial."
           ]
         },
         "en": {
-          "intro": "A one-page website for Dr. Maria Marta Andrade’s dental practice in Aracati, Ceará. It is published on pages.dev, and the repository shows work between 27 October and 5 December 2026.",
+          "intro": "A one-page website built for Dr. Maria Marta Andrade’s dental practice in Aracati, Ceará, as work for a real client. It is published on pages.dev, and the repository shows work between 27 October and 5 December 2026.",
           "overview": [
             "It is a static application with no backend, form, analytics or tracking cookies. Visitors find the practice, its treatments, address, opening hours and two phone numbers, and can message the practice on WhatsApp with a pre-filled text."
           ],
@@ -283,7 +283,7 @@
           "challenges": [
             {
               "t": "Details not yet confirmed",
-              "d": "The code is set up not to show anything unverified: the professional registration (CRO) only appears once filled in, structured data (Schema.org) is only enabled when a final address is set, and the WhatsApp button changes behavior depending on whether the channel is confirmed. Today the phones and WhatsApp are confirmed; the CRO and final address remain empty."
+              "d": "The code is set up not to show anything unverified: the professional registration (CRO) only appears once filled in, structured data (Schema.org) is only enabled when a final address is set, and the WhatsApp button changes behavior depending on whether the channel is confirmed."
             },
             {
               "t": "Persuading without overselling",
@@ -291,7 +291,7 @@
             }
           ],
           "result": [
-            "The site is published at consultorio-odontologico-marta-andrade.pages.dev. There is no traffic or booking data to measure results, and the repository’s own review notes that commercial performance cannot be concluded. Open items in the code: CRO and final canonical address."
+            "The site is published at consultorio-odontologico-marta-andrade.pages.dev. There is no traffic or booking data to measure results, and the repository’s own review notes that commercial performance cannot be concluded."
           ]
         }
       }
