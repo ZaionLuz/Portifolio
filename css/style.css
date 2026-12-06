@@ -10,12 +10,12 @@
  color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 22px);font-family:var(--font)
 }
 html[data-theme="light"]{
- --bg:#E9D9D5;--section-alt:#E3CFCC;--surface:#F1E3E0;--surface-2:#E3CFCC;--surface-3:#D7B8B0;--ink:#49333A;--heading:#49333A;--muted:#6E5D64;--muted-2:#75656B;--line:#D2B3AC;--line-strong:#B98E89;
- --brand-gradient:linear-gradient(105deg,#7D4F4D 4%,#A06F6A 50%,#7D4F4D 100%);--accent:#7D4F4D;--accent-bright:#B98E89;--accent-rgb:125,79,77;--button-ink:#2E1E24;--action-ink:#2E1E24;
- --terminal:#E3CFCC;--terminal-ink:#6D4547;--terminal-muted:#6E5D64;--success:#6D4547;--error:#7A2A3A;
- --primary-gradient:linear-gradient(115deg,#B98E89,#C9A39D 50%,#B98E89);--primary-hover-gradient:linear-gradient(115deg,#C9A39D,#D7B8B0 50%,#C9A39D);
- --profile-gradient:linear-gradient(145deg,#53003A,#610019 56%,#3C0056);--action-bg:#B98E89;--action-hover:#C9A39D;--photo-rgb:17,11,18;--photo-accent:#B98E89;
- --chart-1:#6D4547;--chart-2:#B98E89;--chart-3:#53003A;--chart-4:#A8736F;--chart-5:#7D4B4F;--chart-6:#C9A39D;--chart-7:#610019;--chart-8:#9E6A66;color-scheme:light
+ --bg:#E8C5B9;--section-alt:#E1BCAF;--surface:#FAF7FC;--surface-2:#E4D3F0;--surface-3:#D9C3EA;--ink:#493653;--heading:#493653;--muted:#5F4B6C;--muted-2:#6B5779;--line:#D0AFE5;--line-strong:#B784D1;
+ --brand-gradient:linear-gradient(105deg,#5E3377 4%,#8456A3 50%,#5E3377 100%);--accent:#6E4189;--accent-bright:#B784D1;--accent-rgb:152,101,181;--button-ink:#FDFBFE;--action-ink:#FDFBFE;
+ --terminal:#E4D3F0;--terminal-ink:#5E3377;--terminal-muted:#5F4B6C;--success:#5E3377;--error:#9B2C4F;
+ --primary-gradient:linear-gradient(115deg,#8A57AA,#9865B5 55%,#9865B5);--primary-hover-gradient:linear-gradient(115deg,#7D4C9C,#85529F 55%,#85529F);
+ --profile-gradient:linear-gradient(145deg,#493653,#6E4189 56%,#3A2745);--action-bg:#9865B5;--action-hover:#85529F;--photo-rgb:17,11,18;--photo-accent:#B784D1;
+ --chart-1:#493653;--chart-2:#9865B5;--chart-3:#6E4189;--chart-4:#B784D1;--chart-5:#806B8C;--chart-6:#8A5A9E;--chart-7:#5E3377;--chart-8:#C79AD9;color-scheme:light
 }
 *{box-sizing:border-box}
 html{overflow-x:clip}
@@ -218,8 +218,8 @@ html:not(.app-ready) #nav-pill{display:none}
 .project-card[data-project-card="helly"] .project-media img{width:auto;height:100%;max-width:100%;aspect-ratio:1;border-radius:50%;padding:0;object-fit:contain}
 .project-card[data-project-card="marta"] .project-media{background:transparent}
 .project-card:hover .project-media img{transform:none;opacity:.96}
-.project-number{position:absolute;top:17px;left:18px;font:500 9px/1.4 var(--mono);color:#1F1A20;padding:7px 10px;background:rgba(241,227,224,.82);border-radius:6px;border:1px solid rgba(31,26,32,.12)}
-.project-media-action{position:absolute;right:17px;bottom:17px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:rgba(241,227,224,.9);color:#1F1A20;border:1px solid rgba(31,26,32,.1);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.project-number{position:absolute;top:17px;left:18px;font:500 9px/1.4 var(--mono);color:#1F1A20;padding:7px 10px;background:rgba(252,250,251,.82);border-radius:6px;border:1px solid rgba(31,26,32,.12)}
+.project-media-action{position:absolute;right:17px;bottom:17px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:rgba(252,250,251,.9);color:#1F1A20;border:1px solid rgba(31,26,32,.1);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .project-card:hover .project-media-action,.project-card:focus-within .project-media-action{opacity:1;transform:translateY(0)}
 .project-media-action .icon{width:16px;height:16px}
 .project-copy{padding:25px 0 20px}
@@ -305,7 +305,7 @@ html:not(.app-ready) #nav-pill{display:none}
 .gh-query{display:block;width:100%;min-height:124px;resize:vertical;border:1px solid var(--line-strong);background:var(--terminal);color:var(--terminal-ink);border-radius:10px;font:400 11px/1.8 var(--mono);padding:17px;tab-size:2;caret-color:var(--accent)}
 .gh-query:focus-visible{outline-color:var(--accent-bright);outline-offset:3px}
 .gh-query::placeholder{color:var(--terminal-muted)}
-.gh-run{justify-self:start;background:var(--action-bg);border-color:var(--action-bg);color:var(--action-ink)}
+.gh-run{margin-top:16px;justify-self:start;background:var(--action-bg);border-color:var(--action-bg);color:var(--action-ink)}
 .gh-run:hover{background:var(--action-hover);border-color:var(--action-hover)}
 .gh-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .gh-preset,.gh-chip{font:400 9px/1.4 var(--mono);min-height:30px;padding:6px 9px;background:transparent;border-color:var(--line)}
@@ -1038,7 +1038,7 @@ html.motion-reduced .portrait-halo{animation:none}
 .hero-atmosphere{inset:-80px calc(50% - 50vw) -50px}
 html[data-theme="light"] .identity-back,html[data-theme="light"] .identity-back .eyebrow,html[data-theme="light"] .identity-profile-grid small{color:#FBEFF6}
 html[data-theme="light"] #about,html[data-theme="light"] #stack,html[data-theme="light"] #services{background:var(--section-alt);box-shadow:0 0 0 100vmax var(--section-alt);clip-path:inset(0 -100vmax)}
-html[data-theme="light"] #contact{background:#E0CAC6;box-shadow:0 0 0 100vmax #E0CAC6;clip-path:inset(0 -100vmax)}
+html[data-theme="light"] #contact{background:#DEB6A9;box-shadow:0 0 0 100vmax #DEB6A9;clip-path:inset(0 -100vmax)}
 /* Estudos de caso dos projetos */
 .project-dialog:has(.is-study){width:min(980px,calc(100vw - 32px))}
 .project-detail-grid.is-study{grid-template-columns:1fr}
@@ -1064,3 +1064,4 @@ html[data-theme="light"] #contact{background:#E0CAC6;box-shadow:0 0 0 100vmax #E
 .case-links{display:flex;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid var(--line)}
 @media (max-width:700px){.case-block{grid-template-columns:1fr;gap:10px;padding:22px 0}.case-tech li{grid-template-columns:1fr}.project-dialog:has(.is-study){width:calc(100vw - 16px)}}
 .project-dialog-panel>.dialog-head{box-shadow:0 -48px 0 var(--surface)}
+html[data-theme="light"] .project-number,html[data-theme="light"] .project-media-action{background:rgba(250,247,252,.9);border-color:rgba(73,54,83,.14)}
