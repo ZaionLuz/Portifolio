@@ -343,7 +343,7 @@
   function updateCards() {
     $$("[data-project-card]").forEach(function (card) {
       var p = projectData(card.getAttribute("data-project-card")); if (!p) return;
-      setText($("[data-project-title]",card), p.title); setText($("[data-project-summary]",card), p.summary[state.lang]); setText($("[data-project-status]",card), p.status[state.lang]);
+      setText($("[data-project-title]",card), p.title); setText($("[data-project-summary]",card), (p.card||p.summary)[state.lang]); setText($("[data-project-status]",card), p.status[state.lang]);
       var tags = $("[data-project-tags]",card); if (tags) tags.innerHTML = p.tags[state.lang].map(function (tag) { return "<span>" + escapeHTML(tag) + "</span>"; }).join("");
       var image = $("img",card); if (image) image.alt = p.imageAlt[state.lang];
       $$("[data-project-open]", card).forEach(function (a) { a.setAttribute("aria-label", t("projects.open") + ": " + p.title); a.setAttribute("aria-haspopup", "dialog"); });
@@ -352,20 +352,37 @@
     var select = $("#contact-service");
     if (select) Array.from(select.options).forEach(function (option) { var s = data.services.find(function (item) { return item.id === option.value; }); if (s) option.textContent = s.request[state.lang]; else option.textContent = t(option.value === "other" ? "form.service.other" : "form.service.placeholder"); });
   }
+
+  function studyHTML(p) {
+    var S = p.study && p.study[state.lang]; if (!S) return "";
+    var titles = { overview: L("Visão geral","Overview"), context: L("Contexto e objetivo","Context and goal"), visual: L("Conceito e direção visual","Concept and visual direction"), build: L("Desenvolvimento e implementação","Development and implementation"), features: L("Funcionalidades","Features"), challenges: L("Desafios e soluções","Challenges and solutions"), result: L("Resultado e status","Result and status") };
+    var n = 0, html = '<div class="case-study"><p class="case-intro">' + escapeHTML(S.intro) + '</p>';
+    ["overview","context","visual","build","features","challenges","result"].forEach(function (key) {
+      var v = S[key]; if (!v || !v.length) return; n += 1;
+      var body = key === "features" ? '<ul class="case-list">' + v.map(function (x) { return "<li>" + escapeHTML(x) + "</li>"; }).join("") + "</ul>"
+        : key === "challenges" ? v.map(function (x) { return '<div class="case-challenge"><h4>' + escapeHTML(x.t) + "</h4><p>" + escapeHTML(x.d) + "</p></div>"; }).join("")
+        : v.map(function (x) { return "<p>" + escapeHTML(x) + "</p>"; }).join("");
+      html += '<section class="case-block"><h3><span>' + (n < 10 ? "0" : "") + n + "</span>" + escapeHTML(titles[key]) + "</h3><div>" + body + "</div></section>";
+    });
+    if (p.tech && p.tech.length) { n += 1; html += '<section class="case-block"><h3><span>' + (n < 10 ? "0" : "") + n + "</span>" + escapeHTML(L("Tecnologias utilizadas","Technologies used")) + '</h3><div><ul class="case-tech">' + p.tech.map(function (x) { return "<li><strong>" + escapeHTML(x.n) + "</strong><span>" + escapeHTML(x.r[state.lang]) + "</span></li>"; }).join("") + "</ul></div></section>"; }
+    var links = p.links || {};
+    if (links.site || links.repo) html += '<div class="case-links">' + (links.site ? '<a class="button button-secondary" data-project-visit href="' + escapeHTML(links.site) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(L(p.statusCode === "demo" ? "Explorar demo" : "Visitar site", p.statusCode === "demo" ? "Explore demo" : "Visit website")) + " ↗</a>" : "") + (links.repo ? '<a class="button button-ghost" href="' + escapeHTML(links.repo) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(L("Ver repositório","View repository")) + " ↗</a>" : "") + "</div>";
+    return html + "</div>";
+  }
   function renderProject() {
     var p = projectData(state.project), root = $("#project-detail-content");
     if (!p || !root) return;
     setText($("#project-dialog-title"), p.title);
     var previewLabel = L("Prévia visual", "Visual preview"), imageLabel = L("Abrir imagem original", "Open original image");
     root.innerHTML =
-      '<div class="project-detail-grid"><div class="project-preview' + (state.zoomed ? ' is-zoomed' : '') + '"><img src="' + escapeHTML(p.image) + '" alt="' + escapeHTML(p.imageAlt[state.lang]) + '" width="1000" height="700"></div>' +
-      '<div class="project-detail-copy"><span class="status-badge">' + escapeHTML(p.status[state.lang]) + '</span><p class="project-lead">' + escapeHTML(p.summary[state.lang]) + '</p>' +
+      '<div class="project-detail-grid' + (p.study ? ' is-study' : '') + '"><div class="project-preview' + (state.zoomed ? ' is-zoomed' : '') + '"><img src="' + escapeHTML(p.image) + '" alt="' + escapeHTML(p.imageAlt[state.lang]) + '" width="1000" height="700"></div>' +
+      '<div class="project-detail-copy"><span class="status-badge">' + escapeHTML(p.status[state.lang]) + '</span>' + (p.study ? '' : '<p class="project-lead">' + escapeHTML(p.summary[state.lang]) + '</p>') +
       '<div class="detail-tabs" role="tablist" aria-label="' + escapeHTML(t("projects.details")) + '">' +
-      ['about','scope','preview'].map(function (id, i) { var names=[t("projects.details"),t("projects.deliverables"),previewLabel]; return '<button type="button" role="tab" id="project-tab-' + id + '" data-detail-tab="' + id + '" aria-controls="project-panel-' + id + '" aria-selected="' + (state.projectTab === id) + '" tabindex="' + (state.projectTab === id ? '0' : '-1') + '">' + escapeHTML(names[i]) + '</button>'; }).join('') + '</div>' +
-      '<div class="detail-panel" id="project-panel-about" role="tabpanel" aria-labelledby="project-tab-about"' + (state.projectTab !== 'about' ? ' hidden' : '') + '><p>' + escapeHTML(p.detail[state.lang]) + '</p></div>' +
+      ['about','scope','preview'].map(function (id, i) { var names=[p.study ? L("Estudo de caso","Case study") : t("projects.details"),t("projects.deliverables"),previewLabel]; return '<button type="button" role="tab" id="project-tab-' + id + '" data-detail-tab="' + id + '" aria-controls="project-panel-' + id + '" aria-selected="' + (state.projectTab === id) + '" tabindex="' + (state.projectTab === id ? '0' : '-1') + '">' + escapeHTML(names[i]) + '</button>'; }).join('') + '</div>' +
+      '<div class="detail-panel" id="project-panel-about" role="tabpanel" aria-labelledby="project-tab-about"' + (state.projectTab !== 'about' ? ' hidden' : '') + '>' + (p.study ? studyHTML(p) : '<p>' + escapeHTML(p.detail[state.lang]) + '</p>') + '</div>' +
       '<div class="detail-panel" id="project-panel-scope" role="tabpanel" aria-labelledby="project-tab-scope"' + (state.projectTab !== 'scope' ? ' hidden' : '') + '><ul>' + p.deliverables[state.lang].map(function (line) { return '<li>' + escapeHTML(line) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="detail-panel" id="project-panel-preview" role="tabpanel" aria-labelledby="project-tab-preview"' + (state.projectTab !== 'preview' ? ' hidden' : '') + '><p>' + escapeHTML(L('Explore a imagem do trabalho. Propostas e demonstrações mantêm o status indicado na ficha.', 'Explore the project image. Proposals and demonstrations retain the status shown in this record.')) + '</p><div class="preview-actions"><button type="button" class="button button-small button-ghost" data-preview-zoom aria-pressed="' + state.zoomed + '">' + escapeHTML(state.zoomed ? L('Ajustar imagem','Fit image') : L('Ampliar imagem','Zoom image')) + '</button><a class="text-link" href="' + escapeHTML(p.image) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(imageLabel) + ' ↗</a></div></div>' +
-      (p.url && /^https:\/\//.test(p.url) ? '<a class="button button-secondary" data-project-visit href="' + escapeHTML(p.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(L(p.statusCode === 'demo' ? 'Explorar demo' : 'Visitar site', p.statusCode === 'demo' ? 'Explore demo' : 'Visit website')) + ' ↗</a>' : '') +
+      (!p.study && p.url && /^https:\/\//.test(p.url) ? '<a class="button button-secondary" data-project-visit href="' + escapeHTML(p.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(L(p.statusCode === 'demo' ? 'Explorar demo' : 'Visitar site', p.statusCode === 'demo' ? 'Explore demo' : 'Visit website')) + ' ↗</a>' : '') +
       '<button type="button" class="button button-primary" data-project-inquire="' + escapeHTML(p.id) + '">' + escapeHTML(t('projects.cta')) + ' ↗</button></div></div>';
   }
   function openProject(id, trigger) {

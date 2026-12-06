@@ -65,13 +65,13 @@
       "tags": {
         "pt": [
           "Identidade visual",
-          "Transporte",
-          "Logo final"
+          "Logo",
+          "Preto e dourado"
         ],
         "en": [
           "Visual identity",
-          "Transport",
-          "Final logo"
+          "Logo",
+          "Black and gold"
         ]
       },
       "deliverables": {
@@ -85,6 +85,42 @@
           "Black and gold composition",
           "Transparent-background version"
         ]
+      },
+      "card": {
+        "pt": "Identidade visual para um serviço de transporte e viagens: um emblema circular em preto e dourado, com a frente de um carro sobre uma estrada em perspectiva e o nome da marca em maiúsculas serifadas. A logo conta com versão sem fundo para uso sobre outras superfícies.",
+        "en": "Visual identity for a transport and travel service: a circular black-and-gold emblem with the front of a car on a road in perspective and the brand name in serif capitals. The logo has a transparent-background version for use on other surfaces."
+      },
+      "category": {
+        "pt": "Identidade visual",
+        "en": "Visual identity"
+      },
+      "links": {},
+      "tech": [],
+      "study": {
+        "pt": {
+          "intro": "Emblema final da marca Helly Viagens, um serviço de transporte e viagens. Este é um trabalho de identidade visual, e não um site ou sistema.",
+          "overview": [
+            "Um selo circular em preto e dourado que reúne o nome da marca, a frente de um carro e uma estrada em perspectiva. O emblema existe em duas versões: sobre fundo preto e sem fundo, esta última pensada para aplicação em outras superfícies."
+          ],
+          "visual": [
+            "A composição se organiza em anéis concêntricos. O nome HELLY acompanha a curva superior e VIAGENS a inferior, em maiúsculas serifadas. No centro, o carro visto de frente, desenhado com linhas finas e brilhos dourados, aparece sobre uma estrada que converge para um ponto de fuga, sugerindo trajeto e destino. Limitar a paleta a preto e dourado metálico dá aparência de selo e mantém a marca reconhecível com poucos elementos. O número de contato fica na base, entre duas linhas."
+          ],
+          "result": [
+            "Logo final, com versão sobre fundo preto e versão sem fundo. Não há registro, neste portfólio, de aplicações em materiais ou de resultados de uso."
+          ]
+        },
+        "en": {
+          "intro": "The final emblem for Helly Viagens, a transport and travel service. This is a visual identity piece, not a website or software system.",
+          "overview": [
+            "A circular black-and-gold seal that brings together the brand name, the front of a car and a road in perspective. The emblem exists in two versions: on a black background and with a transparent background, the latter meant for use on other surfaces."
+          ],
+          "visual": [
+            "The composition is built on concentric rings. HELLY follows the upper curve and VIAGENS the lower one, in serif capitals. At the center, the car seen from the front, drawn with thin lines and gold highlights, sits on a road that converges to a vanishing point, suggesting a route and a destination. Limiting the palette to black and metallic gold gives the look of a seal and keeps the brand recognizable with few elements. The contact number sits at the base, between two lines."
+          ],
+          "result": [
+            "Final logo, with a black-background version and a transparent-background version. This portfolio holds no record of applications on materials or of usage results."
+          ]
+        }
       }
     },
     {
@@ -111,14 +147,16 @@
       },
       "tags": {
         "pt": [
-          "Site institucional",
-          "Odontologia",
-          "Aracati, CE"
+          "React",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS"
         ],
         "en": [
-          "Practice website",
-          "Dentistry",
-          "Aracati, Ceará"
+          "React",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS"
         ]
       },
       "deliverables": {
@@ -133,7 +171,130 @@
           "WhatsApp contact access"
         ]
       },
-      "url": "https://consultorio-odontologico-marta-andrade.pages.dev/"
+      "url": "https://consultorio-odontologico-marta-andrade.pages.dev/",
+      "card": {
+        "pt": "Site institucional de uma cirurgiã-dentista de Aracati, construído em React e TypeScript. Reúne apresentação do consultório, seis tratamentos descritos sem promessas, perguntas frequentes, endereço com rota e contato por WhatsApp, em uma identidade de vinho e champagne derivada da logo da clínica.",
+        "en": "Institutional website for a dentist in Aracati, Brazil, built with React and TypeScript. It presents the practice, six treatments described without promises, an FAQ, the address with directions and WhatsApp contact, in a wine-and-champagne identity drawn from the clinic’s logo."
+      },
+      "category": {
+        "pt": "Site institucional",
+        "en": "Institutional website"
+      },
+      "links": {
+        "site": "https://consultorio-odontologico-marta-andrade.pages.dev/",
+        "repo": "https://github.com/ZaionLuz/-PROJETO-LANDING-PAGE-PREMIUM-"
+      },
+      "tech": [
+        {
+          "n": "React 19",
+          "r": {
+            "pt": "Interface em componentes, estado do menu, da janela de contato e das animações de entrada.",
+            "en": "Component-based interface, with state for the menu, the contact dialog and entrance animations."
+          }
+        },
+        {
+          "n": "TypeScript",
+          "r": {
+            "pt": "Tipagem do código e dos dados do consultório.",
+            "en": "Typing for the code and the practice data."
+          }
+        },
+        {
+          "n": "Vite 6",
+          "r": {
+            "pt": "Servidor de desenvolvimento e build da aplicação estática.",
+            "en": "Development server and build for the static app."
+          }
+        },
+        {
+          "n": "CSS e Tailwind CSS 4",
+          "r": {
+            "pt": "Estilos próprios em CSS; o Tailwind está instalado e importado na folha de estilos.",
+            "en": "Custom CSS styles; Tailwind is installed and imported in the stylesheet."
+          }
+        },
+        {
+          "n": "Lucide",
+          "r": {
+            "pt": "Ícones da interface.",
+            "en": "Interface icons."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Site de uma página para o consultório da Dra. Maria Marta Andrade, em Aracati (CE). Está publicado em pages.dev e o repositório registra evolução entre 27 de outubro e 5 de dezembro de 2026.",
+          "overview": [
+            "É uma aplicação estática, sem backend, formulário, analytics ou cookies de rastreamento. O visitante encontra o consultório, os tratamentos, o endereço, os horários e dois telefones, e pode chamar o consultório pelo WhatsApp com uma mensagem já preenchida."
+          ],
+          "context": [
+            "O objetivo é apresentar o consultório e levar o visitante ao contato, sem recorrer a recursos que não podem ser comprovados. Por isso os tratamentos são descritos sem promessas, com a indicação sempre condicionada à avaliação individual, e a página não tem depoimentos, fotos de pacientes, números de atendimentos nem apelos de urgência. O público é quem procura atendimento odontológico em Aracati e quer saber o que é oferecido, onde fica e como marcar."
+          ],
+          "visual": [
+            "A paleta (vinho #69313e, rosé #85414f e champagne #e8b9a7) parte da logo do consultório, e a composição do primeiro bloco, com círculos em torno do logotipo, retoma as curvas da marca. Os títulos usam serifa (Georgia) com trechos em itálico para ênfase; o texto corrido usa Arial, o que evita carregar fontes externas. A hierarquia é direta: uma ação principal (agendar), um link secundário para os tratamentos e seções numeradas que organizam a leitura."
+          ],
+          "build": [
+            "Construído com React 19, TypeScript e Vite, com estilos em CSS próprio e ícones da biblioteca Lucide. Os dados do consultório (nome, endereço, horários, telefones, logo e WhatsApp) ficam em um único arquivo, clinic.ts, e os seis tratamentos em uma lista. Assim, atualizar uma informação não exige mexer nos componentes."
+          ],
+          "features": [
+            "Menu responsivo com link para pular ao conteúdo, fechamento por Escape e atributos ARIA.",
+            "Botão de agendamento que abre o WhatsApp com mensagem pré-preenchida; se o canal não estiver confirmado, abre uma janela com o telefone.",
+            "Seis cartões de tratamentos e um FAQ de cinco perguntas, usando o elemento nativo details.",
+            "Seção de localização com endereço, horários, dois telefones e link para o Google Maps, aberto apenas quando o visitante clica.",
+            "Animações de entrada por IntersectionObserver, com regra própria para prefers-reduced-motion.",
+            "Layout ajustado em três pontos de quebra: 1000 px, 700 px e telas acima de 1450 px."
+          ],
+          "challenges": [
+            {
+              "t": "Informações ainda não confirmadas",
+              "d": "O código foi preparado para não exibir o que não foi verificado: o registro profissional (CRO) só aparece quando preenchido, os dados estruturados (Schema.org) só são ativados com um endereço final definido e o botão de WhatsApp muda de comportamento conforme o canal esteja confirmado. No estado atual, telefones e WhatsApp estão confirmados; CRO e endereço final seguem vazios."
+            },
+            {
+              "t": "Persuadir sem exagerar",
+              "d": "Uma revisão estrutural registrada no repositório (CONVERSION-REVIEW.md) orientou as decisões de contato: uma ação principal, contato repetido depois das informações e nenhuma prova social, número ou urgência inventados."
+            }
+          ],
+          "result": [
+            "Site publicado e acessível em consultorio-odontologico-marta-andrade.pages.dev. Não há dados de tráfego ou de agendamentos que permitam medir resultado, e a própria revisão do repositório registra que não é possível concluir desempenho comercial. Pendências abertas no código: CRO e endereço final (canonical)."
+          ]
+        },
+        "en": {
+          "intro": "A one-page website for Dr. Maria Marta Andrade’s dental practice in Aracati, Ceará. It is published on pages.dev, and the repository shows work between 27 October and 5 December 2026.",
+          "overview": [
+            "It is a static application with no backend, form, analytics or tracking cookies. Visitors find the practice, its treatments, address, opening hours and two phone numbers, and can message the practice on WhatsApp with a pre-filled text."
+          ],
+          "context": [
+            "The goal is to introduce the practice and lead visitors to get in touch, without relying on claims that cannot be verified. Treatments are therefore described without promises and always subject to an individual assessment, and the page has no testimonials, patient photos, appointment numbers or urgency tactics. The audience is anyone in Aracati looking for dental care who wants to know what is offered, where the practice is and how to book."
+          ],
+          "visual": [
+            "The palette (wine #69313e, rosé #85414f and champagne #e8b9a7) starts from the practice’s logo, and the opening composition, with circles around the logotype, echoes the brand’s curves. Headings use a serif (Georgia) with italic phrases for emphasis; body text uses Arial, which avoids loading external fonts. The hierarchy is plain: one main action (book), a secondary link to the treatments, and numbered sections that structure the reading."
+          ],
+          "build": [
+            "Built with React 19, TypeScript and Vite, with custom CSS and icons from the Lucide library. The practice data (name, address, hours, phones, logo and WhatsApp) lives in a single file, clinic.ts, and the six treatments in one list, so updating information does not require touching the components."
+          ],
+          "features": [
+            "Responsive menu with a skip-to-content link, Escape to close and ARIA attributes.",
+            "A booking button that opens WhatsApp with a pre-filled message; if the channel is not confirmed it opens a dialog with the phone number.",
+            "Six treatment cards and a five-question FAQ built on the native details element.",
+            "A location section with address, hours, two phone numbers and a Google Maps link that only opens when the visitor clicks.",
+            "Entrance animations through IntersectionObserver, with a dedicated prefers-reduced-motion rule.",
+            "Layout adjusted at three breakpoints: 1000 px, 700 px and screens above 1450 px."
+          ],
+          "challenges": [
+            {
+              "t": "Details not yet confirmed",
+              "d": "The code is set up not to show anything unverified: the professional registration (CRO) only appears once filled in, structured data (Schema.org) is only enabled when a final address is set, and the WhatsApp button changes behavior depending on whether the channel is confirmed. Today the phones and WhatsApp are confirmed; the CRO and final address remain empty."
+            },
+            {
+              "t": "Persuading without overselling",
+              "d": "A structural review kept in the repository (CONVERSION-REVIEW.md) guided the contact decisions: one main action, contact repeated after the information, and no invented social proof, numbers or urgency."
+            }
+          ],
+          "result": [
+            "The site is published at consultorio-odontologico-marta-andrade.pages.dev. There is no traffic or booking data to measure results, and the repository’s own review notes that commercial performance cannot be concluded. Open items in the code: CRO and final canonical address."
+          ]
+        }
+      }
     },
     {
       "id": "seudente",
@@ -159,14 +320,16 @@
       },
       "tags": {
         "pt": [
-          "Landing page",
-          "Dois temas",
-          "Demo interativa"
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Playwright"
         ],
         "en": [
-          "Landing page",
-          "Dual theme",
-          "Interactive demo"
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Playwright"
         ]
       },
       "deliverables": {
@@ -181,7 +344,146 @@
           "Treatments, FAQ and demo appointment flow"
         ]
       },
-      "url": "https://zaionluz.github.io/Landing_Demo/"
+      "url": "https://zaionluz.github.io/Landing_Demo/",
+      "card": {
+        "pt": "Demonstração de landing page odontológica para uma marca conceitual, sem vínculo com clínica real. Tem dois temas azuis com troca persistente, tratamentos em janelas acessíveis, FAQ, jornada do paciente e agendamento simulado que não envia dados. Feita em HTML, CSS e JavaScript puros, com testes automatizados no navegador.",
+        "en": "Dental landing page demo for a conceptual brand with no link to a real clinic. It has two blue themes with a persistent switch, treatments in accessible dialogs, an FAQ, a patient journey and a simulated booking that sends no data. Built in plain HTML, CSS and JavaScript, with automated browser tests."
+      },
+      "category": {
+        "pt": "Landing page",
+        "en": "Landing page"
+      },
+      "links": {
+        "site": "https://zaionluz.github.io/Landing_Demo/",
+        "repo": "https://github.com/ZaionLuz/Landing_Demo"
+      },
+      "tech": [
+        {
+          "n": "HTML, CSS e JavaScript",
+          "r": {
+            "pt": "Toda a página, sem framework e sem etapa de build.",
+            "en": "The whole page, with no framework and no build step."
+          }
+        },
+        {
+          "n": "SVG",
+          "r": {
+            "pt": "Ilustração original do dente e favicon.",
+            "en": "Original tooth illustration and favicon."
+          }
+        },
+        {
+          "n": "Playwright 1.65",
+          "r": {
+            "pt": "Testes automatizados em navegador real.",
+            "en": "Automated tests in a real browser."
+          }
+        },
+        {
+          "n": "GitHub Actions e Pages",
+          "r": {
+            "pt": "Execução dos testes a cada push e publicação da demo.",
+            "en": "Runs the tests on every push and publishes the demo."
+          }
+        },
+        {
+          "n": "Instrument Serif e Manrope",
+          "r": {
+            "pt": "Tipografia, com fontes alternativas locais.",
+            "en": "Typography, with local fallback fonts."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Landing page demonstrativa para uma clínica odontológica fictícia, criada para exercitar direção de arte, acessibilidade e testes em um site sem framework. O próprio repositório declara que é uma marca conceitual, sem vínculo com clínica real.",
+          "overview": [
+            "A SeuDente é uma página única com abertura, filosofia de atendimento, cinco áreas de tratamento, jornada do paciente, perguntas frequentes e um formulário de agendamento simulado. Foi publicada como demonstração no GitHub Pages a partir de um repositório próprio, iniciado em 15 de novembro de 2026."
+          ],
+          "context": [
+            "O projeto mostra como estruturar a presença digital de uma clínica: o que precisa comunicar (cuidado, clareza e um caminho até o contato) e o que não pode inventar. Por isso não há depoimentos, avaliações, resultados clínicos nem credenciais. O campo de registro profissional (CRO) começa vazio e só aparece se for preenchido, e um teste automatizado confere essa ausência."
+          ],
+          "visual": [
+            "Dois temas azuis, cada um com personalidade própria: no escuro, fundo ciano profundo (#083b46) com texto azul claro (#b5ddfb); no claro, azul bebê (#c5e0f4) com texto azul (#164e91). Os títulos usam Instrument Serif, com palavras em itálico para dar ênfase, e o texto usa Manrope. A ilustração do dente é um SVG original, sem imagens externas, e há estilos de impressão."
+          ],
+          "build": [
+            "HTML, CSS e JavaScript sem framework e sem build: a página funciona abrindo o index.html. O arquivo config.js reúne os dados da clínica (nome, CRO, endereço, WhatsApp e mensagem) e um indicador de demonstração que mantém o agendamento simulado. O JavaScript, de cerca de 5 KB, cuida de tema, menu, janelas de detalhe, formulário e animações de entrada. Dois fluxos do GitHub Actions rodam os testes e publicam a página."
+          ],
+          "features": [
+            "Alternância de tema com preferência salva no navegador e transição pela View Transitions API quando disponível e sem redução de movimento.",
+            "Menu móvel que fecha com Escape e ao voltar para a largura de desktop.",
+            "Tratamentos que abrem uma janela de detalhes (elemento dialog) com rótulo ARIA, bloqueio da rolagem do fundo e retorno do foco ao botão de origem.",
+            "FAQ que pode ser operado pelo teclado.",
+            "Agendamento simulado: não envia dados nem navega. Com a demonstração desativada e um número válido em config.js, abre um rascunho no WhatsApp para o visitante confirmar.",
+            "Aparição das seções por IntersectionObserver, desligada para quem prefere menos movimento."
+          ],
+          "challenges": [
+            {
+              "t": "Trocar de tema sem quebrar a experiência",
+              "d": "A mudança usa a View Transitions API quando existe e cai para uma troca direta em navegadores sem suporte ou com redução de movimento. Testes cobrem a troca e a persistência da escolha."
+            },
+            {
+              "t": "Janelas acessíveis sem biblioteca",
+              "d": "O dialog nativo recebe rótulo e descrição por ARIA, trava a rolagem do fundo e devolve o foco a quem o abriu. Um teste confere o retorno do foco."
+            },
+            {
+              "t": "Parecer real sem coletar nada",
+              "d": "O formulário mostra o fluxo de contato, mas, enquanto a demonstração estiver ativa, apenas abre uma janela explicando que é uma simulação. Um teste garante que não há navegação nem envio."
+            },
+            {
+              "t": "Layout estável em várias larguras",
+              "d": "Os testes verificam a ausência de rolagem horizontal entre 360 e 1440 px, com ajustes em cinco pontos de quebra."
+            }
+          ],
+          "result": [
+            "Demonstração publicada e funcional em zaionluz.github.io/Landing_Demo, com 8 testes de navegador executados a cada push. É um projeto demonstrativo: não há cliente, clínica real ou métricas de uso."
+          ]
+        },
+        "en": {
+          "intro": "A demonstration landing page for a fictional dental clinic, made to practice art direction, accessibility and testing on a site with no framework. The repository itself states that it is a conceptual brand with no link to a real clinic.",
+          "overview": [
+            "SeuDente is a single page with an opening section, a care philosophy, five treatment areas, a patient journey, an FAQ and a simulated booking form. It is published as a demo on GitHub Pages from its own repository, started on 15 November 2026."
+          ],
+          "context": [
+            "The project shows how to structure a clinic’s digital presence: what it needs to communicate (care, clarity and a path to contact) and what it must not invent. There are no testimonials, reviews, clinical results or credentials. The professional registration (CRO) field starts empty and only shows if filled in, and an automated test checks that it is absent."
+          ],
+          "visual": [
+            "Two blue themes, each with its own personality: dark has a deep cyan background (#083b46) with light blue text (#b5ddfb); light uses baby blue (#c5e0f4) with blue text (#164e91). Headings use Instrument Serif, with italic words for emphasis, and body text uses Manrope. The tooth illustration is an original SVG, with no external images, and there are print styles."
+          ],
+          "build": [
+            "Plain HTML, CSS and JavaScript with no framework or build: the page works by opening index.html. A config.js file holds the clinic data (name, CRO, address, WhatsApp and message) and a demo flag that keeps the booking simulated. About 5 KB of JavaScript handles the theme, menu, detail dialogs, form and entrance animations. Two GitHub Actions workflows run the tests and publish the page."
+          ],
+          "features": [
+            "Theme switch with the choice saved in the browser and a View Transitions API transition when available and motion is not reduced.",
+            "Mobile menu that closes with Escape and when returning to desktop width.",
+            "Treatments that open a detail dialog (the dialog element) with ARIA labelling, background scroll lock and focus returning to the trigger button.",
+            "An FAQ that can be operated by keyboard.",
+            "Simulated booking: it sends no data and does not navigate. With the demo flag off and a valid number in config.js, it opens a WhatsApp draft for the visitor to confirm.",
+            "Section reveal through IntersectionObserver, turned off for people who prefer reduced motion."
+          ],
+          "challenges": [
+            {
+              "t": "Switching themes without breaking the experience",
+              "d": "The change uses the View Transitions API when present and falls back to an immediate swap in browsers without support or with reduced motion. Tests cover the switch and the persistence of the choice."
+            },
+            {
+              "t": "Accessible dialogs without a library",
+              "d": "The native dialog gets an ARIA label and description, locks background scroll and returns focus to whatever opened it. A test checks the focus return."
+            },
+            {
+              "t": "Feeling real without collecting anything",
+              "d": "The form shows the contact flow but, while the demo is active, only opens a window explaining it is a simulation. A test ensures there is no navigation or submission."
+            },
+            {
+              "t": "A stable layout across widths",
+              "d": "The tests check there is no horizontal scrolling between 360 and 1440 px, with adjustments at five breakpoints."
+            }
+          ],
+          "result": [
+            "A published, working demo at zaionluz.github.io/Landing_Demo, with 8 browser tests run on every push. It is a demonstration project: there is no client, real clinic or usage data."
+          ]
+        }
+      }
     }
   ],
   "services": [

@@ -1039,3 +1039,28 @@ html.motion-reduced .portrait-halo{animation:none}
 html[data-theme="light"] .identity-back,html[data-theme="light"] .identity-back .eyebrow,html[data-theme="light"] .identity-profile-grid small{color:#FBEFF6}
 html[data-theme="light"] #about,html[data-theme="light"] #stack,html[data-theme="light"] #services{background:var(--section-alt);box-shadow:0 0 0 100vmax var(--section-alt);clip-path:inset(0 -100vmax)}
 html[data-theme="light"] #contact{background:#E0CAC6;box-shadow:0 0 0 100vmax #E0CAC6;clip-path:inset(0 -100vmax)}
+/* Estudos de caso dos projetos */
+.project-dialog:has(.is-study){width:min(980px,calc(100vw - 32px))}
+.project-detail-grid.is-study{grid-template-columns:1fr}
+.project-detail-grid.is-study .project-preview{max-height:420px;overflow:hidden;border-radius:14px}
+.project-detail-grid.is-study .project-preview img{width:100%;height:100%;max-height:420px;object-fit:contain}
+.case-study{display:grid;gap:0}
+.case-intro{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55;color:var(--heading);letter-spacing:-.01em;margin:6px 0 26px;max-width:62ch}
+.case-block{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:12px 36px;padding:26px 0;border-top:1px solid var(--line)}
+.case-block h3{margin:0;font:500 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:flex;gap:10px;align-items:baseline}
+.case-block h3 span{color:var(--muted-2)}
+.case-block p{margin:0 0 12px;color:var(--ink);line-height:1.7;max-width:64ch}
+.case-block p:last-child{margin-bottom:0}
+.case-list,.case-tech{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.case-list li{position:relative;padding-left:20px;line-height:1.65;color:var(--ink);max-width:64ch}
+.case-list li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--accent-bright)}
+.case-challenge{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);margin-bottom:10px}
+.case-challenge h4{margin:0 0 6px;font-size:.98rem;font-weight:550;color:var(--heading)}
+.case-challenge p{font-size:.94rem;color:var(--muted)}
+.case-tech li{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:4px 18px;padding:10px 0;border-bottom:1px solid var(--line)}
+.case-tech li:last-child{border-bottom:0}
+.case-tech strong{font-weight:550;color:var(--heading)}
+.case-tech span{color:var(--muted);font-size:.94rem;line-height:1.55}
+.case-links{display:flex;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid var(--line)}
+@media (max-width:700px){.case-block{grid-template-columns:1fr;gap:10px;padding:22px 0}.case-tech li{grid-template-columns:1fr}.project-dialog:has(.is-study){width:calc(100vw - 16px)}}
+.project-dialog-panel>.dialog-head{box-shadow:0 -48px 0 var(--surface)}
