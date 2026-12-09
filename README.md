@@ -7,7 +7,7 @@ Meu portfólio de desenvolvimento e design, feito em Aracati, Ceará. Ele reúne
 ## O que você encontra no site
 
 - **Apresentação:** quem eu sou e o que faço. Sou estudante de Ciência da Computação e crio sites, identidades visuais e soluções digitais.
-- **Projetos:** três trabalhos, cada um com contexto e o estágio real em que está: Helly Viagens (logo final), Maria Marta Andrade (site publicado) e SeuDente (demonstração interativa). Nenhum resultado comercial é atribuído sem ter sido informado.
+- **Projetos:** três trabalhos, cada um com contexto e o estágio real em que está: Helly Viagens (logo final), Maria Marta Andrade (site publicado) e Corte & Navalha (demonstração interativa). Nenhum resultado comercial é atribuído sem ter sido informado.
 - **Serviços:** o que posso criar para uma pessoa, um negócio ou uma ideia.
 - **GitHub:** um painel com meus repositórios públicos, as linguagens que uso e uma consulta no estilo SQL que filtra esses dados no próprio navegador.
 - **Contato:** formulário que prepara a mensagem no WhatsApp para você revisar e enviar, botão para copiar o e-mail e um resumo profissional imprimível. O site não tem servidor próprio e não guarda o que é digitado no formulário.
