@@ -41,6 +41,185 @@
   },
   "projects": [
     {
+      "id": "fantasy",
+      "kind": "web",
+      "title": "Fantasy Basquete",
+      "image": "assets/fantasy-basquete.jpg",
+      "imageAlt": {
+        "pt": "Captura real do simulador de basquete no desktop, com quadra e placar ao vivo, e do app de fantasy no celular",
+        "en": "Actual screenshot of the desktop basketball simulator, with a live court and scoreboard, and the mobile fantasy app"
+      },
+      "statusCode": "website",
+      "status": {
+        "pt": "Projeto completo",
+        "en": "Full project"
+      },
+      "summary": {
+        "pt": "Fantasy de basquete estilo Cartola com simulador de partidas, app mobile, app desktop e API.",
+        "en": "A fantasy basketball game with a match simulator, mobile app, desktop app and API."
+      },
+      "detail": {
+        "pt": "Projeto pessoal que começou como trabalho de Programação Orientada a Objetos e virou um produto: um simulador de basquete jogada a jogada, calibrado com médias reais da NBA, alimenta um fantasy no estilo Cartola com mercado, rodadas, ligas e ranking. Times e jogadores são fictícios.",
+        "en": "A personal project that started as an Object-Oriented Programming assignment and grew into a product: a play-by-play basketball simulator, calibrated against real NBA averages, powers a fantasy game with a market, rounds, leagues and a ranking. Teams and players are fictional."
+      },
+      "tags": {
+        "pt": [
+          "Python",
+          "FastAPI",
+          "PySide6",
+          "PWA"
+        ],
+        "en": [
+          "Python",
+          "FastAPI",
+          "PySide6",
+          "PWA"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Motor de simulação jogada a jogada",
+          "Fantasy com mercado, rodadas e ligas",
+          "App mobile (PWA), app desktop e API com testes"
+        ],
+        "en": [
+          "Play-by-play simulation engine",
+          "Fantasy game with market, rounds and leagues",
+          "Mobile app (PWA), desktop app and tested API"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/ProjetoCartolaNBA",
+      "card": {
+        "pt": "Fantasy de basquete no estilo Cartola: você monta o time com C$ 100, escala titulares e capitão, e cada jogador pontua pelo que fez na partida simulada. Os jogos saem de um simulador jogada a jogada calibrado com médias da NBA. Tem app mobile instalável, app desktop com jogo ao vivo animado, API em FastAPI e 86 testes automatizados.",
+        "en": "A fantasy basketball game: you build a team with C$ 100, pick starters and a captain, and every player scores for what they did in the simulated game. Games come from a play-by-play simulator calibrated against NBA averages. It has an installable mobile app, a desktop app with an animated live game, a FastAPI API and 86 automated tests."
+      },
+      "category": {
+        "pt": "Aplicativo",
+        "en": "Application"
+      },
+      "links": {
+        "repo": "https://github.com/ZaionLuz/ProjetoCartolaNBA"
+      },
+      "tech": [
+        {
+          "n": "Python e SQLAlchemy",
+          "r": {
+            "pt": "Motor de simulação, regras do fantasy e banco SQLite ou PostgreSQL.",
+            "en": "Simulation engine, fantasy rules and SQLite or PostgreSQL database."
+          }
+        },
+        {
+          "n": "FastAPI",
+          "r": {
+            "pt": "API do fantasy, autenticação, rodadas automáticas e notificações.",
+            "en": "Fantasy API, authentication, automatic rounds and notifications."
+          }
+        },
+        {
+          "n": "PySide6 (Qt)",
+          "r": {
+            "pt": "App desktop com quadra animada, gráficos, temporada e playoffs.",
+            "en": "Desktop app with an animated court, charts, seasons and playoffs."
+          }
+        },
+        {
+          "n": "HTML, CSS e JavaScript",
+          "r": {
+            "pt": "App mobile instalável (PWA), com modo offline e Web Push.",
+            "en": "Installable mobile app (PWA) with offline mode and Web Push."
+          }
+        },
+        {
+          "n": "pytest, Playwright e GitHub Actions",
+          "r": {
+            "pt": "86 testes rodando a cada push, e capturas geradas automaticamente.",
+            "en": "86 tests on every push, plus automatically generated screenshots."
+          }
+        },
+        {
+          "n": "Docker e Capacitor",
+          "r": {
+            "pt": "Deploy do servidor e empacotamento para Android e iOS.",
+            "en": "Server deployment and packaging for Android and iOS."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Projeto pessoal que nasceu como trabalho de Programação Orientada a Objetos no IFCE e cresceu até virar um fantasy de basquete completo, com app mobile, app desktop e backend.",
+          "overview": [
+            "O usuário cria uma conta, recebe C$ 100 e escala cinco titulares, até três reservas e um capitão, que pontua 1,5×. A rodada é simulada, cada jogador pontua pelo que fez em quadra (pontos, rebotes, assistências, roubos, tocos) e os preços sobem ou caem conforme o desempenho. Dá para disputar o ranking geral ou criar ligas privadas com código de convite."
+          ],
+          "context": [
+            "Queria um projeto que fosse além do exercício de sala: algo que eu mesmo usasse com amigos. O desafio era fazer partidas simuladas parecerem jogos reais, porque é delas que sai toda a pontuação do fantasy."
+          ],
+          "visual": [
+            "Tema escuro com laranja de bola de basquete, tipografia Space Grotesk nos números e Inter no texto. No celular, a escalação aparece sobre uma quadra, com cartões de jogador e folhas que sobem da parte de baixo da tela; no desktop, o jogo ao vivo tem placar estilo TV e meia-quadra animada."
+          ],
+          "build": [
+            "O motor decide cada posse pelos atributos dos jogadores: quem arremessa, de onde, a chance de converter, rebotes, faltas, rotação e lesões. Ele foi calibrado até as médias por time ficarem perto da NBA (cerca de 111 pontos, 47% nos arremessos e 35% nas bolas de 3). Sobre ele roda a API em FastAPI, com banco via SQLAlchemy, e as interfaces consomem a mesma base."
+          ],
+          "features": [
+            "Mercado com busca, filtros por posição e histórico de pontuação de cada jogador.",
+            "Escalação com teto de cartoletas, capitão e reservas que entram se um titular não jogar.",
+            "Rodadas fechadas automaticamente pelo servidor, com notificação push para quem ativou.",
+            "Ligas privadas com código de convite e ranking geral.",
+            "Login com senha protegida por PBKDF2, bloqueio após tentativas erradas e recuperação por e-mail.",
+            "App desktop com jogo ao vivo, box score, shot chart, temporada e playoffs."
+          ],
+          "challenges": [
+            {
+              "t": "Simulação realista",
+              "d": "As primeiras versões geravam cestinhas com 40 a 50 pontos por jogo. Ajustei uso, rotação e chance de arremesso até estatísticas e minutos ficarem próximos de um jogo real."
+            },
+            {
+              "t": "Notificações sem biblioteca pronta",
+              "d": "A biblioteca usual de Web Push não instalava no ambiente, então implementei a criptografia do protocolo (VAPID e aes128gcm) e um teste que decifra a mensagem como o navegador faria."
+            }
+          ],
+          "result": [
+            "Projeto funcional, com 86 testes automatizados rodando no GitHub Actions a cada push e documentação de deploy com Docker. Ainda não está publicado nas lojas de aplicativos."
+          ]
+        },
+        "en": {
+          "intro": "A personal project that started as an Object-Oriented Programming assignment at IFCE and grew into a full fantasy basketball game, with a mobile app, a desktop app and a backend.",
+          "overview": [
+            "Users sign up, get C$ 100 and pick five starters, up to three bench players and a captain, who scores 1.5×. The round is simulated, every player scores for what they did on the court (points, rebounds, assists, steals, blocks) and prices rise or fall with performance. Players can compete in the global ranking or create private leagues with an invite code."
+          ],
+          "context": [
+            "I wanted a project beyond a class exercise: something I would actually use with friends. The challenge was making simulated games feel like real ones, since all fantasy scoring comes from them."
+          ],
+          "visual": [
+            "A dark theme with basketball orange, Space Grotesk for numbers and Inter for text. On mobile, the lineup sits on a court with player cards and bottom sheets; on desktop, the live game has a TV-style scoreboard and an animated half court."
+          ],
+          "build": [
+            "The engine decides every possession from player attributes: who shoots, from where, the chance to score, rebounds, fouls, rotation and injuries. It was calibrated until team averages came close to the NBA (about 111 points, 47% field goals and 35% from three). A FastAPI API with a SQLAlchemy database runs on top of it, and every interface uses the same data."
+          ],
+          "features": [
+            "A market with search, position filters and each player’s scoring history.",
+            "Lineups with a budget cap, a captain and bench players who come in if a starter does not play.",
+            "Rounds closed automatically by the server, with a push notification for subscribed users.",
+            "Private leagues with invite codes and a global ranking.",
+            "Login with PBKDF2-hashed passwords, lockout after failed attempts and email password recovery.",
+            "A desktop app with a live game, box score, shot chart, seasons and playoffs."
+          ],
+          "challenges": [
+            {
+              "t": "Realistic simulation",
+              "d": "Early versions produced scorers averaging 40 to 50 points a game. I tuned usage, rotation and shot chances until stats and minutes looked like a real game."
+            },
+            {
+              "t": "Notifications without a ready-made library",
+              "d": "The usual Web Push library would not install in the environment, so I implemented the protocol’s encryption (VAPID and aes128gcm) with a test that decrypts the message the way a browser would."
+            }
+          ],
+          "result": [
+            "A working project with 86 automated tests running on GitHub Actions on every push, plus Docker deployment docs. It is not yet published in the app stores."
+          ]
+        }
+      }
+    },
+    {
       "id": "helly",
       "kind": "design",
       "title": "Helly Viagens",
