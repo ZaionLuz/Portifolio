@@ -41,6 +41,214 @@
   },
   "projects": [
     {
+      "id": "rota304",
+      "kind": "web",
+      "title": "Rota 304 · Sistema de Mesas",
+      "image": "assets/rota304-sistema.jpg",
+      "imageAlt": {
+        "pt": "Captura real do sistema Rota 304 rodando: mapa de mesas no computador e no celular, com mesas livres e ocupadas",
+        "en": "Actual screenshot of the Rota 304 system running: table map on desktop and phone, with free and occupied tables"
+      },
+      "gallery": [
+        {
+          "src": "assets/rota304-mesas.webp",
+          "alt": {
+            "pt": "Mapa de mesas em tempo real",
+            "en": "Real-time table map"
+          }
+        },
+        {
+          "src": "assets/rota304-com.webp",
+          "alt": {
+            "pt": "Comandas abertas",
+            "en": "Open orders"
+          }
+        },
+        {
+          "src": "assets/rota304-kds.webp",
+          "alt": {
+            "pt": "Tela da cozinha e bar (KDS)",
+            "en": "Kitchen and bar screen (KDS)"
+          }
+        },
+        {
+          "src": "assets/rota304-caixa.webp",
+          "alt": {
+            "pt": "Caixa do dia",
+            "en": "Daily cash register"
+          }
+        },
+        {
+          "src": "assets/rota304-rel.webp",
+          "alt": {
+            "pt": "Relatórios de vendas",
+            "en": "Sales reports"
+          }
+        }
+      ],
+      "statusCode": "website",
+      "status": {
+        "pt": "Sistema completo",
+        "en": "Complete system"
+      },
+      "summary": {
+        "pt": "Sistema de mesas e comandas para restaurante: garçom no celular, cozinha em tempo real, caixa e relatórios.",
+        "en": "A table and order system for a restaurant: waiter on the phone, real-time kitchen, cash register and reports."
+      },
+      "detail": {
+        "pt": "Sistema completo de gestão de mesas e comandas feito para o restaurante Rota 304, com a identidade visual do site da casa. O garçom abre a mesa e lança pedidos pelo celular, os itens chegam na hora na tela da cozinha e do bar, e o caixa fecha a conta com divisão, taxa de serviço e PIX.",
+        "en": "A complete table and order management system built for the Rota 304 restaurant, using the visual identity of its website. The waiter opens a table and places orders from the phone, items reach the kitchen and bar screens instantly, and the cashier closes the bill with splitting, service fee and PIX."
+      },
+      "tags": {
+        "pt": [
+          "React",
+          "Node.js",
+          "TypeScript",
+          "Tempo real"
+        ],
+        "en": [
+          "React",
+          "Node.js",
+          "TypeScript",
+          "Real time"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Mapa de mesas e comandas em tempo real (Socket.IO)",
+          "Tela de cozinha/bar com alertas de atraso",
+          "Fechamento de conta com divisão, troco e PIX",
+          "Caixa, reservas, relatórios com gráficos e auditoria",
+          "App instalável (PWA) que funciona offline"
+        ],
+        "en": [
+          "Real-time table map and orders (Socket.IO)",
+          "Kitchen/bar screen with delay alerts",
+          "Bill closing with splitting, change and PIX",
+          "Cash register, reservations, chart reports and audit log",
+          "Installable app (PWA) that works offline"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/Rota304-Sistema",
+      "card": {
+        "pt": "Sistema de mesas e comandas feito para o restaurante Rota 304. O garçom lança os pedidos pelo celular com PIN, a cozinha e o bar recebem tudo na hora, e o caixa fecha a conta com divisão, taxa de serviço e PIX. Tem reservas, relatórios com gráficos, perfis de acesso e registro de auditoria.",
+        "en": "A table and order system built for the Rota 304 restaurant. Waiters place orders from their phone with a PIN, the kitchen and bar get everything instantly, and the cashier closes the bill with splitting, service fee and PIX. It includes reservations, chart reports, access profiles and an audit log."
+      },
+      "category": {
+        "pt": "Sistema web",
+        "en": "Web system"
+      },
+      "links": {
+        "repo": "https://github.com/ZaionLuz/Rota304-Sistema"
+      },
+      "tech": [
+        {
+          "n": "React + TypeScript + Tailwind",
+          "r": {
+            "pt": "Interface responsiva no celular, tablet e computador, com tema escuro e claro.",
+            "en": "Responsive interface on phone, tablet and desktop, with dark and light themes."
+          }
+        },
+        {
+          "n": "Node.js + Express + Prisma",
+          "r": {
+            "pt": "API com login por perfil, regras de negócio e banco SQLite ou PostgreSQL.",
+            "en": "API with role-based login, business rules and a SQLite or PostgreSQL database."
+          }
+        },
+        {
+          "n": "Socket.IO",
+          "r": {
+            "pt": "Mesas, pedidos e cozinha atualizados ao vivo em todas as telas.",
+            "en": "Tables, orders and kitchen updated live on every screen."
+          }
+        },
+        {
+          "n": "Vitest",
+          "r": {
+            "pt": "Testes automáticos dos cálculos de conta, divisão, troco, PIX e dos fluxos da API.",
+            "en": "Automated tests for bill totals, splitting, change, PIX and API flows."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Sistema real pensado para o dia a dia de um restaurante: rápido no celular do garçom, claro na cozinha e seguro no caixa.",
+          "overview": [
+            "O sistema cobre todo o ciclo do atendimento: abrir a mesa, lançar pedidos, preparar na cozinha, fechar a conta e acompanhar o faturamento."
+          ],
+          "context": [
+            "O restaurante precisava trocar comandas de papel por algo que o garçom usasse no celular e que avisasse a cozinha na hora, sem perder pedidos."
+          ],
+          "visual": [
+            "Usei a mesma identidade do site do Rota 304: tons de asfalto e laranja, tipografia de estrada e cores de status em cada mesa (livre, ocupada, pedido pronto, pedindo a conta)."
+          ],
+          "build": [
+            "Monorepo com React no front e Node.js no back, cálculos de conta compartilhados entre os dois e eventos em tempo real com Socket.IO. Pronto para publicar no Render com PostgreSQL."
+          ],
+          "features": [
+            "Mapa de mesas com juntar, separar e transferir.",
+            "Pedidos com variações, adicionais e observações.",
+            "Tela de cozinha/bar com tempo de preparo e alerta de atraso.",
+            "Fechamento com divisão por pessoa ou por item, troco e QR Code PIX.",
+            "Abertura e fechamento de caixa, sangria e suprimento.",
+            "Reservas, relatórios com gráficos, exportação CSV/PDF e auditoria.",
+            "Ações sensíveis exigem senha do gerente."
+          ],
+          "challenges": [
+            {
+              "t": "Tudo ao vivo sem confusão",
+              "d": "Cada mudança gera um evento, e as telas atualizam só o que mudou, então garçom, cozinha e caixa sempre veem a mesma informação."
+            },
+            {
+              "t": "Conta sempre certa",
+              "d": "Valores guardados em centavos e cálculos de taxa, desconto e divisão testados automaticamente."
+            }
+          ],
+          "result": [
+            "Sistema completo com 39 testes automáticos, pronto para uso no restaurante e para publicar na nuvem."
+          ]
+        },
+        "en": {
+          "intro": "A real system built for a restaurant's daily routine: fast on the waiter's phone, clear in the kitchen and safe at the register.",
+          "overview": [
+            "The system covers the whole service cycle: opening a table, placing orders, preparing in the kitchen, closing the bill and tracking revenue."
+          ],
+          "context": [
+            "The restaurant needed to replace paper order slips with something waiters could use on their phones that would alert the kitchen instantly, without losing orders."
+          ],
+          "visual": [
+            "I used the same identity as the Rota 304 website: asphalt and orange tones, road-style typography and status colors on each table (free, occupied, order ready, asking for the bill)."
+          ],
+          "build": [
+            "A monorepo with React on the front end and Node.js on the back end, bill calculations shared between both and real-time events with Socket.IO. Ready to publish on Render with PostgreSQL."
+          ],
+          "features": [
+            "Table map with merge, split and transfer.",
+            "Orders with variations, add-ons and notes.",
+            "Kitchen/bar screen with prep time and delay alerts.",
+            "Bill closing split per person or per item, change and PIX QR code.",
+            "Cash register opening and closing, withdrawals and deposits.",
+            "Reservations, chart reports, CSV/PDF export and audit log.",
+            "Sensitive actions require the manager's password."
+          ],
+          "challenges": [
+            {
+              "t": "Everything live without confusion",
+              "d": "Every change emits an event and screens update only what changed, so waiters, kitchen and cashier always see the same information."
+            },
+            {
+              "t": "Always the right bill",
+              "d": "Amounts stored in cents, with fee, discount and split calculations covered by automated tests."
+            }
+          ],
+          "result": [
+            "A complete system with 39 automated tests, ready for use in the restaurant and for cloud deployment."
+          ]
+        }
+      }
+    },
+    {
       "id": "fantasy",
       "kind": "web",
       "title": "Fantasy Basquete",

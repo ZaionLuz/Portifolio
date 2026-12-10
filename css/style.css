@@ -204,7 +204,7 @@ html:not(.app-ready) #nav-pill{display:none}
 .project-filters button{padding:10px 16px;min-height:40px;font-size:11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);transition:background-color .2s,color .2s,border-color .2s}
 .project-filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .project-filters button:not([aria-pressed="true"]):hover{border-color:var(--line-strong);color:var(--ink)}
-.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .project-card{position:relative;min-width:0;border:0;border-radius:0;background:transparent;overflow:visible;transition:transform .25s}
 .project-card:hover{transform:translateY(-3px)}
 .project-link{display:block;position:relative;z-index:1;height:100%}
@@ -1065,3 +1065,15 @@ html[data-theme="light"] #contact{background:#DEB6A9;box-shadow:0 0 0 100vmax #D
 @media (max-width:700px){.case-block{grid-template-columns:1fr;gap:10px;padding:22px 0}.case-tech li{grid-template-columns:1fr}.project-dialog:has(.is-study){width:calc(100vw - 16px)}}
 .project-dialog-panel>.dialog-head{box-shadow:0 -48px 0 var(--surface)}
 html[data-theme="light"] .project-number,html[data-theme="light"] .project-media-action{background:rgba(250,247,252,.9);border-color:rgba(73,54,83,.14)}
+
+/* Grade 4 colunas: cards mais compactos */
+.project-grid .project-copy h3{font-size:21px}
+.project-grid .project-copy>p{font-size:12px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1180px){.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.project-grid{grid-template-columns:1fr}}
+/* Galeria de telas no detalhe do projeto */
+.project-gallery{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.project-gallery button{flex:0 0 auto;width:84px;aspect-ratio:1.6;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--surface);cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s}
+.project-gallery button:hover,.project-gallery button[aria-pressed="true"]{opacity:1;border-color:var(--accent, currentColor)}
+.project-gallery img{width:100%;height:100%;object-fit:cover;display:block}
