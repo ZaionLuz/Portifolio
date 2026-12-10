@@ -220,6 +220,152 @@
       }
     },
     {
+      "id": "snake",
+      "kind": "web",
+      "title": "Snake Game",
+      "image": "assets/snake-game.jpg",
+      "imageAlt": {
+        "pt": "Captura real do Snake Game rodando: cobrinha verde neon em grade escura, comida vermelha pulsando e placar de 100 pontos",
+        "en": "Actual screenshot of Snake Game running: a neon green snake on a dark grid, pulsing red food and a 100-point score"
+      },
+      "statusCode": "demo",
+      "status": {
+        "pt": "Jogo jogável",
+        "en": "Playable game"
+      },
+      "summary": {
+        "pt": "Jogo da cobrinha em Python com Tkinter, 60 FPS, partículas e recorde salvo.",
+        "en": "A Python snake game built with Tkinter, running at 60 FPS with particles and a saved high score."
+      },
+      "detail": {
+        "pt": "Projeto pessoal de jogo em Python puro: a cobrinha clássica com visual neon, animação suave a 60 quadros por segundo, partículas ao comer, tremor de tela na colisão e velocidade que aumenta a cada ponto.",
+        "en": "A personal game project in pure Python: the classic snake with a neon look, smooth 60 FPS animation, particles when eating, screen shake on collision and speed that increases with every point."
+      },
+      "tags": {
+        "pt": [
+          "Python",
+          "Tkinter",
+          "Jogo"
+        ],
+        "en": [
+          "Python",
+          "Tkinter",
+          "Game"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Loop de jogo a 60 FPS com tempo delta",
+          "Efeitos de partículas e tremor de tela",
+          "Recorde salvo em JSON e reinício rápido"
+        ],
+        "en": [
+          "60 FPS game loop with delta time",
+          "Particle effects and screen shake",
+          "High score saved to JSON and quick restart"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/Snake_Game",
+      "card": {
+        "pt": "O clássico jogo da cobrinha em Python, sem bibliotecas externas: só Tkinter. Roda a 60 FPS, a velocidade sobe a cada comida, a comida pulsa com brilho, há partículas e tremor de tela na batida, e o recorde fica salvo entre as partidas. Controles por WASD ou setas.",
+        "en": "The classic snake game in Python with no external libraries, only Tkinter. It runs at 60 FPS, speed rises with every bite, food pulses with a glow, there are particles and screen shake on a crash, and the high score is saved between games. Controls with WASD or arrow keys."
+      },
+      "category": {
+        "pt": "Jogo",
+        "en": "Game"
+      },
+      "links": {
+        "repo": "https://github.com/ZaionLuz/Snake_Game"
+      },
+      "tech": [
+        {
+          "n": "Python",
+          "r": {
+            "pt": "Lógica do jogo, colisões, pontuação e geração da comida.",
+            "en": "Game logic, collisions, scoring and food spawning."
+          }
+        },
+        {
+          "n": "Tkinter (Canvas)",
+          "r": {
+            "pt": "Desenho da grade, da cobrinha em degradê, do HUD e das telas de fim de jogo.",
+            "en": "Drawing the grid, the gradient snake, the HUD and the game over screens."
+          }
+        },
+        {
+          "n": "JSON",
+          "r": {
+            "pt": "Recorde salvo localmente entre as partidas.",
+            "en": "High score saved locally between games."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Projeto pessoal para praticar lógica de jogos em Python, sem nenhuma dependência além da biblioteca padrão.",
+          "overview": [
+            "A cobrinha anda pela grade de 32 × 24 células, cresce a cada comida e acelera aos poucos. Bater na parede ou no próprio corpo encerra a partida; R reinicia e Q sai."
+          ],
+          "context": [
+            "Queria entender como um jogo funciona por dentro: loop de atualização, tempo entre quadros, entrada do teclado e desenho na tela, tudo sem um motor pronto."
+          ],
+          "visual": [
+            "Tema escuro neon: cobrinha verde com degradê da cabeça à cauda, comida vermelha que pulsa com brilho, grade sutil e HUD com placar, recorde e barra de velocidade."
+          ],
+          "build": [
+            "O loop roda a 60 quadros por segundo e usa o tempo decorrido para separar animação de lógica: a cobrinha anda em ticks, cuja frequência sobe a cada ponto, enquanto partículas e tremor de tela são animados quadro a quadro."
+          ],
+          "features": [
+            "Velocidade progressiva a cada comida.",
+            "Partículas ao comer e na colisão, com tremor de tela.",
+            "Recorde salvo em JSON.",
+            "Controles por WASD ou setas, sem permitir virar para trás.",
+            "Tela de vitória ao preencher a grade."
+          ],
+          "challenges": [
+            {
+              "t": "Animação suave com lógica em grade",
+              "d": "Separei o tick da cobrinha do quadro de desenho, para os efeitos ficarem fluidos sem a cobrinha pular células."
+            }
+          ],
+          "result": [
+            "Jogo completo e jogável no computador, rodando com Python 3.10 ou superior."
+          ]
+        },
+        "en": {
+          "intro": "A personal project to practice game logic in Python, with no dependencies beyond the standard library.",
+          "overview": [
+            "The snake moves across a 32 × 24 grid, grows with every bite and slowly speeds up. Hitting a wall or its own body ends the game; R restarts and Q quits."
+          ],
+          "context": [
+            "I wanted to understand how a game works inside: the update loop, time between frames, keyboard input and drawing, all without a ready-made engine."
+          ],
+          "visual": [
+            "A dark neon theme: a green snake with a head-to-tail gradient, red food that pulses with a glow, a subtle grid and a HUD with score, high score and a speed bar."
+          ],
+          "build": [
+            "The loop runs at 60 frames per second and uses elapsed time to separate animation from logic: the snake moves in ticks whose rate rises with each point, while particles and screen shake are animated every frame."
+          ],
+          "features": [
+            "Progressive speed with every bite.",
+            "Particles when eating and on collision, with screen shake.",
+            "High score saved to JSON.",
+            "WASD or arrow key controls that prevent reversing.",
+            "A win screen when the grid is full."
+          ],
+          "challenges": [
+            {
+              "t": "Smooth animation on a grid",
+              "d": "I separated the snake's tick from the drawing frame, so effects stay fluid without the snake skipping cells."
+            }
+          ],
+          "result": [
+            "A complete, playable desktop game that runs on Python 3.10 or later."
+          ]
+        }
+      }
+    },
+    {
       "id": "helly",
       "kind": "design",
       "title": "Helly Viagens",
