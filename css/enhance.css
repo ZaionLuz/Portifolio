@@ -117,7 +117,8 @@ html[data-theme="light"] .fx-marquee span:nth-child(4n+3){color:#5E3377}
 .fx-z3d-spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:fx-zspin 4.5s ease-in-out infinite alternate}
 .fx-z3d i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:var(--font);font-weight:800;font-size:280px;line-height:1;letter-spacing:0;transform:translateZ(calc(var(--z) * 1px));color:var(--action-bg);backface-visibility:visible;user-select:none}
 .fx-z3d i.fx-face{background:var(--brand-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(var(--accent-rgb),.35))}
-html[data-theme="light"] .fx-z3d i{color:var(--accent)}
+html[data-theme="light"] .fx-z3d i{color:#3A2745}
+html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#C79AD9,#9865B5 55%,#6E4189);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes fx-zspin{from{transform:rotateX(-6deg) rotateY(-70deg)}to{transform:rotateX(-6deg) rotateY(70deg)}}
 @keyframes fx-zglow{0%,100%{opacity:.7;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes fx-zshadow{0%,100%{transform:scaleX(.6)}50%{transform:scaleX(1)}}
