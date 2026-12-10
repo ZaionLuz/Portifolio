@@ -126,22 +126,14 @@
       hero.parentNode.insertBefore(mq, hero.nextSibling);
     }
 
-    /* Numerais gigantes a partir do número do eyebrow (01, 02…) */
-    var sections = doc.querySelectorAll(".content-section");
-    each(sections, function (s, i) { s.setAttribute("data-fx-num", (i + 1 < 10 ? "0" : "") + (i + 1)); });
-    if (!reduced) {
-      var tick = false;
-      addEventListener("scroll", function () {
-        if (tick) return; tick = true;
-        requestAnimationFrame(function () {
-          tick = false;
-          each(sections, function (s) {
-            var r = s.getBoundingClientRect();
-            if (r.bottom < 0 || r.top > innerHeight) return;
-            s.style.setProperty("--fx-shift", ((r.top - innerHeight / 2) * -0.15).toFixed(1));
-          });
-        });
-      }, { passive: true });
+    /* Z gigante em 3D na seção Stack */
+    var sv = doc.querySelector(".stack-visual");
+    if (sv && !sv.querySelector(".fx-z3d")) {
+      var layers = "";
+      for (var k = 0; k < 22; k++) layers += '<i style="--z:' + (k - 11) * 1.6 + '"' + (k === 21 ? ' class="fx-face"' : k === 0 ? ' class="fx-face"' : "") + ">Z</i>";
+      var z3 = doc.createElement("div"); z3.className = "fx-z3d"; z3.setAttribute("aria-hidden", "true");
+      z3.innerHTML = '<div class="fx-z3d-spin">' + layers + "</div>";
+      sv.appendChild(z3); sv.classList.add("fx-has-z");
     }
 
     if (reduced || !fine) return;
@@ -175,24 +167,6 @@
       var m = e.target.closest && e.target.closest(".project-media");
       if (m && !m.contains(e.relatedTarget)) { m.style.removeProperty("--fx-rx"); m.style.removeProperty("--fx-ry"); }
     });
-
-    /* Cursor anel */
-    var ring = doc.createElement("div"); ring.className = "fx-ring"; ring.setAttribute("aria-hidden", "true");
-    doc.body.appendChild(ring);
-    var tx = -99, ty = -99, cx = -99, cy = -99, ringRun = false;
-    function ringLoop() {
-      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-      ring.style.setProperty("--fx-rx2", cx.toFixed(1) + "px");
-      ring.style.setProperty("--fx-ry2", cy.toFixed(1) + "px");
-      if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) requestAnimationFrame(ringLoop); else ringRun = false;
-    }
-    addEventListener("pointermove", function (e) {
-      tx = e.clientX; ty = e.clientY; ring.classList.add("is-on");
-      var hot = e.target.closest && e.target.closest("a, button, [role='button'], input, select, textarea, .project-media");
-      ring.classList.toggle("is-hover", !!hot);
-      if (!ringRun) { ringRun = true; requestAnimationFrame(ringLoop); }
-    }, { passive: true });
-    doc.addEventListener("pointerleave", function () { ring.classList.remove("is-on"); });
 
     /* Constelação interativa no hero */
     var atm = doc.querySelector(".hero-atmosphere");
