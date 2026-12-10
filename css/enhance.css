@@ -123,3 +123,20 @@ html[data-theme="light"] .fx-z3d i{color:var(--accent)}
 @keyframes fx-zshadow{0%,100%{transform:scaleX(.6)}50%{transform:scaleX(1)}}
 @media (max-width:700px){.fx-z3d{width:200px;height:230px}.fx-z3d i{font-size:210px}}
 @media (prefers-reduced-motion:reduce){.fx-z3d-spin{animation:none;transform:rotateY(-22deg)}.fx-z3d:before,.fx-z3d:after{animation:none}}
+
+/* Celular: menos trabalho de GPU */
+@media (max-width:760px),(pointer:coarse){
+ .fx-scrolled #site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ .fx-z3d i:nth-child(odd):not(.fx-face){display:none}
+ .fx-z3d i.fx-face{filter:none}
+ .fx-z3d:before{filter:none;animation:none}
+ .fx-z3d:after{animation:none}
+ .fx-marquee i{box-shadow:none}
+ .fx-progress{box-shadow:none}
+ .button-primary:after{display:none}
+ .fx-ready #hero-title > span{animation-name:fx-rise-lite}
+}
+@keyframes fx-rise-lite{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
+
+/* Dark mode: texto em baby blue */
+html:not([data-theme="light"]){--heading:#CFE8FF;--ink:#DCEBF8}

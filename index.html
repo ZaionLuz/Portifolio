@@ -34,6 +34,7 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;550;600;650;700;750;800;900&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+ <link rel="preload" as="image" href="assets/zaion-portrait.webp" type="image/webp">
  <link rel="stylesheet" href="css/style.css">
  <link rel="stylesheet" href="css/enhance.css">
  <script>(function(){var t;try{t=localStorage.getItem('zaion.theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})();</script>
@@ -79,7 +80,7 @@
       <span class="portrait-halo-window" aria-hidden="true"><span class="portrait-halo" data-motion-loop></span></span>
       <button id="identity-card" class="identity-card portrait-orb" type="button" data-flip data-js-only aria-pressed="false" data-t-aria-label="hero.flipAria" aria-label="Girar o retrato e descobrir minhas ferramentas">
        <span class="identity-flipper">
-        <span class="identity-face identity-front" data-card-front><img class="identity-photo" src="assets/zaion-portrait.png" width="640" height="640" alt="Foto de Zaion Araújo" data-t-alt="hero.photoAlt" decoding="async" fetchpriority="high"></span>
+        <span class="identity-face identity-front" data-card-front><img class="identity-photo" src="assets/zaion-portrait.png" srcset="assets/zaion-portrait.webp" width="640" height="640" alt="Foto de Zaion Araújo" data-t-alt="hero.photoAlt" decoding="async" fetchpriority="high"></span>
         <span class="identity-face identity-back orb-skills" data-card-back aria-hidden="true">
          <span class="orb-spark" aria-hidden="true">✳</span>
          <span class="orb-kicker" data-t="orb.tools">FERRAMENTAS QUE USO</span>
@@ -110,7 +111,7 @@
     <div id="project-filters" class="project-filters" role="group" data-js-only data-t-aria-label="projects.filterAria" aria-label="Filtrar projetos"><button type="button" data-project-filter="all" aria-pressed="true" data-t="projects.filterAll">Todos</button><button type="button" data-project-filter="web" aria-pressed="false" data-t="projects.filterDev">Sites e conceitos</button><button type="button" data-project-filter="design" aria-pressed="false" data-t="projects.filterDesign">Marcas e design</button></div>
     <p id="project-status" class="sr-only" aria-live="polite"></p><div id="project-grid" class="project-grid"><article class="project-card" data-project-card="helly" data-kind="design" data-reveal>
  <a class="project-link" data-project-open="helly" href="assets/helly-viagens-sem-fundo.png" aria-label="Conhecer projeto — Helly Viagens">
-  <div class="project-media project-media--design"><img src="assets/helly-viagens-sem-fundo.png" alt="Logo final da Helly Viagens: emblema circular preto e dourado com um carro" loading="lazy" decoding="async" width="909" height="909"><span class="project-media-action"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
+  <div class="project-media project-media--design"><img src="assets/helly-viagens-sem-fundo.png" srcset="assets/helly-viagens-sem-fundo.webp" alt="Logo final da Helly Viagens: emblema circular preto e dourado com um carro" loading="lazy" decoding="async" width="909" height="909"><span class="project-media-action"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div>
   <div class="project-copy"><div class="project-topline"><span class="project-kind">DESIGN</span><span class="status-badge status-badge--final" data-project-status>Logo final</span></div><h3 data-project-title>Helly Viagens</h3><p data-project-summary>Identidade visual para um serviço de transporte e viagens: um emblema circular em preto e dourado, com a frente de um carro sobre uma estrada em perspectiva e o nome da marca em maiúsculas serifadas. A logo conta com versão sem fundo para uso sobre outras superfícies.</p><div class="project-tags" data-project-tags><span>Identidade visual</span><span>Logo</span><span>Preto e dourado</span></div><div class="project-card-footer"><span data-t="projects.open">Conhecer projeto</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
  </a></article>
 <article class="project-card" data-project-card="marta" data-kind="web" data-reveal>
