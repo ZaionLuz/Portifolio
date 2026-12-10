@@ -74,3 +74,66 @@ html{scrollbar-color:var(--line-strong) transparent}
  .fx-ready .button-primary,.fx-ready .button-secondary{transform:none}
 }
 @media print{.fx-progress,.fx-glow,.fx-top{display:none!important}}
+
+/* ===== Repaginação v2 ===== */
+
+/* Textura granulada sutil sobre a página */
+.fx-grain{position:fixed;inset:-50%;z-index:999;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:fx-grain 1.2s steps(6) infinite}
+html[data-theme="light"] .fx-grain{opacity:.06;mix-blend-mode:multiply}
+@keyframes fx-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* Constelação interativa no hero */
+.fx-constellation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.6s ease;mask-image:radial-gradient(ellipse at 65% 45%,#000 20%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 65% 45%,#000 20%,transparent 72%)}
+.fx-constellation.is-on{opacity:1}
+
+/* Faixa infinita de tecnologias */
+.fx-marquee{position:relative;overflow:hidden;border-block:1px solid var(--line);padding:18px 0;margin:10px 0 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.fx-marquee-track{display:flex;width:max-content;gap:0;animation:fx-marquee 38s linear infinite}
+.fx-marquee:hover .fx-marquee-track{animation-play-state:paused}
+.fx-marquee-group{display:flex;align-items:center;flex-shrink:0}
+.fx-marquee span{font-family:var(--font);font-weight:650;font-size:clamp(22px,3vw,40px);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--line-strong);padding:0 28px;white-space:nowrap;transition:color .3s}
+.fx-marquee span:nth-child(3n+2){color:var(--heading);-webkit-text-stroke:0}
+.fx-marquee i{width:9px;height:9px;flex:none;border-radius:50%;background:var(--brand-gradient);box-shadow:0 0 14px rgba(var(--accent-rgb),.7)}
+@keyframes fx-marquee{to{transform:translateX(-50%)}}
+
+/* Numerais gigantes atrás das seções */
+.content-section[data-fx-num]{position:relative}
+.content-section[data-fx-num]:before{content:attr(data-fx-num);position:absolute;right:0;top:40px;z-index:-1;pointer-events:none;font-weight:800;font-size:clamp(140px,22vw,340px);line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(var(--accent-rgb),.14);transform:translate3d(0,calc(var(--fx-shift,0) * 1px),0);opacity:.9}
+
+/* Borda iluminada que segue o cursor (estilo spotlight) */
+.service-card,.skill-card,.process-grid > li,.contact-form{--fx-sx:50%;--fx-sy:50%}
+.fx-spot{position:relative}
+.fx-spot:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:radial-gradient(260px circle at var(--fx-sx) var(--fx-sy),rgba(var(--accent-rgb),.95),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.fx-spot:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(420px circle at var(--fx-sx) var(--fx-sy),rgba(var(--accent-rgb),.10),transparent 55%);opacity:0;transition:opacity .35s}
+.fx-spot-group:hover .fx-spot:before{opacity:.45}
+.fx-spot:hover:before{opacity:1!important}
+.fx-spot:hover:after{opacity:1}
+
+/* Projetos: mídia com inclinação 3D e moldura luminosa */
+.project-media{transform-style:preserve-3d;transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s;transform:perspective(1100px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg))}
+.project-card:hover .project-media{box-shadow:0 40px 80px -40px rgba(var(--accent-rgb),.55)}
+.project-card h3{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1);width:fit-content}
+.project-card:hover h3{background-size:100% 1px}
+
+/* Rodapé: assinatura gigante com varredura de gradiente */
+.footer-wordmark{font-size:clamp(80px,17vw,260px)!important;line-height:.85;background:var(--brand-gradient);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-sweep 8s ease-in-out infinite;padding-bottom:.06em}
+@keyframes fx-sweep{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+
+/* Cursor anel */
+.fx-ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(var(--accent-rgb),.7);border-radius:50%;pointer-events:none;z-index:1001;transform:translate3d(var(--fx-rx2,-99px),var(--fx-ry2,-99px),0) scale(var(--fx-rs,1));transition:width .25s,height .25s,margin .25s,background-color .25s,opacity .3s;opacity:0}
+.fx-ring.is-on{opacity:1}
+.fx-ring.is-hover{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(var(--accent-rgb),.12);border-color:transparent}
+
+/* Ponto pulsante no hero e brilho no retrato */
+.signal-dot{animation:fx-pulse 2.4s ease-out infinite}
+@keyframes fx-pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}100%{box-shadow:0 0 0 10px rgba(var(--accent-rgb),0)}}
+
+@media (pointer:coarse){.fx-ring{display:none}}
+@media (prefers-reduced-motion:reduce){
+ .fx-grain,.fx-marquee-track,.footer-wordmark,.signal-dot{animation:none}
+ .fx-constellation,.fx-ring{display:none}
+ .project-media{transform:none}
+ .content-section[data-fx-num]:before{transform:none}
+}
+@media (max-width:700px){.content-section[data-fx-num]:before{font-size:120px;top:10px;opacity:.6}}
+@media print{.fx-grain,.fx-ring,.fx-marquee,.fx-constellation{display:none!important}}
