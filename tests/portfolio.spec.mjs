@@ -569,12 +569,12 @@ test('three rapid native theme toggles finish at the requested theme and clean u
   expect(consoleErrors).toEqual([]);
 });
 
-test('SeuDente demo is available with a working project link in both languages', async ({ page }) => {
+test('Corte & Navalha demo is available with a working project link in both languages', async ({ page }) => {
   await ready(page);
   const card=page.locator('[data-project-card="seudente"]');
   await expect(card).toBeVisible();
   await card.locator('[data-project-open]').click();
-  await expect(page.locator('#project-dialog-title')).toHaveText('SeuDente');
+  await expect(page.locator('#project-dialog-title')).toHaveText('Corte & Navalha');
   await expect(page.locator('[data-project-visit]')).toHaveAttribute('href','https://zaionluz.github.io/Landing_Demo/');
   await expect(page.locator('[data-project-visit]')).toHaveText(/Explorar demo/);
   await page.keyboard.press('Escape');

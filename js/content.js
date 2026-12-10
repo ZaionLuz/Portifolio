@@ -299,11 +299,11 @@
     {
       "id": "seudente",
       "kind": "web",
-      "title": "SeuDente",
-      "image": "assets/seudente-demo.jpg",
+      "title": "Corte & Navalha",
+      "image": "assets/corte-navalha-demo.jpg",
       "imageAlt": {
-        "pt": "Captura real da landing page SeuDente, com fundo cyan e ilustração dental azul",
-        "en": "Actual screenshot of the SeuDente landing page, with a cyan background and blue dental illustration"
+        "pt": "Captura real da landing page Corte & Navalha, com fundo escuro, detalhes dourados e poste de barbearia",
+        "en": "Actual screenshot of the Corte & Navalha landing page, with a dark background, gold accents and a barber pole"
       },
       "statusCode": "demo",
       "status": {
@@ -311,12 +311,12 @@
         "en": "Interactive demo"
       },
       "summary": {
-        "pt": "Uma landing page odontológica com direção de arte editorial, dois temas azuis e agendamento demonstrativo.",
-        "en": "An editorial dental landing page with two blue themes and a demonstration appointment flow."
+        "pt": "Uma landing page de barbearia premium com tipografia editorial, temas escuro e claro e reserva demonstrativa.",
+        "en": "A premium barbershop landing page with editorial typography, dark and light themes and a demo booking flow."
       },
       "detail": {
-        "pt": "Projeto demonstrativo para a marca conceitual SeuDente. Reúne ilustração SVG original, tratamentos, perguntas frequentes e simulação de contato sem coleta de dados. O modo escuro combina dark cyan com letras azuis claras; o claro usa baby blue com letras azuis. Sem vínculo com uma clínica real.",
-        "en": "A demonstration project for the conceptual SeuDente brand. Includes original SVG artwork, treatments, FAQs and a contact simulation without data collection. Dark mode pairs dark cyan with light blue lettering; light mode pairs baby blue with blue lettering. Not affiliated with a real clinic."
+        "pt": "Projeto demonstrativo para a marca conceitual Corte & Navalha. Reúne ilustração SVG original, menu de serviços, barbeiros fictícios e simulação de reserva sem coleta de dados. O modo escuro combina preto quente com dourado e vinho; o claro usa creme com vinho. Sem vínculo com uma barbearia real.",
+        "en": "A demonstration project for the conceptual Corte & Navalha brand. Includes original SVG artwork, a service menu, fictional barbers and a booking simulation without data collection. Dark mode pairs warm black with gold and burgundy; light mode uses cream with burgundy. Not affiliated with a real barbershop."
       },
       "tags": {
         "pt": [
@@ -336,18 +336,18 @@
         "pt": [
           "Layout responsivo e ilustração SVG original",
           "Temas persistentes e acessibilidade",
-          "Tratamentos, FAQ e fluxo de agendamento demo"
+          "Serviços, barbeiros e fluxo de reserva demo"
         ],
         "en": [
           "Responsive layout and original SVG illustration",
           "Persistent themes and accessibility",
-          "Treatments, FAQ and demo appointment flow"
+          "Services, barbers and demo booking flow"
         ]
       },
       "url": "https://zaionluz.github.io/Landing_Demo/",
       "card": {
-        "pt": "Demonstração de landing page odontológica para uma marca conceitual, sem vínculo com clínica real. Tem dois temas azuis com troca persistente, tratamentos em janelas acessíveis, FAQ, jornada do paciente e agendamento simulado que não envia dados. Feita em HTML, CSS e JavaScript puros, com testes automatizados no navegador.",
-        "en": "Dental landing page demo for a conceptual brand with no link to a real clinic. It has two blue themes with a persistent switch, treatments in accessible dialogs, an FAQ, a patient journey and a simulated booking that sends no data. Built in plain HTML, CSS and JavaScript, with automated browser tests."
+        "pt": "Demonstração de landing page para a Corte & Navalha, uma barbearia premium fictícia. Tem temas escuro e claro com troca persistente, menu de serviços com preços demonstrativos, equipe de barbeiros fictícios e reserva simulada que não envia dados. Feita em HTML, CSS e JavaScript puros, com testes automatizados no navegador.",
+        "en": "Landing page demo for Corte & Navalha, a fictional premium barbershop. It has dark and light themes with a persistent switch, a service menu with demo prices, a team of fictional barbers and a simulated booking that sends no data. Built in plain HTML, CSS and JavaScript, with automated browser tests."
       },
       "category": {
         "pt": "Landing page",
@@ -368,12 +368,12 @@
         {
           "n": "SVG",
           "r": {
-            "pt": "Ilustração original do dente e favicon.",
-            "en": "Original tooth illustration and favicon."
+            "pt": "Ilustração original do poste de barbearia e favicon.",
+            "en": "Original barber pole illustration and favicon."
           }
         },
         {
-          "n": "Playwright 1.65",
+          "n": "Playwright",
           "r": {
             "pt": "Testes automatizados em navegador real.",
             "en": "Automated tests in a real browser."
@@ -387,7 +387,7 @@
           }
         },
         {
-          "n": "Instrument Serif e Manrope",
+          "n": "Bodoni Moda e Archivo",
           "r": {
             "pt": "Tipografia, com fontes alternativas locais.",
             "en": "Typography, with local fallback fonts."
@@ -396,91 +396,81 @@
       ],
       "study": {
         "pt": {
-          "intro": "Landing page demonstrativa para uma clínica odontológica fictícia, criada para exercitar direção de arte, acessibilidade e testes em um site sem framework. O próprio repositório declara que é uma marca conceitual, sem vínculo com clínica real.",
+          "intro": "Landing page demonstrativa para uma barbearia fictícia, criada para exercitar direção de arte, acessibilidade e testes em um site sem framework. Marca, serviços, preços e barbeiros são fictícios.",
           "overview": [
-            "A SeuDente é uma página única com abertura, filosofia de atendimento, cinco áreas de tratamento, jornada do paciente, perguntas frequentes e um formulário de agendamento simulado. Foi publicada como demonstração no GitHub Pages a partir de um repositório próprio, iniciado em 15 de novembro de 2026."
+            "A Corte & Navalha é uma página única com abertura, menu de serviços com preços, apresentação dos barbeiros, um trecho sobre a experiência e um formulário de reserva simulado, publicada como demonstração no GitHub Pages."
           ],
           "context": [
-            "O projeto mostra como estruturar a presença digital de uma clínica: o que precisa comunicar (cuidado, clareza e um caminho até o contato) e o que não pode inventar. Por isso não há depoimentos, avaliações, resultados clínicos nem credenciais. O campo de registro profissional (CRO) começa vazio e só aparece se for preenchido, e um teste automatizado confere essa ausência."
+            "O projeto mostra como estruturar a presença digital de uma barbearia: transmitir estilo e confiança e levar o visitante até a reserva. Os preços e profissionais são claramente identificados como fictícios."
           ],
           "visual": [
-            "Dois temas azuis, cada um com personalidade própria: no escuro, fundo ciano profundo (#083b46) com texto azul claro (#b5ddfb); no claro, azul bebê (#c5e0f4) com texto azul (#164e91). Os títulos usam Instrument Serif, com palavras em itálico para dar ênfase, e o texto usa Manrope. A ilustração do dente é um SVG original, sem imagens externas, e há estilos de impressão."
+            "Estética premium e ousada: no escuro, preto quente (#0f0d0b) com dourado latão (#c9a14a) e vinho (#b3263c); no claro, creme (#f4ede1) com vinho (#8e1b2e). Os títulos usam Bodoni Moda, com palavras em itálico dourado, e o texto usa Archivo. O poste de barbearia é um SVG original."
           ],
           "build": [
-            "HTML, CSS e JavaScript sem framework e sem build: a página funciona abrindo o index.html. O arquivo config.js reúne os dados da clínica (nome, CRO, endereço, WhatsApp e mensagem) e um indicador de demonstração que mantém o agendamento simulado. O JavaScript, de cerca de 5 KB, cuida de tema, menu, janelas de detalhe, formulário e animações de entrada. Dois fluxos do GitHub Actions rodam os testes e publicam a página."
+            "HTML, CSS e JavaScript sem framework e sem build. O config.js reúne nome, WhatsApp e mensagem, além de um indicador de demonstração que mantém a reserva simulada. O JavaScript cuida de tema, menu, janelas de detalhe, formulário e animações de entrada."
           ],
           "features": [
-            "Alternância de tema com preferência salva no navegador e transição pela View Transitions API quando disponível e sem redução de movimento.",
-            "Menu móvel que fecha com Escape e ao voltar para a largura de desktop.",
-            "Tratamentos que abrem uma janela de detalhes (elemento dialog) com rótulo ARIA, bloqueio da rolagem do fundo e retorno do foco ao botão de origem.",
-            "FAQ que pode ser operado pelo teclado.",
-            "Agendamento simulado: não envia dados nem navega. Com a demonstração desativada e um número válido em config.js, abre um rascunho no WhatsApp para o visitante confirmar.",
+            "Alternância de tema com preferência salva no navegador e transição pela View Transitions API quando disponível.",
+            "Menu móvel que fecha com Escape.",
+            "Serviços que abrem uma janela de detalhes (dialog) e já selecionam o serviço na reserva.",
+            "Reserva simulada com escolha de serviço e barbeiro: não envia dados. Com a demo desativada e um número válido, abre um rascunho no WhatsApp.",
             "Aparição das seções por IntersectionObserver, desligada para quem prefere menos movimento."
           ],
           "challenges": [
             {
-              "t": "Trocar de tema sem quebrar a experiência",
-              "d": "A mudança usa a View Transitions API quando existe e cai para uma troca direta em navegadores sem suporte ou com redução de movimento. Testes cobrem a troca e a persistência da escolha."
-            },
-            {
-              "t": "Janelas acessíveis sem biblioteca",
-              "d": "O dialog nativo recebe rótulo e descrição por ARIA, trava a rolagem do fundo e devolve o foco a quem o abriu. Um teste confere o retorno do foco."
+              "t": "Paleta ousada nos dois temas",
+              "d": "Dourado e vinho trocam de papel entre escuro e claro para manter contraste e personalidade."
             },
             {
               "t": "Parecer real sem coletar nada",
-              "d": "O formulário mostra o fluxo de contato, mas, enquanto a demonstração estiver ativa, apenas abre uma janela explicando que é uma simulação. Um teste garante que não há navegação nem envio."
+              "d": "O formulário mostra o fluxo de reserva, mas na demonstração só abre uma janela explicativa. Um teste garante que nada é enviado."
             },
             {
               "t": "Layout estável em várias larguras",
-              "d": "Os testes verificam a ausência de rolagem horizontal entre 360 e 1440 px, com ajustes em cinco pontos de quebra."
+              "d": "Os testes verificam a ausência de rolagem horizontal entre 360 e 1440 px nos dois temas."
             }
           ],
           "result": [
-            "Demonstração publicada e funcional em zaionluz.github.io/Landing_Demo, com 8 testes de navegador executados a cada push. É um projeto demonstrativo: não há cliente, clínica real ou métricas de uso."
+            "Demonstração publicada e funcional em zaionluz.github.io/Landing_Demo, com testes de navegador executados a cada push. É um projeto demonstrativo: não há cliente, barbearia real ou métricas de uso."
           ]
         },
         "en": {
-          "intro": "A demonstration landing page for a fictional dental clinic, made to practice art direction, accessibility and testing on a site with no framework. The repository itself states that it is a conceptual brand with no link to a real clinic.",
+          "intro": "A demonstration landing page for a fictional barbershop, made to practice art direction, accessibility and testing on a site with no framework. Brand, services, prices and barbers are fictional.",
           "overview": [
-            "SeuDente is a single page with an opening section, a care philosophy, five treatment areas, a patient journey, an FAQ and a simulated booking form. It is published as a demo on GitHub Pages from its own repository, started on 15 November 2026."
+            "Corte & Navalha is a single page with an opening section, a priced service menu, the barbers, a short experience section and a simulated booking form, published as a demo on GitHub Pages."
           ],
           "context": [
-            "The project shows how to structure a clinic’s digital presence: what it needs to communicate (care, clarity and a path to contact) and what it must not invent. There are no testimonials, reviews, clinical results or credentials. The professional registration (CRO) field starts empty and only shows if filled in, and an automated test checks that it is absent."
+            "The project shows how to structure a barbershop's digital presence: conveying style and trust and leading visitors to a booking. Prices and staff are clearly labelled as fictional."
           ],
           "visual": [
-            "Two blue themes, each with its own personality: dark has a deep cyan background (#083b46) with light blue text (#b5ddfb); light uses baby blue (#c5e0f4) with blue text (#164e91). Headings use Instrument Serif, with italic words for emphasis, and body text uses Manrope. The tooth illustration is an original SVG, with no external images, and there are print styles."
+            "A bold premium look: dark mode uses warm black (#0f0d0b) with brass gold (#c9a14a) and burgundy (#b3263c); light mode uses cream (#f4ede1) with burgundy (#8e1b2e). Headings use Bodoni Moda with gold italic words, and body text uses Archivo. The barber pole is an original SVG."
           ],
           "build": [
-            "Plain HTML, CSS and JavaScript with no framework or build: the page works by opening index.html. A config.js file holds the clinic data (name, CRO, address, WhatsApp and message) and a demo flag that keeps the booking simulated. About 5 KB of JavaScript handles the theme, menu, detail dialogs, form and entrance animations. Two GitHub Actions workflows run the tests and publish the page."
+            "Plain HTML, CSS and JavaScript with no framework or build. A config.js file holds the name, WhatsApp and message, plus a demo flag that keeps booking simulated. JavaScript handles the theme, menu, detail dialogs, form and entrance animations."
           ],
           "features": [
-            "Theme switch with the choice saved in the browser and a View Transitions API transition when available and motion is not reduced.",
-            "Mobile menu that closes with Escape and when returning to desktop width.",
-            "Treatments that open a detail dialog (the dialog element) with ARIA labelling, background scroll lock and focus returning to the trigger button.",
-            "An FAQ that can be operated by keyboard.",
-            "Simulated booking: it sends no data and does not navigate. With the demo flag off and a valid number in config.js, it opens a WhatsApp draft for the visitor to confirm.",
-            "Section reveal through IntersectionObserver, turned off for people who prefer reduced motion."
+            "Theme switch saved in the browser with a View Transitions API transition when available.",
+            "Mobile menu that closes with Escape.",
+            "Services open a detail dialog and preselect the service in the booking form.",
+            "Simulated booking with service and barber choice: it sends no data. With the demo flag off and a valid number, it opens a WhatsApp draft.",
+            "Section reveal through IntersectionObserver, turned off for reduced motion."
           ],
           "challenges": [
             {
-              "t": "Switching themes without breaking the experience",
-              "d": "The change uses the View Transitions API when present and falls back to an immediate swap in browsers without support or with reduced motion. Tests cover the switch and the persistence of the choice."
-            },
-            {
-              "t": "Accessible dialogs without a library",
-              "d": "The native dialog gets an ARIA label and description, locks background scroll and returns focus to whatever opened it. A test checks the focus return."
+              "t": "A bold palette in both themes",
+              "d": "Gold and burgundy swap roles between dark and light to keep contrast and personality."
             },
             {
               "t": "Feeling real without collecting anything",
-              "d": "The form shows the contact flow but, while the demo is active, only opens a window explaining it is a simulation. A test ensures there is no navigation or submission."
+              "d": "The form shows the booking flow but in demo mode only opens an explanatory window. A test ensures nothing is sent."
             },
             {
               "t": "A stable layout across widths",
-              "d": "The tests check there is no horizontal scrolling between 360 and 1440 px, with adjustments at five breakpoints."
+              "d": "Tests check there is no horizontal scrolling between 360 and 1440 px in both themes."
             }
           ],
           "result": [
-            "A published, working demo at zaionluz.github.io/Landing_Demo, with 8 browser tests run on every push. It is a demonstration project: there is no client, real clinic or usage data."
+            "A published, working demo at zaionluz.github.io/Landing_Demo, with browser tests run on every push. It is a demonstration project: there is no client, real barbershop or usage data."
           ]
         }
       }
