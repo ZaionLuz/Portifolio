@@ -143,5 +143,5 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#C7
 html:not([data-theme="light"]){--heading:#CFE8FF;--ink:#DCEBF8}
 
 /* Light mode: superfícies em rosa clarinho, sem branco */
-html[data-theme="light"]{--surface:#ECD3E6}
-html[data-theme="light"] .project-number,html[data-theme="light"] .project-media-action{background:rgba(236,211,230,.92)}
+html[data-theme="light"]{--surface:#E3C3DF}
+html[data-theme="light"] .project-number,html[data-theme="light"] .project-media-action{background:rgba(227,195,223,.92)}
