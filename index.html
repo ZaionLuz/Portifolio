@@ -35,7 +35,7 @@
  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
  <style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/geist-latin.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/geist-mono-latin.woff2) format('woff2')}</style>
  <link rel="preload" as="image" href="assets/zaion-portrait.webp" type="image/webp">
- <script>document.documentElement.classList.add('js')</script>
+ <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('fx-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('fx-intro','1');document.documentElement.classList.add('fx-intro');setTimeout(function(){document.documentElement.classList.remove('fx-intro')},1900)}}catch(e){}</script>
  <link rel="stylesheet" href="css/style.css">
  <link rel="stylesheet" href="css/enhance.css">
  <script>(function(){var t;try{t=localStorage.getItem('zaion.theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})();</script>

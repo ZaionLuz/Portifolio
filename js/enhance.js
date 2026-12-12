@@ -171,7 +171,7 @@
           if (!first && !c.hidden) first = c;
           if (!c.classList.contains("fx-in")) { if (io) io.observe(c); else c.classList.add("fx-in"); }
         });
-        Array.prototype.forEach.call(cards, function (c) { c.classList.toggle("fx-featured", c === first); });
+        var k = 0; Array.prototype.forEach.call(cards, function (c) { c.classList.remove("fx-featured"); if (!c.hidden) c.style.setProperty("--k", k++); }); if (window.__fxStack) window.__fxStack();
       };
       feature();
       new MutationObserver(function () { requestAnimationFrame(feature); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
@@ -234,25 +234,70 @@
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();
 
-/* "Ver ao vivo": fica sempre ao lado do botão "Ler estudo de caso" */
+/* "Ver ao vivo": fica sempre ao lado do botão "Ler estudo de caso" (posição sem transformações) */
 (function () {
   var grid = document.getElementById("project-grid"); if (!grid) return;
+  function offset(el, root) { var x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
   function place() {
     grid.querySelectorAll(".fx-live").forEach(function (a) {
       var card = a.closest(".project-card"), f = card && card.querySelector(".project-card-footer");
-      if (!f) return;
-      var c = card.getBoundingClientRect(), r = f.getBoundingClientRect();
-      var left = r.right - c.left + 10, fits = left + a.offsetWidth <= c.width;
-      a.style.right = "auto";
-      a.style.left = (fits ? left : r.left - c.left) + "px";
-      a.style.top = (fits ? r.top - c.top : r.bottom - c.top + 10) + "px";
-      a.style.bottom = "auto";
-      card.style.paddingBottom = fits ? "" : (a.offsetHeight + 10) + "px";
+      if (!f || !f.offsetParent) return;
+      var o = offset(f, card), left = o.x + f.offsetWidth + 10, fits = left + a.offsetWidth <= card.clientWidth;
+      a.style.right = "auto"; a.style.bottom = "auto";
+      a.style.left = (fits ? left : o.x) + "px";
+      a.style.top = (fits ? o.y : o.y + f.offsetHeight + 10) + "px";
+      card.style.paddingBottom = fits || matchMedia("(min-width: 901px)").matches ? "" : (a.offsetHeight + 10) + "px";
     });
   }
   var raf = 0, sched = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
   window.addEventListener("resize", sched);
-  new MutationObserver(sched).observe(grid, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"], childList: true });
+  new MutationObserver(sched).observe(grid, { subtree: true, attributes: true, attributeFilter: ["hidden"], childList: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sched);
   sched(); setTimeout(sched, 600);
+})();
+
+/* ===== v4: projetos em pilha + faixa que reage à rolagem ===== */
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var grid = document.getElementById("project-grid");
+  var wide = window.matchMedia("(min-width: 901px)");
+  if (grid) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      if (!wide.matches || reduced) return;
+      var cards = Array.prototype.filter.call(grid.querySelectorAll("[data-project-card]"), function (c) { return !c.hidden; });
+      var rects = cards.map(function (c) { return c.getBoundingClientRect(); });
+      var ps = cards.map(function (c, i) {
+        var next = rects[i + 1]; if (!next) return 0;
+        var h = c.offsetHeight || 1;
+        return Math.max(0, Math.min(1, 1 - (next.top - rects[i].top) / h));
+      });
+      cards.forEach(function (c, i) { c.style.setProperty("--p", ps[i].toFixed(3)); });
+    };
+    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.__fxStack = req;
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    if (wide.addEventListener) wide.addEventListener("change", function () { grid.querySelectorAll("[data-project-card]").forEach(function (c) { c.style.removeProperty("--p"); }); req(); });
+    req();
+  }
+
+  /* Faixa de tecnologias: acelera com a rolagem e inverte ao subir */
+  if (reduced) return;
+  var track, anim, last = window.scrollY, v = 0, dir = 1, raf = 0;
+  var find = function () { track = document.querySelector(".fx-marquee-track"); anim = track && track.getAnimations ? track.getAnimations()[0] : null; };
+  var loop = function () {
+    raf = 0;
+    if (!anim) { find(); if (!anim) return; }
+    v *= 0.9;
+    anim.playbackRate = dir * (1 + Math.min(v, 60) / 6);
+    if (v > 0.05) raf = requestAnimationFrame(loop); else anim.playbackRate = dir;
+  };
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, d = y - last; last = y;
+    if (d) dir = d > 0 ? 1 : -1;
+    v = Math.max(v, Math.abs(d));
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
 })();
