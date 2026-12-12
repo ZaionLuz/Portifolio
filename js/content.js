@@ -306,6 +306,7 @@
         "en": "Application"
       },
       "links": {
+        "site": "https://zaionluz.github.io/Portifolio/demos/fantasy/",
         "repo": "https://github.com/ZaionLuz/ProjetoCartolaNBA"
       },
       "tech": [
