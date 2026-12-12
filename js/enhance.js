@@ -149,3 +149,83 @@
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* ===== v3: vitrine de projetos, nome interativo e CTA final ===== */
+(function () {
+  "use strict";
+  var doc = document, root = doc.documentElement;
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && matchMedia("(pointer: fine)").matches;
+  var en = function () { return (root.lang || "").indexOf("en") === 0; };
+
+  function init() {
+    /* Primeiro projeto visível vira destaque; imagens revelam ao rolar */
+    var grid = doc.getElementById("project-grid");
+    if (grid) {
+      var io = ("IntersectionObserver" in window && !reduced) ? new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("fx-in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -12% 0px" }) : null;
+      var feature = function () {
+        var cards = grid.querySelectorAll("[data-project-card]"), first = null;
+        Array.prototype.forEach.call(cards, function (c) {
+          if (!first && !c.hidden) first = c;
+          if (!c.classList.contains("fx-in")) { if (io) io.observe(c); else c.classList.add("fx-in"); }
+        });
+        Array.prototype.forEach.call(cards, function (c) { c.classList.toggle("fx-featured", c === first); });
+      };
+      feature();
+      new MutationObserver(function () { requestAnimationFrame(feature); }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    }
+
+    /* Nome do hero: divide em letras (refaz quando o idioma reescreve o texto) */
+    var h1 = doc.getElementById("hero-title");
+    if (h1) {
+      var mo, letters = [];
+      var split = function () {
+        if (mo) mo.disconnect();
+        var idx = 0; letters = [];
+        Array.prototype.forEach.call(h1.children, function (part) {
+          if (part.querySelector(".fx-ch")) { Array.prototype.forEach.call(part.querySelectorAll(".fx-ch"), function (c) { letters.push(c); idx++; }); return; }
+          var txt = part.textContent; part.setAttribute("aria-label", txt); part.textContent = "";
+          Array.prototype.forEach.call(txt, function (ch) {
+            var s = doc.createElement("span"); s.className = "fx-ch"; s.setAttribute("aria-hidden", "true");
+            s.textContent = ch; s.style.setProperty("--fx-li", idx++); part.appendChild(s); letters.push(s);
+          });
+        });
+        if (mo) mo.observe(h1, { childList: true, subtree: true, characterData: true });
+      };
+      mo = new MutationObserver(split);
+      split();
+      if (fine && !reduced) {
+        var raf = 0, px = 0, py = 0, active = false;
+        var apply = function () {
+          raf = 0;
+          letters.forEach(function (l) {
+            if (!active) { l.style.removeProperty("--fx-w"); l.style.removeProperty("--fx-ty"); return; }
+            var r = l.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+            var k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 260);
+            l.style.setProperty("--fx-w", Math.round(650 + k * 250));
+            l.style.setProperty("--fx-ty", (-k * 6).toFixed(1) + "px");
+          });
+        };
+        h1.addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; active = true; if (!raf) raf = requestAnimationFrame(apply); });
+        h1.addEventListener("pointerleave", function () { active = false; if (!raf) raf = requestAnimationFrame(apply); });
+      }
+    }
+
+    /* CTA final antes do rodapé */
+    var footer = doc.querySelector(".site-footer");
+    if (footer && !doc.querySelector(".fx-cta")) {
+      var cta = doc.createElement("section"); cta.className = "fx-cta section-shell";
+      var paint = function () {
+        cta.setAttribute("aria-label", en() ? "Start a project" : "Começar um projeto");
+        cta.innerHTML = "<small>" + (en() ? "Next step" : "Próximo passo") + '</small><a href="#contact">' +
+          (en() ? "Let’s build something" : "Vamos criar algo juntos") + ' <span class="fx-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
+      };
+      paint(); footer.parentNode.insertBefore(cta, footer);
+      new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    }
+  }
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
+})();
