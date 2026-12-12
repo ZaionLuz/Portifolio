@@ -1,6 +1,6 @@
 # Zaion Araújo — portfólio
 
-Meu portfólio de desenvolvimento e design, feito em Aracati, Ceará. Ele reúne quem eu sou, os projetos que já apresentei, os serviços que ofereço e um jeito direto de falar comigo.
+Meu portfólio de desenvolvimento e design, feito no Brasil. Ele reúne quem eu sou, os projetos que já apresentei, os serviços que ofereço e um jeito direto de falar comigo.
 
 **Acesse:** https://zaionluz.github.io/Portifolio/
 

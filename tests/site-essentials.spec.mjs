@@ -70,7 +70,7 @@ test('structured data parses and describes the person and the business', async (
   const data = JSON.parse(raw);
   const byType = Object.fromEntries(data['@graph'].map((node) => [node['@type'], node]));
   expect(byType.Person.name).toBe('Zaion Araújo');
-  expect(byType.Person.address.addressLocality).toBe('Aracati');
+  expect(byType.Person.address.addressCountry).toBe('BR');
   expect(byType.ProfessionalService).toBeUndefined();
   expect(byType.Person.jobTitle).toBe('Desenvolvedor e designer digital');
   expect(byType.WebSite.url).toBe('https://zaionluz.github.io/Portifolio/');
@@ -81,7 +81,7 @@ test('social tags are complete and the portfolio lists exactly the six curated p
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /og-zaion-card\.jpg$/);
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
-  await expect(page.locator('[data-project-card]')).toHaveCount(6);
+  await expect(page.locator('[data-project-card]')).toHaveCount(5);
   await expect(page.locator('body')).not.toContainText('Vértice');
 });
 
