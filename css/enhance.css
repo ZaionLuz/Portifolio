@@ -204,3 +204,13 @@ html[lang="en"] #project-grid .fx-featured .project-copy:before{content:"Feature
 /* Tipografia: sem viúvas */
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
+
+/* Botão "Ler estudo de caso" no card */
+#project-grid .project-card-footer{justify-content:flex-start;gap:10px;width:fit-content;margin-top:22px;padding:11px 18px;border:1px solid var(--line-strong);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--accent);background:rgba(var(--accent-rgb),.08);transition:background-color .25s,color .25s,border-color .25s}
+html:not([data-theme="light"]) #project-grid .project-card-footer{color:#D9B8F0}
+#project-grid .project-card:hover .project-card-footer,#project-grid .project-link:focus-visible .project-card-footer{background:var(--accent);border-color:var(--accent);color:#FDFBFE}
+@media (max-width:640px){#project-grid .project-card-footer{font-size:12px;padding:10px 16px}}
+#project-grid .project-card:not(.fx-featured) .project-link{display:flex;flex-direction:column;height:100%}
+#project-grid .project-card:not(.fx-featured) .project-copy{flex:1;display:flex;flex-direction:column}
+#project-grid .project-card:not(.fx-featured) .project-card-footer{margin-top:auto}
+#project-grid .project-card:not(.fx-featured) .project-tags{margin-bottom:22px}
