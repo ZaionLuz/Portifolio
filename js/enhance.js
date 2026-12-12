@@ -233,3 +233,26 @@
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* "Ver ao vivo": fica sempre ao lado do botão "Ler estudo de caso" */
+(function () {
+  var grid = document.getElementById("project-grid"); if (!grid) return;
+  function place() {
+    grid.querySelectorAll(".fx-live").forEach(function (a) {
+      var card = a.closest(".project-card"), f = card && card.querySelector(".project-card-footer");
+      if (!f) return;
+      var c = card.getBoundingClientRect(), r = f.getBoundingClientRect();
+      var left = r.right - c.left + 10, fits = left + a.offsetWidth <= c.width;
+      a.style.right = "auto";
+      a.style.left = (fits ? left : r.left - c.left) + "px";
+      a.style.top = (fits ? r.top - c.top : r.bottom - c.top + 10) + "px";
+      a.style.bottom = "auto";
+      card.style.paddingBottom = fits ? "" : (a.offsetHeight + 10) + "px";
+    });
+  }
+  var raf = 0, sched = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
+  window.addEventListener("resize", sched);
+  new MutationObserver(sched).observe(grid, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"], childList: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sched);
+  sched(); setTimeout(sched, 600);
+})();

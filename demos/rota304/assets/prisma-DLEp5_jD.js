@@ -1,0 +1,1 @@
+export{t as PrismaClient}from"./prisma-C9U6P7tf.js";
