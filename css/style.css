@@ -34,7 +34,7 @@ h1,h2,h3,h4{color:var(--heading,var(--ink))}
 ul,ol{margin:0;padding:0}
 button{border:0;background:none}
 [hidden]{display:none!important}
-html:not(.app-ready) [data-js-only]{display:none!important}
+html:not(.js) [data-js-only]{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 ::selection{background:var(--accent);color:var(--button-ink)}
 :target{scroll-margin-top:calc(var(--header-height) + 22px)}
@@ -85,9 +85,9 @@ html:not(.app-ready) [data-js-only]{display:none!important}
 .command-trigger kbd{font-size:9px;color:var(--muted)}
 .language-toggle{font-family:var(--mono);font-size:11px}
 .menu-open{display:none}
-html:not(.app-ready) .desktop-nav{background:none;border-color:transparent}
-html:not(.app-ready) .site-header{position:relative}
-html:not(.app-ready) #nav-pill{display:none}
+html:not(.js) .desktop-nav{background:none;border-color:transparent}
+html:not(.js) .site-header{position:relative}
+html:not(.js) #nav-pill{display:none}
 /* Hero and personal identity */
 .hero{padding-top:35px;padding-bottom:29px;position:relative;isolation:isolate}
 .hero-atmosphere{position:absolute;z-index:-1;pointer-events:none;inset:-80px 0 -50px;background:radial-gradient(ellipse at 75% 35%,rgba(var(--accent-rgb),.09),transparent 48%);opacity:.95}
@@ -541,8 +541,8 @@ html.motion-reduced [data-reveal]{opacity:1;translate:none}
  .contact-form{padding:24px}
  .gh-main{grid-template-columns:1fr 1fr}
  .gh-chart,.gh-editor{padding:23px}
- html:not(.app-ready) .header-inner{flex-wrap:wrap;padding-block:20px}
- html:not(.app-ready) .desktop-nav{width:100%;order:3;justify-content:center;flex-wrap:wrap}
+ html:not(.js) .header-inner{flex-wrap:wrap;padding-block:20px}
+ html:not(.js) .desktop-nav{width:100%;order:3;justify-content:center;flex-wrap:wrap}
 }
 @media(max-width:760px){
  .hero-grid{grid-template-columns:1fr;padding-top:42px;gap:57px;padding-bottom:44px}
@@ -799,7 +799,7 @@ html.motion-reduced [data-reveal]{opacity:1;translate:none}
  .mobile-nav .nav-link{font-size:23px;min-height:49px;padding-block:11px}
  .mobile-menu-bottom .button{font-size:11px}
  .toast{font-size:11px;bottom:17px;padding:12px 15px}
- html:not(.app-ready) .desktop-nav .nav-link{font-size:10px;min-height:35px;padding:7px 10px}
+ html:not(.js) .desktop-nav .nav-link{font-size:10px;min-height:35px;padding:7px 10px}
 }
 @media(max-width:360px){
  .section-shell{width:calc(100% - 32px)}
