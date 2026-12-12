@@ -185,8 +185,9 @@
         if (mo) mo.disconnect();
         var idx = 0; letters = [];
         Array.prototype.forEach.call(h1.children, function (part) {
-          if (part.querySelector(".fx-ch")) { Array.prototype.forEach.call(part.querySelectorAll(".fx-ch"), function (c) { letters.push(c); idx++; }); return; }
-          var txt = part.textContent; part.setAttribute("aria-label", txt); part.textContent = "";
+          if (part.querySelector(".fx-ch") && part.querySelector(".sr-only")) { Array.prototype.forEach.call(part.querySelectorAll(".fx-ch"), function (c) { letters.push(c); idx++; }); return; }
+          var txt = part.textContent; part.textContent = "";
+          var sr = doc.createElement("span"); sr.className = "sr-only"; sr.textContent = txt; part.appendChild(sr);
           Array.prototype.forEach.call(txt, function (ch) {
             var s = doc.createElement("span"); s.className = "fx-ch"; s.setAttribute("aria-hidden", "true");
             s.textContent = ch; s.style.setProperty("--fx-li", idx++); part.appendChild(s); letters.push(s);
@@ -200,12 +201,15 @@
         var raf = 0, px = 0, py = 0, active = false;
         var apply = function () {
           raf = 0;
-          letters.forEach(function (l) {
-            if (!active) { l.style.removeProperty("--fx-w"); l.style.removeProperty("--fx-ty"); return; }
+          if (!active) { letters.forEach(function (l) { l.style.removeProperty("--fx-w"); l.style.removeProperty("--fx-ty"); }); return; }
+          /* lê todas as posições primeiro, depois escreve (sem layout thrash) */
+          var ks = letters.map(function (l) {
             var r = l.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
-            var k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 260);
-            l.style.setProperty("--fx-w", Math.round(650 + k * 250));
-            l.style.setProperty("--fx-ty", (-k * 6).toFixed(1) + "px");
+            return Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 260);
+          });
+          letters.forEach(function (l, i) {
+            l.style.setProperty("--fx-w", Math.round(650 + ks[i] * 250));
+            l.style.setProperty("--fx-ty", (-ks[i] * 6).toFixed(1) + "px");
           });
         };
         h1.addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; active = true; if (!raf) raf = requestAnimationFrame(apply); });

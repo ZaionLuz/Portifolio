@@ -200,3 +200,7 @@ html[lang="en"] #project-grid .fx-featured .project-copy:before{content:"Feature
  .fx-ch{transition:none}
 }
 @media print{.fx-cta{display:none}}
+
+/* Tipografia: sem viúvas */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
