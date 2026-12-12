@@ -214,3 +214,16 @@ html:not([data-theme="light"]) #project-grid .project-card-footer{color:#D9B8F0}
 #project-grid .project-card:not(.fx-featured) .project-copy{flex:1;display:flex;flex-direction:column}
 #project-grid .project-card:not(.fx-featured) .project-card-footer{margin-top:auto}
 #project-grid .project-card:not(.fx-featured) .project-tags{margin-bottom:22px}
+
+/* Link "Ver ao vivo" */
+#project-grid .project-card{position:relative}
+.fx-live{position:absolute;right:0;bottom:0;display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;color:#FDFBFE;background:var(--accent);border:1px solid var(--accent);text-decoration:none;z-index:2;transition:filter .2s,transform .2s}
+.fx-live:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.fx-live .icon{width:14px;height:14px}
+.fx-live-dot{width:7px;height:7px;border-radius:50%;background:#7CF0A6;box-shadow:0 0 0 0 rgba(124,240,166,.6);animation:fx-live 2s infinite}
+@keyframes fx-live{70%{box-shadow:0 0 0 7px rgba(124,240,166,0)}100%{box-shadow:0 0 0 0 rgba(124,240,166,0)}}
+#project-grid .project-card:has(.fx-live):hover .project-card-footer{background:rgba(var(--accent-rgb),.08);color:var(--accent);border-color:var(--line-strong)}
+html:not([data-theme="light"]) #project-grid .project-card:has(.fx-live):hover .project-card-footer{color:#D9B8F0}
+@media (max-width:640px){.fx-live{font-size:12px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){.fx-live-dot{animation:none}}
+#project-grid .project-card:has(.fx-live) .project-copy{padding-bottom:0}#project-grid .project-card:has(.fx-live) .project-link{padding-bottom:0}
