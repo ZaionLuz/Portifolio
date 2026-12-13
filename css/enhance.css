@@ -323,3 +323,6 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
 .fx-stats{margin-top:18px;font:12px/1.6 var(--font-mono,monospace);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
 .fx-stats b{color:var(--text);font-weight:600}
 @media (prefers-reduced-motion:reduce){.fx-lens{display:none}.fx-demo[open]{animation:none}::view-transition-group(fx-shot){animation:none}}
+
+/* Acabamento: grade de tecnologias sem card órfão */
+@media(min-width:641px){.skills-grid>.skill-card:last-child:nth-child(odd){grid-column:1/-1}}
