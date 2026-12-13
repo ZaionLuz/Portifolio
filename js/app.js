@@ -387,7 +387,13 @@
   }
   function openProject(id, trigger) {
     if (!projectData(id)) return;
-    state.project = id; state.projectTab = "about"; state.zoomed = false; renderProject(); openDialog($("#project-dialog"), trigger);
+    state.project = id; state.projectTab = "about"; state.zoomed = false;
+    var card = doc.querySelector('[data-project-card="' + id + '"] .project-media img');
+    var go = function () { renderProject(); openDialog($("#project-dialog"), trigger); };
+    if (!doc.startViewTransition || state.reduced || !card) { go(); return; }
+    card.style.viewTransitionName = "fx-shot";
+    var vt = doc.startViewTransition(function () { card.style.viewTransitionName = ""; go(); var img = $("#project-detail-content .project-preview img"); if (img) img.style.viewTransitionName = "fx-shot"; });
+    vt.finished.finally(function () { var img = $("#project-detail-content .project-preview img"); if (img) img.style.viewTransitionName = ""; });
   }
   function selectProjectTab(id, focus) {
     if (["about","scope","preview"].indexOf(id) < 0) return;
@@ -418,6 +424,7 @@
   function printCV() { if (state.dialog) closeDialog(state.dialog, false); global.print(); }
   function commands() {
     var list = ["home","about","projects","stack","github","services","contact"].map(function (id) { return { id: "nav-" + id, title: t("nav." + id), group: t("palette.navigation"), keywords: id + " navegar section", run: function () { navigateTo(id); } }; });
+    data.projects.forEach(function (p) { if (p.links && p.links.site) list.push({ id: "live-" + p.id, title: L("Abrir ao vivo: ", "Open live: ") + p.title, group: L("Demos ao vivo", "Live demos"), keywords: "demo ao vivo live site " + p.id, run: function () { if (global.__fxDemo && global.__fxDemo(p.id)) return; global.open(p.links.site, "_blank", "noopener,noreferrer"); } }); });
     data.projects.forEach(function (p) { list.push({ id: "project-" + p.id, title: p.title, group: t("palette.projects"), keywords: p.kind + " projeto marca site " + p.tags[state.lang].join(" "), run: function (origin) { openProject(p.id, origin); } }); });
     [
       ["theme", t("palette.toggleTheme"), "dark light claro escuro", toggleTheme],
