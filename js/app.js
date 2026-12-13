@@ -357,6 +357,19 @@
     var S = p.study && p.study[state.lang]; if (!S) return "";
     var titles = { overview: L("Visão geral","Overview"), context: L("Contexto e objetivo","Context and goal"), visual: L("Conceito e direção visual","Concept and visual direction"), build: L("Desenvolvimento e implementação","Development and implementation"), features: L("Funcionalidades","Features"), challenges: L("Desafios e soluções","Challenges and solutions"), result: L("Resultado e status","Result and status") };
     var n = 0, html = '<div class="case-study"><p class="case-intro">' + escapeHTML(S.intro) + '</p>';
+    var M = {
+      rota304: [["16", L("tabelas no banco de dados","database tables")], ["72", L("rotas de API","API routes")], ["9", L("telas no sistema","app screens")], ["39", L("testes automatizados","automated tests")]],
+      fantasy: [["98", L("rotas de API","API routes")], ["140", L("jogadores simulados","simulated players")], ["16", L("rodadas na demo","rounds in the demo")], ["3", L("interfaces: celular, desktop e terminal","interfaces: mobile, desktop and terminal")]]
+    }[p.id];
+    if (M) html += '<div class="case-metrics" aria-label="' + escapeHTML(L("Números do projeto, contados no código","Project numbers, counted in the code")) + '">' + M.map(function (m) { return '<div><strong data-count="' + m[0] + '">' + m[0] + '</strong><span>' + escapeHTML(m[1]) + '</span></div>'; }).join("") + '</div>';
+    var F = p.id === "rota304" ? [
+      ["assets/rota304-mesas.webp", L("19h02 · Mesa aberta","7:02 pm · Table opened"), L("O garçom toca na mesa livre no mapa do salão e entra com o PIN dele.","The waiter taps a free table on the floor map and signs in with their PIN.")],
+      ["assets/rota304-com.webp", L("19h04 · Pedido lançado","7:04 pm · Order placed"), L("Os itens vão para a comanda pelo celular, com observações por item.","Items go onto the order from the phone, with notes per item.")],
+      ["assets/rota304-kds.webp", L("19h04 · Cozinha recebe","7:04 pm · Kitchen receives it"), L("No mesmo segundo o pedido aparece na tela da cozinha e do bar, em tempo real.","In the same second the order shows up on the kitchen and bar screens, in real time.")],
+      ["assets/rota304-caixa.webp", L("20h10 · Conta fechada","8:10 pm · Bill closed"), L("O caixa divide a conta, aplica a taxa de serviço e recebe no PIX.","The cashier splits the bill, adds the service charge and takes payment by PIX.")],
+      ["assets/rota304-rel.webp", L("23h30 · Dia fechado","11:30 pm · Day closed"), L("O dono vê faturamento, itens mais vendidos e horários de pico nos relatórios.","The owner sees revenue, best sellers and peak hours in the reports.")]
+    ] : null;
+    if (F) { n += 1; html += '<section class="case-block case-flow-block"><h3><span>' + (n < 10 ? "0" : "") + n + "</span>" + escapeHTML(L("Uma noite no restaurante","One night at the restaurant")) + '</h3><div class="case-flow"><div class="case-flow-screen">' + F.map(function (f, i) { return '<img src="' + f[0] + '" alt="" loading="lazy" width="1000" height="640"' + (i ? '' : ' class="on"') + '>'; }).join("") + '</div><ol class="case-flow-steps">' + F.map(function (f, i) { return '<li data-flow="' + i + '"' + (i ? '' : ' class="on"') + '><strong>' + escapeHTML(f[1]) + '</strong><p>' + escapeHTML(f[2]) + '</p></li>'; }).join("") + '</ol></div></section>'; }
     ["overview","context","visual","build","features","challenges","result"].forEach(function (key) {
       var v = S[key]; if (!v || !v.length) return; n += 1;
       var body = key === "features" ? '<ul class="case-list">' + v.map(function (x) { return "<li>" + escapeHTML(x) + "</li>"; }).join("") + "</ul>"

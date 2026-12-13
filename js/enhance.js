@@ -436,3 +436,22 @@
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
 })();
+(function () {
+  /* Estudo de caso: números contam ao aparecer; linha do tempo troca a tela conforme a rolagem */
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function wire(root) {
+    if (!root || root.__fx) return; root.__fx = true;
+    var scroller = root.closest("dialog") || null;
+    if (!reduced) root.querySelectorAll(".case-metrics [data-count]").forEach(function (el) {
+      var end = +el.getAttribute("data-count"), t0 = 0;
+      var step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      el.textContent = "0"; requestAnimationFrame(step);
+    });
+    var flow = root.querySelector(".case-flow"); if (!flow) return;
+    var imgs = flow.querySelectorAll(".case-flow-screen img"), steps = flow.querySelectorAll(".case-flow-steps li");
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var i = +e.target.getAttribute("data-flow"); steps.forEach(function (s, j) { s.classList.toggle("on", j === i); }); imgs.forEach(function (im, j) { im.classList.toggle("on", j === i); }); }); }, { root: null, rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+  var host = document.getElementById("project-detail-content");
+  if (host) new MutationObserver(function () { var cs = host.querySelector(".case-study"); if (cs) wire(cs); }).observe(host, { childList: true, subtree: true });
+})();
