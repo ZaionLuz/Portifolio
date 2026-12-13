@@ -368,23 +368,16 @@ test('reduced motion keeps the portrait still while manual controls work', async
   await expect(page.locator('.orb-tools-list')).toContainText('JavaScript');
   await expect(page.locator('.orb-learning')).toContainText('Python');
 });
-test('portrait rotates automatically and pauses on focus and reduced motion', async ({ page }) => {
-  test.setTimeout(45000);
+test('portrait stays on the photo until the visitor turns it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion:'no-preference' });
   await ready(page);
-  await expect(page.locator('#intro')).not.toBeVisible();
   const orb=page.locator('#identity-card');
-  await expect(orb).toHaveAttribute('aria-pressed','true',{timeout:14000});
-  await orb.focus();
   await page.clock.install();
-  await page.clock.fastForward(24000);
-  await expect(orb).toHaveAttribute('aria-pressed','true');
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.locator('html')).toHaveClass(/motion-reduced/);
-  await orb.evaluate(el=>el.blur());
-  await page.clock.fastForward(24000);
-  await expect(orb).toHaveAttribute('aria-pressed','true');
+  await page.clock.fastForward(30000);
+  await expect(orb).toHaveAttribute('aria-pressed','false');
   await orb.focus();
+  await page.keyboard.press('Enter');
+  await expect(orb).toHaveAttribute('aria-pressed','true');
   await page.keyboard.press('Enter');
   await expect(orb).toHaveAttribute('aria-pressed','false');
 });

@@ -492,3 +492,13 @@
   }
   if (/^#(recrutador|recruiter)$/.test(location.hash) || /[?&](recrutador|recruiter)\b/.test(location.search)) setTimeout(open, 400);
 })();
+(function () {
+  /* Ferramentas sempre visíveis em volta do retrato */
+  var stage = document.querySelector(".identity-stage"); if (!stage || stage.querySelector(".fx-tools")) return;
+  var tools = [["HTML e CSS", -62, -30], ["JavaScript", 58, -40], ["TypeScript", 66, 6], ["React", -64, 14], ["Node.js", 50, 42], ["Python", -46, 46], ["Git", 4, -54], ["Design", 2, 56, 1]];
+  var ul = document.createElement("ul"); ul.className = "fx-tools"; ul.setAttribute("aria-label", document.documentElement.lang === "en" ? "Tools I use" : "Ferramentas que uso");
+  tools.forEach(function (t, i) { var li = document.createElement("li"); li.textContent = t[0]; li.style.setProperty("--x", t[1] + "%"); li.style.setProperty("--y", t[2] + "%"); li.style.setProperty("--d", (-i * .7) + "s"); ul.appendChild(li); });
+  var mobile = matchMedia("(max-width: 760px)");
+  function place() { var host = mobile.matches ? stage.parentNode : stage; if (ul.parentNode !== host) { if (mobile.matches) stage.parentNode.insertBefore(ul, stage.nextSibling); else stage.appendChild(ul); } }
+  place(); if (mobile.addEventListener) mobile.addEventListener("change", place);
+})();

@@ -139,8 +139,8 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#C7
 }
 @keyframes fx-rise-lite{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 
-/* Dark mode: texto em baby blue */
-html:not([data-theme="light"]){--heading:#CFE8FF;--ink:#DCEBF8}
+/* Tema escuro: títulos e texto no mesmo branco rosado da paleta; destaque orquídea, mesma família do roxo do tema claro */
+html:not([data-theme="light"]){--heading:#F6E9F1;--ink:#EEE3EA;--accent:#CF95DC;--accent-bright:#E4BCEF;--accent-rgb:207,149,220;--primary-gradient:linear-gradient(115deg,#5B2A78,#6A3488 55%,#6A3488);--primary-hover-gradient:linear-gradient(115deg,#6B3590,#7A3F9C 55%,#7A3F9C);--action-bg:#6A3488;--action-hover:#7A3F9C}
 
 /* Light mode: superfícies em rosa clarinho, sem branco */
 html[data-theme="light"]{--surface:#E2CFEF}
@@ -371,3 +371,24 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
 .fx-rec-act a,.fx-rec-act button{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;text-decoration:none}
 .fx-rec-act .pri{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:640px){.fx-rec{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0;margin:0}.fx-rec-in{padding:22px 18px}}
+
+/* v12: topo — sem giro automático, ferramentas sempre visíveis em volta do retrato, nome na primeira tela do celular */
+.orb-caption,.orb-manual{display:none!important}
+.fx-tools{list-style:none;margin:0;padding:0}
+.fx-tools li{font:500 12px/1 var(--mono,monospace);padding:8px 12px;border-radius:99px;border:1px solid var(--line-strong,var(--line));background:var(--surface);color:var(--ink);white-space:nowrap;box-shadow:0 8px 24px rgba(var(--accent-rgb),.12)}
+.fx-tools li.learn{border-style:dashed;color:var(--muted)}
+@media (min-width:761px){
+ .identity-stage{position:relative}
+ .fx-tools li{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r,54%) * -1)) rotate(calc(var(--a) * -1));transform-origin:0 0}
+ .fx-tools li{transform:none;left:calc(50% + var(--x));top:calc(50% + var(--y));translate:-50% -50%;animation:fx-float 6s ease-in-out infinite;animation-delay:var(--d)}
+}
+@keyframes fx-float{50%{margin-top:-6px}}
+@media (max-width:760px){
+ .portrait-portfolio .identity-column{max-width:none;width:100%;padding:0}
+ .portrait-portfolio .identity-column .identity-stage{width:210px;max-width:210px;margin:14px auto 0}
+ .portrait-portfolio .hero-grid{gap:22px;padding-top:18px}
+ .portrait-portfolio .orb-controls,.portrait-portfolio .identity-under{display:none}
+ .fx-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 0}
+ .fx-tools li{font-size:11px;padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){.fx-tools li{animation:none}}

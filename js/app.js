@@ -488,7 +488,7 @@
     card.setAttribute("aria-label", state.flipped ? L("Girar para voltar à minha foto", "Rotate back to my photo") : t("hero.flipAria"));    scheduleOrb();
   }
   function scheduleOrb() {
-    global.clearTimeout(timers.orb);
+    global.clearTimeout(timers.orb); return; /* sem giro automático: o retrato só gira quando a pessoa clica */
     if (!doc || state.reduced || doc.hidden || !orbVisible || orbHovered || orbFocused) return;
     timers.orb = global.setTimeout(function () {
       if (!state.dialog && !state.reduced && !doc.hidden && orbVisible && !orbHovered && !orbFocused) flipCard();
