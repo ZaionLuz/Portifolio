@@ -291,3 +291,13 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
 .fx-hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .fx-hw>span{display:inline-block;transform:translateY(calc((1 - var(--wp,1)) * 105%)) rotate(calc((1 - var(--wp,1)) * 6deg));transform-origin:left bottom;will-change:transform}
 @media (prefers-reduced-motion:reduce){.fx-hw>span{transform:none}.fx-sec::before{transform:none}}
+/* v7: topo 3D — retrato inclina com mouse, giroscópio ou rolagem; camadas em profundidade e reflexo */
+.fx-3d{display:block;position:relative;transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.fx-3d.live{transition:transform .12s linear}
+.fx-3d .portrait-halo-window{transform:translateZ(-60px) scale(1.08)}
+.fx-3d .identity-card{transform:translateZ(40px)}
+.fx-3d .fx-glare{position:absolute;inset:0;border-radius:50%;pointer-events:none;transform:translateZ(41px);background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:soft-light;opacity:var(--go,0);transition:opacity .4s}
+.fx-3d .fx-ring{position:absolute;inset:-6%;border-radius:50%;border:1px solid var(--accent);opacity:.35;pointer-events:none;transform:translateZ(90px) rotateX(68deg);animation:fx-ring 14s linear infinite}
+.fx-3d .fx-ring+.fx-ring{inset:-12%;opacity:.2;transform:translateZ(-30px) rotateY(70deg);animation-duration:20s;animation-direction:reverse}
+@keyframes fx-ring{to{rotate:z 360deg}}
+@media (prefers-reduced-motion:reduce){.fx-3d{transform:none!important}.fx-3d .fx-ring{animation:none}}

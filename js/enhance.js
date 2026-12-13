@@ -345,3 +345,24 @@
   secs.forEach(function (s) { var h = s.querySelector("h2"); if (h) new MutationObserver(function () { if (!busy) build(); }).observe(h, { childList: true, characterData: true, subtree: true }); });
   build();
 })();
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var stage = document.querySelector(".identity-stage"), card = document.getElementById("identity-card");
+  if (!stage || !card) return;
+  var w = document.createElement("span"); w.className = "fx-3d";
+  var halo = stage.querySelector(".portrait-halo-window"); stage.insertBefore(w, halo || card);
+  if (halo) w.appendChild(halo); w.appendChild(card);
+  ["fx-ring", "fx-ring", "fx-glare"].forEach(function (c) { var s = document.createElement("span"); s.className = c; s.setAttribute("aria-hidden", "true"); w.appendChild(s); });
+  var tx = 0, ty = 0, src = "scroll", raf = 0;
+  function apply() { raf = 0; w.style.setProperty("--rx", (-ty * 16).toFixed(2) + "deg"); w.style.setProperty("--ry", (tx * 18).toFixed(2) + "deg"); w.style.setProperty("--gx", (50 + tx * 40) + "%"); w.style.setProperty("--gy", (40 + ty * 40) + "%"); w.style.setProperty("--go", src === "scroll" ? ".5" : "1"); }
+  function req() { if (!raf) raf = requestAnimationFrame(apply); }
+  function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+  if (matchMedia("(pointer: fine)").matches) {
+    addEventListener("pointermove", function (e) { var r = w.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; src = "mouse"; w.classList.add("live"); tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * .9)); ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height * .9)); req(); }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () { w.classList.remove("live"); tx = ty = 0; req(); });
+  } else {
+    addEventListener("deviceorientation", function (e) { if (e.gamma == null) return; src = "gyro"; w.classList.add("live"); tx = clamp(e.gamma / 30); ty = clamp((e.beta - 45) / 30); req(); }, { passive: true });
+    addEventListener("scroll", function () { if (src === "gyro") return; var r = w.getBoundingClientRect(); var p = (r.top + r.height / 2) / innerHeight - .5; ty = clamp(-p * 1.4); tx = clamp(Math.sin(scrollY / 180) * .35); req(); }, { passive: true });
+  }
+  req();
+})();
