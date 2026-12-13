@@ -301,3 +301,24 @@
     if (!raf) raf = requestAnimationFrame(loop);
   }, { passive: true });
 })();
+(function () {
+  var t = document.getElementById("hero-title");
+  if (t && "IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { t.classList.add("fx-seen"); io.disconnect(); } }, { threshold: .3 }); io.observe(t); } else if (t) t.classList.add("fx-seen");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ps = document.querySelectorAll(".about-story p"), groups = [], busy = false;
+  function split(p) {
+    if (p.querySelector(".fx-w")) return;
+    var txt = p.textContent; p.setAttribute("aria-label", txt); p.textContent = "";
+    txt.split(/(\s+)/).forEach(function (w) { if (/^\s+$/.test(w)) p.appendChild(document.createTextNode(w)); else if (w) { var s = document.createElement("span"); s.className = "fx-w"; s.setAttribute("aria-hidden", "true"); s.textContent = w; p.appendChild(s); } });
+  }
+  function build() { busy = true; groups = []; Array.prototype.forEach.call(ps, function (p) { split(p); groups.push({ p: p, w: p.querySelectorAll(".fx-w") }); }); busy = false; tick(); }
+  var raf = 0;
+  function tick() {
+    raf = 0; var vh = innerHeight;
+    groups.forEach(function (g) { var r = g.p.getBoundingClientRect(); var pr = (vh * .88 - r.top) / (r.height + vh * .35); pr = Math.max(0, Math.min(1, pr)); var n = Math.round(pr * g.w.length); for (var i = 0; i < g.w.length; i++) g.w[i].classList.toggle("on", i < n); });
+  }
+  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener("resize", function () { if (!raf) raf = requestAnimationFrame(tick); });
+  new MutationObserver(function () { if (!busy) build(); }).observe(document.querySelector(".about-story") || document.body, { childList: true, subtree: true, characterData: true });
+  build();
+})();

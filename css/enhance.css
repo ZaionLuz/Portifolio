@@ -272,3 +272,16 @@ html.fx-intro body::after{content:"";position:fixed;left:50%;top:50%;width:132px
 html.fx-intro.fx-ready #hero-title .fx-ch{animation-delay:calc(var(--fx-li,0) * 45ms + 1.05s)}
 html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-rise-in 1s cubic-bezier(.16,1,.3,1) 1.15s both}
 @keyframes fx-rise-in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* v5: título só anima quando aparece; leitura palavra por palavra; imagens que se abrem na rolagem */
+#hero-title:not(.fx-seen) .fx-ch{animation-play-state:paused!important}
+.fx-w{transition:opacity .35s ease,filter .35s ease;opacity:.18;filter:blur(1.5px)}
+.fx-w.on{opacity:1;filter:none}
+@supports (animation-timeline:view()){
+ @media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .project-link img{animation:fx-open linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  .project-card{animation:fx-tilt linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+ }
+}
+@keyframes fx-open{from{clip-path:inset(18% 14% round 28px);scale:1.25}to{clip-path:inset(0 round 0);scale:1}}
+@keyframes fx-tilt{from{transform:perspective(900px) rotateX(14deg) translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fx-w{opacity:1;filter:none}}
