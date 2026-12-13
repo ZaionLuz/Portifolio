@@ -418,23 +418,6 @@
     addEventListener("scroll", function () { if (cur) { lens.classList.remove("on"); cur = null; } }, { passive: true });
   }
 
-  /* Rodapé: métricas reais desta visita */
-  var foot = document.querySelector(".site-footer");
-  if (foot && window.performance && performance.getEntriesByType) {
-    var box = document.createElement("p"); box.className = "fx-stats"; foot.appendChild(box);
-    var render = function () {
-      var nav = performance.getEntriesByType("navigation")[0], res = performance.getEntriesByType("resource");
-      var bytes = (nav ? (nav.transferSize || nav.encodedBodySize || 0) : 0) + res.reduce(function (s, r) { return s + (r.transferSize || r.encodedBodySize || 0); }, 0);
-      var load = nav && nav.loadEventEnd ? nav.loadEventEnd / 1000 : performance.now() / 1000;
-      var fmt = function (n, d) { return n.toFixed(d).replace(".", en() ? "." : ","); };
-      var items = en()
-        ? ["This visit: <b>" + Math.round(bytes / 1024) + " KB</b>", "<b>" + (res.length + 1) + "</b> files", "loaded in <b>" + fmt(load, 2) + " s</b>", "Lighthouse (lab): <b>99</b> desktop performance · <b>100</b> accessibility · <b>100</b> SEO", "no framework, no tracking"]
-        : ["Esta visita: <b>" + Math.round(bytes / 1024) + " KB</b>", "<b>" + (res.length + 1) + "</b> arquivos", "carregou em <b>" + fmt(load, 2) + " s</b>", "Lighthouse (laboratório): <b>99</b> desempenho no desktop · <b>100</b> acessibilidade · <b>100</b> SEO", "sem framework, sem rastreamento"];
-      box.innerHTML = items.map(function (i) { return "<span>" + i + "</span>"; }).join("");
-    };
-    if (document.readyState === "complete") setTimeout(render, 0); else addEventListener("load", function () { setTimeout(render, 0); });
-    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  }
 })();
 (function () {
   /* Estudo de caso: números contam ao aparecer; linha do tempo troca a tela conforme a rolagem */

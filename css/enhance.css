@@ -320,8 +320,6 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
 .fx-demo[open]{animation:fx-demo-in .45s cubic-bezier(.16,1,.3,1)}
 @keyframes fx-demo-in{from{opacity:0;transform:scale(.92) translateY(20px)}}
 @media (max-width:640px){.fx-demo{width:100vw;height:100dvh;border:0;border-radius:0;margin:0}}
-.fx-stats{margin-top:18px;font:12px/1.6 var(--font-mono,monospace);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
-.fx-stats b{color:var(--text);font-weight:600}
 @media (prefers-reduced-motion:reduce){.fx-lens{display:none}.fx-demo[open]{animation:none}::view-transition-group(fx-shot){animation:none}}
 /* v9: números reais e linha do tempo no estudo de caso */
 .case-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:22px 0 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
