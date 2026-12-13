@@ -342,3 +342,6 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
 .case-flow-steps p{margin:0}
 @media (max-width:760px){.case-flow{grid-template-columns:1fr}.case-flow-screen{top:96px;z-index:1}.case-flow-steps li{min-height:30vh}}
 @media (prefers-reduced-motion:reduce){.case-flow-screen img{transition:none}}
+
+/* Acabamento: grade de tecnologias sem card órfão */
+@media(min-width:641px){.skills-grid>.skill-card:last-child:nth-child(odd){grid-column:1/-1}}
