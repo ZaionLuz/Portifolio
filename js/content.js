@@ -250,6 +250,206 @@
       }
     },
     {
+      "id": "barbermanager",
+      "kind": "web",
+      "title": "BarberManager · Agenda para Barbearias",
+      "image": "assets/barbermanager.jpg",
+      "imageAlt": {
+        "pt": "Captura real do BarberManager: agenda do dia no painel do computador e página de agendamento no celular",
+        "en": "Actual screenshot of BarberManager: the day's schedule on the desktop dashboard and the booking page on a phone"
+      },
+      "gallery": [
+        {
+          "src": "assets/barbermanager-inicio.webp",
+          "alt": {
+            "pt": "Página inicial",
+            "en": "Home page"
+          }
+        },
+        {
+          "src": "assets/barbermanager-agenda.webp",
+          "alt": {
+            "pt": "Agenda do dia no painel",
+            "en": "Day schedule on the dashboard"
+          }
+        },
+        {
+          "src": "assets/barbermanager-relatorio.webp",
+          "alt": {
+            "pt": "Relatório de faturamento",
+            "en": "Revenue report"
+          }
+        },
+        {
+          "src": "assets/barbermanager-celular.webp",
+          "alt": {
+            "pt": "Cliente marcando horário pelo celular",
+            "en": "Customer booking from a phone"
+          }
+        },
+        {
+          "src": "assets/barbermanager-assinatura.webp",
+          "alt": {
+            "pt": "Assinatura pelo Mercado Pago",
+            "en": "Mercado Pago subscription"
+          }
+        }
+      ],
+      "statusCode": "website",
+      "status": {
+        "pt": "SaaS completo",
+        "en": "Complete SaaS"
+      },
+      "summary": {
+        "pt": "Agenda online para barbearias no modelo SaaS: cada barbearia tem seu endereço e os clientes marcam pelo celular.",
+        "en": "Online booking for barbershops as a SaaS: each shop gets its own address and customers book from their phone."
+      },
+      "detail": {
+        "pt": "Sistema SaaS de agendamento para barbearias. Cada barbearia cria a conta, cadastra barbeiros e serviços e ganha um subdomínio próprio onde os clientes marcam horário pelo celular, sem instalar nada e sem criar conta. Tem painel com agenda, clientes, relatório de faturamento e cobrança recorrente pelo Mercado Pago.",
+        "en": "A booking SaaS for barbershops. Each shop signs up, adds barbers and services and gets its own subdomain where customers book from their phone, with no app and no account. It has a dashboard with schedule, clients, revenue report and recurring billing through Mercado Pago."
+      },
+      "tags": {
+        "pt": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "SaaS"
+        ],
+        "en": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "SaaS"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Várias barbearias no mesmo sistema, cada uma vendo só os próprios dados",
+          "Subdomínio por barbearia com HTTPS automático",
+          "Agendamento sem horário duplicado, travado no banco",
+          "Assinatura mensal por Pix ou cartão via Mercado Pago",
+          "Deploy na Oracle Cloud com backup diário"
+        ],
+        "en": [
+          "Many barbershops on one system, each seeing only its own data",
+          "A subdomain per shop with automatic HTTPS",
+          "Booking with no double slots, locked in the database",
+          "Monthly subscription by Pix or card through Mercado Pago",
+          "Deployment on Oracle Cloud with daily backups"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/barbermanager-web",
+      "card": {
+        "pt": "Agenda online para barbearias no modelo SaaS. Cada barbearia ganha um endereço próprio onde o cliente escolhe serviço, barbeiro e horário pelo celular, sem criar conta. O painel tem agenda do dia, clientes, relatório de faturamento e assinatura mensal pelo Mercado Pago.",
+        "en": "Online booking for barbershops as a SaaS. Each shop gets its own address where customers pick a service, barber and time from their phone, with no account. The dashboard has the day's schedule, clients, revenue report and a monthly Mercado Pago subscription."
+      },
+      "category": {
+        "pt": "Sistema web",
+        "en": "Web system"
+      },
+      "links": {
+        "repo": "https://github.com/ZaionLuz/barbermanager-web"
+      },
+      "tech": [
+        {
+          "n": "Python + Django",
+          "r": {
+            "pt": "Painel, página pública de agendamento e regras de negócio.",
+            "en": "Dashboard, public booking page and business rules."
+          }
+        },
+        {
+          "n": "PostgreSQL",
+          "r": {
+            "pt": "Banco com trava por barbeiro para nunca gravar dois horários iguais.",
+            "en": "Database with a per-barber lock so two bookings never take the same slot."
+          }
+        },
+        {
+          "n": "Mercado Pago",
+          "r": {
+            "pt": "Assinatura recorrente com 14 dias grátis e webhook verificado por HMAC.",
+            "en": "Recurring subscription with a 14-day trial and an HMAC-verified webhook."
+          }
+        },
+        {
+          "n": "Caddy + Gunicorn + GitHub Actions",
+          "r": {
+            "pt": "HTTPS por subdomínio sob demanda e testes a cada push em SQLite e PostgreSQL.",
+            "en": "On-demand HTTPS per subdomain and tests on every push in SQLite and PostgreSQL."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Um produto SaaS de verdade: várias barbearias no mesmo sistema, cada uma com sua página, sua agenda e sua assinatura.",
+          "overview": [
+            "O BarberManager cobre o ciclo inteiro de uma barbearia: o cliente marca pelo celular, o barbeiro acompanha a agenda do dia e o dono vê o faturamento."
+          ],
+          "context": [
+            "Muitas barbearias ainda marcam horário por mensagem e caderno, o que gera horários duplicados e clientes esquecidos. A ideia foi um sistema que qualquer barbearia pudesse assinar e começar a usar no mesmo dia."
+          ],
+          "build": [
+            "Django com PostgreSQL, separação de dados por barbearia (multi-tenant) e subdomínio próprio para cada uma, com HTTPS emitido automaticamente na primeira visita. A cobrança usa o Mercado Pago com webhook verificado."
+          ],
+          "features": [
+            "Página pública: serviço, barbeiro, dia e horário livre de verdade.",
+            "Agenda do dia com concluir, cancelar e WhatsApp do cliente.",
+            "Clientes com histórico e total gasto.",
+            "Relatório de faturamento por período, barbeiro e serviço.",
+            "Assinatura com 14 dias grátis, Pix ou cartão.",
+            "Tema claro e escuro e recuperação de senha por e-mail."
+          ],
+          "challenges": [
+            {
+              "t": "Nunca dois clientes no mesmo horário",
+              "d": "A gravação trava o barbeiro no banco, então dois clientes marcando no mesmo segundo nunca pegam o mesmo horário."
+            },
+            {
+              "t": "Cada barbearia só vê o que é dela",
+              "d": "Todas as consultas passam pela barbearia da conta logada, e o preço fica registrado no agendamento para reajustes não mudarem o passado."
+            }
+          ],
+          "result": [
+            "SaaS completo com 52 testes automáticos rodando no GitHub Actions em SQLite e PostgreSQL, e deploy documentado na Oracle Cloud."
+          ]
+        },
+        "en": {
+          "intro": "A real SaaS product: many barbershops on one system, each with its own page, schedule and subscription.",
+          "overview": [
+            "BarberManager covers a barbershop's whole cycle: the customer books from their phone, the barber follows the day's schedule and the owner sees revenue."
+          ],
+          "context": [
+            "Many barbershops still book by text message and notebook, which leads to double bookings and forgotten clients. The goal was a system any shop could subscribe to and start using the same day."
+          ],
+          "build": [
+            "Django with PostgreSQL, data separated per shop (multi-tenant) and a subdomain for each one, with HTTPS issued automatically on the first visit. Billing uses Mercado Pago with a verified webhook."
+          ],
+          "features": [
+            "Public page: service, barber, day and a truly free slot.",
+            "Day schedule with complete, cancel and the client's WhatsApp.",
+            "Clients with history and total spent.",
+            "Revenue report by period, barber and service.",
+            "Subscription with a 14-day trial, Pix or card.",
+            "Light and dark themes and password recovery by email."
+          ],
+          "challenges": [
+            {
+              "t": "Never two customers in one slot",
+              "d": "Saving a booking locks the barber in the database, so two customers booking in the same second never get the same time."
+            },
+            {
+              "t": "Each shop sees only its own data",
+              "d": "Every query goes through the logged-in shop, and the price is stored on the booking so later price changes don't alter the past."
+            }
+          ],
+          "result": [
+            "A complete SaaS with 52 automated tests running on GitHub Actions in SQLite and PostgreSQL, and a documented Oracle Cloud deployment."
+          ]
+        }
+      }
+    },
+    {
       "id": "fantasy",
       "kind": "web",
       "title": "Fantasy Basquete",

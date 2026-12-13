@@ -81,7 +81,7 @@ test('social tags are complete and the portfolio lists exactly the six curated p
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /og-zaion-card\.jpg$/);
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
-  await expect(page.locator('[data-project-card]')).toHaveCount(5);
+  await expect(page.locator('[data-project-card]')).toHaveCount(6);
   await expect(page.locator('body')).not.toContainText('Vértice');
 });
 

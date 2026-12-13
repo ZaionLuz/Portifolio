@@ -359,6 +359,7 @@
     var n = 0, html = '<div class="case-study"><p class="case-intro">' + escapeHTML(S.intro) + '</p>';
     var M = {
       rota304: [["16", L("tabelas no banco de dados","database tables")], ["72", L("rotas de API","API routes")], ["9", L("telas no sistema","app screens")], ["39", L("testes automatizados","automated tests")]],
+      barbermanager: [["52", L("testes automatizados","automated tests")], ["37", L("rotas no sistema","app routes")], ["6", L("tabelas no banco de dados","database tables")], ["14", L("dias grátis na assinatura","free trial days")]],
       fantasy: [["98", L("rotas de API","API routes")], ["140", L("jogadores simulados","simulated players")], ["16", L("rodadas na demo","rounds in the demo")], ["3", L("interfaces: celular, desktop e terminal","interfaces: mobile, desktop and terminal")]]
     }[p.id];
     if (M) html += '<div class="case-metrics" aria-label="' + escapeHTML(L("Números do projeto, contados no código","Project numbers, counted in the code")) + '">' + M.map(function (m) { return '<div><strong data-count="' + m[0] + '">' + m[0] + '</strong><span>' + escapeHTML(m[1]) + '</span></div>'; }).join("") + '</div>';
