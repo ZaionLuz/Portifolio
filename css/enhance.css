@@ -285,3 +285,9 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
 @keyframes fx-open{from{clip-path:inset(18% 14% round 28px);scale:1.25}to{clip-path:inset(0 round 0);scale:1}}
 @keyframes fx-tilt{from{transform:perspective(900px) rotateX(14deg) translateY(40px);opacity:.3}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.fx-w{opacity:1;filter:none}}
+/* v6: transições entre seções — linha se desenha e o título sobe palavra por palavra, presos à rolagem */
+.fx-sec{border-top-color:transparent!important}
+.fx-sec::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,var(--accent),var(--line) 60%);transform-origin:left;transform:scaleX(var(--sp,1))}
+.fx-hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fx-hw>span{display:inline-block;transform:translateY(calc((1 - var(--wp,1)) * 105%)) rotate(calc((1 - var(--wp,1)) * 6deg));transform-origin:left bottom;will-change:transform}
+@media (prefers-reduced-motion:reduce){.fx-hw>span{transform:none}.fx-sec::before{transform:none}}

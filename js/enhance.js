@@ -322,3 +322,26 @@
   new MutationObserver(function () { if (!busy) build(); }).observe(document.querySelector(".about-story") || document.body, { childList: true, subtree: true, characterData: true });
   build();
 })();
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var secs = Array.prototype.slice.call(document.querySelectorAll("section.content-section")), items = [], busy = false, raf = 0;
+  function split(h) {
+    if (h.querySelector(".fx-hw")) return;
+    var txt = h.textContent; h.setAttribute("aria-label", txt); h.textContent = "";
+    txt.split(/(\s+)/).forEach(function (w) { if (/^\s+$/.test(w)) h.appendChild(document.createTextNode(" ")); else if (w) { var o = document.createElement("span"); o.className = "fx-hw"; o.setAttribute("aria-hidden", "true"); var i = document.createElement("span"); i.textContent = w; o.appendChild(i); h.appendChild(o); } });
+  }
+  function build() { busy = true; items = secs.map(function (s) { s.classList.add("fx-sec"); var h = s.querySelector("h2"); if (h) split(h); return { s: s, h: h, w: h ? h.querySelectorAll(".fx-hw>span") : [] }; }); busy = false; tick(); }
+  function tick() {
+    raf = 0; var vh = innerHeight;
+    items.forEach(function (it) {
+      var top = it.s.getBoundingClientRect().top, p = Math.max(0, Math.min(1, (vh - top) / (vh * .55)));
+      it.s.style.setProperty("--sp", p.toFixed(3));
+      if (!it.h) return; var hp = Math.max(0, Math.min(1, (vh * .95 - it.h.getBoundingClientRect().top) / (vh * .3))), n = it.w.length;
+      for (var i = 0; i < n; i++) { var w = Math.max(0, Math.min(1, hp * (n + 1.5) - i)); it.w[i].style.setProperty("--wp", (1 - Math.pow(1 - w, 3)).toFixed(3)); }
+    });
+  }
+  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener("resize", function () { if (!raf) raf = requestAnimationFrame(tick); });
+  secs.forEach(function (s) { var h = s.querySelector("h2"); if (h) new MutationObserver(function () { if (!busy) build(); }).observe(h, { childList: true, characterData: true, subtree: true }); });
+  build();
+})();
