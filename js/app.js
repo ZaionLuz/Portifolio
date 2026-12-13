@@ -437,6 +437,7 @@
   function printCV() { if (state.dialog) closeDialog(state.dialog, false); global.print(); }
   function commands() {
     var list = ["home","about","projects","stack","github","services","contact"].map(function (id) { return { id: "nav-" + id, title: t("nav." + id), group: t("palette.navigation"), keywords: id + " navegar section", run: function () { navigateTo(id); } }; });
+    list.push({ id: "recruiter", title: L("Resumo em 30 segundos (modo recrutador)", "30-second summary (recruiter mode)"), group: t("palette.actions"), keywords: "recrutador recruiter resumo summary cv vaga job", run: function () { if (global.__fxRecruiter) global.__fxRecruiter(); } });
     data.projects.forEach(function (p) { if (p.links && p.links.site) list.push({ id: "live-" + p.id, title: L("Abrir ao vivo: ", "Open live: ") + p.title, group: L("Demos ao vivo", "Live demos"), keywords: "demo ao vivo live site " + p.id, run: function () { if (global.__fxDemo && global.__fxDemo(p.id)) return; global.open(p.links.site, "_blank", "noopener,noreferrer"); } }); });
     data.projects.forEach(function (p) { list.push({ id: "project-" + p.id, title: p.title, group: t("palette.projects"), keywords: p.kind + " projeto marca site " + p.tags[state.lang].join(" "), run: function (origin) { openProject(p.id, origin); } }); });
     [
