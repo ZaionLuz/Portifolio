@@ -243,7 +243,7 @@ test('project dialog preserves project status and returns focus on close', async
   await expect(page.locator('#project-dialog')).toBeVisible();
   await expect(page.locator('#project-dialog-title')).toContainText('Maria Marta');
   await expect(page.locator('#project-detail-content .status-badge')).toHaveText('Site publicado');
-  await expect(page.locator('#project-detail-content img')).toHaveAttribute('src', /marta-andrade-site\.webp$/);
+  await expect(page.locator('#project-detail-content .project-preview img')).toHaveAttribute('src', /marta-andrade-site\.webp$/);
   await page.keyboard.press('Escape');
   await expect(page.locator('#project-dialog')).not.toBeVisible();
   await expect(trigger).toBeFocused();

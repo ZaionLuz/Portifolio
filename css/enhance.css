@@ -392,3 +392,15 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
  .fx-tools li{font-size:11px;padding:7px 10px}
 }
 @media (prefers-reduced-motion:reduce){.fx-tools li{animation:none}}
+/* v13 antes/depois */
+.case-ba{margin:24px 0}.case-ba-box{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1833/943;border:1px solid rgba(var(--accent-rgb),.25)}
+.case-ba-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.case-ba-old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.case-ba-box::after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.case-ba-box input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.case-ba-box input:focus-visible+*,.case-ba-box:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.case-ba-tag{position:absolute;top:10px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;pointer-events:none}.case-ba-tag.l{left:10px}.case-ba-tag.r{right:10px}
+.case-ba figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
+.project-media{position:relative}.fx-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#000;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+.fx-vid-on .fx-vid{opacity:1}.fx-vid-on .project-media-action{z-index:2}
+.project-media:has(.fx-vid){cursor:pointer!important}

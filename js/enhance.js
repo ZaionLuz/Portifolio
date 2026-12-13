@@ -407,7 +407,7 @@
     var cur = null, Z = 2.2;
     document.addEventListener("pointermove", function (e) {
       var m = e.target.closest && e.target.closest(".project-media");
-      if (!m || e.target.closest(".fx-try")) { if (cur) { lens.classList.remove("on"); cur = null; } return; }
+      if (!m || e.target.closest(".fx-try") || m.querySelector(".fx-vid")) { if (cur) { lens.classList.remove("on"); cur = null; } return; }
       var img = m.querySelector("img"); if (!img) return;
       if (cur !== img) { cur = img; lens.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")'; lens.querySelector("span").textContent = en() ? "Read case study" : "Ler estudo de caso"; }
       var r = img.getBoundingClientRect();
@@ -501,4 +501,29 @@
   var mobile = matchMedia("(max-width: 760px)");
   function place() { var host = mobile.matches ? stage.parentNode : stage; if (ul.parentNode !== host) { if (mobile.matches) stage.parentNode.insertBefore(ul, stage.nextSibling); else stage.appendChild(ul); } }
   place(); if (mobile.addEventListener) mobile.addEventListener("change", place);
+})();
+
+/* v13 vídeo real da demo no card (hover no desktop, ao centralizar no celular) */
+(function () {
+  var V = { rota304: "assets/video/rota304.webm", fantasy: "assets/video/fantasy.webm" };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var touch = matchMedia("(hover: none)").matches;
+  Object.keys(V).forEach(function (id) {
+    var card = document.querySelector('[data-project-card="' + id + '"]'); if (!card) return;
+    var media = card.querySelector(".project-media"); if (!media) return;
+    var v;
+    function play() {
+      if (!v) { v = document.createElement("video"); v.className = "fx-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true"); v.src = V[id]; media.appendChild(v); }
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      media.classList.add("fx-vid-on");
+    }
+    function stop() { if (v) v.pause(); media.classList.remove("fx-vid-on"); }
+    if (touch) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? play() : stop(); }); }, { rootMargin: "-35% 0px -35% 0px" }).observe(card);
+    } else {
+      card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", stop);
+      card.addEventListener("focusin", play); card.addEventListener("focusout", stop);
+    }
+  });
 })();
