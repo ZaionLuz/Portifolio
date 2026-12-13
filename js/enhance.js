@@ -546,7 +546,7 @@
     box.appendChild(ol);
   }
   async function load() {
-    try { var c = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (c && Date.now() - c.at < TTL) { items = c.items; render(); return; } } catch (e) {}
+    try { var c = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (c && Date.now() - c.at < (c.items ? TTL : 2 * 60 * 1000)) { items = c.items; failed = !c.items; render(); return; } } catch (e) {}
     var opt = { headers: { Accept: "application/vnd.github+json" }, credentials: "omit", referrerPolicy: "no-referrer" };
     try {
       var r = await fetch("https://api.github.com/users/" + USER + "/repos?sort=pushed&per_page=5&type=owner", opt); if (!r.ok) throw 0;
@@ -559,7 +559,7 @@
       items = out.filter(Boolean).sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
       if (!items.length) throw 0;
       try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), items: items })); } catch (e) {}
-    } catch (e) { items = null; failed = true; }
+    } catch (e) { items = null; failed = true; try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), items: null })); } catch (x) {} }
     render();
   }
   render();
