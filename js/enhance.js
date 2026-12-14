@@ -463,7 +463,7 @@
           '<button type="button" data-rec-case="' + k.id + '">' + esc(L("Estudo de caso", "Case study")) + '</button>' +
           (p.links && p.links.repo ? '<a href="' + esc(p.links.repo) + '" target="_blank" rel="noopener noreferrer">' + esc(L("Código", "Code")) + ' ↗</a>' : '') + '</div></article>';
       }).join("") + '</div>' +
-      '<div class="fx-rec-act"><a class="pri" href="mailto:' + esc(D.site.email) + '">' + esc(L("Enviar e-mail", "Send email")) + '</a><a href="' + esc(D.site.github) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://wa.me/' + esc(D.site.phone) + '" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><button type="button" data-rec-cv>' + esc(L("Baixar CV (PDF)", "Download CV (PDF)")) + '</button></div></div>';
+      '<div class="fx-rec-act"><a class="pri" href="mailto:' + esc(D.site.email) + '">' + esc(L("Enviar e-mail", "Send email")) + '</a><a href="' + esc(D.site.github) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://wa.me/' + esc(D.site.phone) + '" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="' + (en() ? "assets/resume-zaion-araujo.pdf" : "assets/curriculo-zaion-araujo.pdf") + '" download>' + esc(L("Baixar CV (PDF)", "Download CV (PDF)")) + '</a></div></div>';
   }
   function open() {
     if (!dlg) {
@@ -473,7 +473,6 @@
         if (t === dlg || t.closest(".fx-rec-close")) return dlg.close();
         var d = t.closest("[data-rec-demo]"); if (d) { dlg.close(); window.__fxDemo(d.getAttribute("data-rec-demo")); return; }
         var c = t.closest("[data-rec-case]"); if (c) { dlg.close(); var a = document.querySelector('[data-project-open="' + c.getAttribute("data-rec-case") + '"]'); if (a) a.click(); return; }
-        if (t.closest("[data-rec-cv]")) { dlg.close(); setTimeout(function () { window.print(); }, 50); }
       });
     }
     var other = document.querySelector("dialog[open]"); if (other && other !== dlg) other.close();
