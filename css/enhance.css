@@ -143,8 +143,7 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#C7
 html:not([data-theme="light"]){--heading:#F6E9F1;--ink:#EEE3EA;--accent:#CF95DC;--accent-bright:#E4BCEF;--accent-rgb:207,149,220;--primary-gradient:linear-gradient(115deg,#5B2A78,#6A3488 55%,#6A3488);--primary-hover-gradient:linear-gradient(115deg,#6B3590,#7A3F9C 55%,#7A3F9C);--action-bg:#6A3488;--action-hover:#7A3F9C}
 
 /* Light mode: superfícies em rosa clarinho, sem branco */
-html[data-theme="light"]{--surface:#E2CFEF}
-html[data-theme="light"] .project-number,html[data-theme="light"] .project-media-action{background:rgba(226,207,239,.92)}
+html[data-theme="light"] .project-number,html[data-theme="light"] .project-media-action{background:rgba(241,232,248,.95)}
 
 /* ===== v3: vitrine de projetos, nome interativo e CTA final ===== */
 
@@ -235,7 +234,7 @@ html:not([data-theme="light"]) #project-grid .project-card:has(.fx-live):hover .
  #project-grid .project-card:last-of-type{margin-bottom:6vh}
  #project-grid .project-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#06030A;opacity:calc(var(--p,0) * .55);pointer-events:none;z-index:3}
  html[data-theme="light"] #project-grid .project-card::after{background:#3A2745;opacity:calc(var(--p,0) * .35)}
- html[data-theme="light"] #project-grid .project-card{background:#E6D6F1;box-shadow:0 -24px 60px -36px rgba(73,54,83,.45)}
+ html[data-theme="light"] #project-grid .project-card{background:#FFFFFF;box-shadow:0 -24px 60px -36px rgba(73,54,83,.45)}
  #project-grid .project-card .project-link,#project-grid .project-card:not(.fx-featured) .project-link{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:52px;align-items:stretch;height:100%}
  #project-grid .project-card .project-media{aspect-ratio:auto;height:100%;transform:none}
  #project-grid .project-card .project-media img{width:100%;height:100%;object-fit:contain}
@@ -425,3 +424,8 @@ html,body{overscroll-behavior:none}
 /* celular: a rolagem acontece dentro da página, então a barra do Chrome não esconde nem mostra */
 html.fx-bodyscroll{height:100%;overflow:hidden;scroll-behavior:auto}
 html.fx-bodyscroll body{height:100%;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;scroll-padding-top:calc(var(--header-height,64px) + 22px);-webkit-overflow-scrolling:touch}
+
+/* v15 tema claro: fundo neutro, cartões brancos com sombra suave */
+html[data-theme="light"] .service-card,html[data-theme="light"] .skill-card,html[data-theme="light"] .process-grid>li,html[data-theme="light"] .contact-form,html[data-theme="light"] .github-dashboard{box-shadow:0 1px 2px rgba(73,54,83,.06),0 14px 34px -18px rgba(73,54,83,.22)}
+html[data-theme="light"] #project-grid .project-card{box-shadow:0 2px 4px rgba(73,54,83,.06),0 30px 60px -34px rgba(73,54,83,.35)}
+html[data-theme="light"] .button-secondary{background:#fff;border-color:var(--line-strong);color:var(--accent)}
