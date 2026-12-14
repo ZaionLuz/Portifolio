@@ -308,8 +308,8 @@
   var ps = document.querySelectorAll(".about-story p"), groups = [], busy = false;
   function split(p) {
     if (p.querySelector(".fx-w")) return;
-    var txt = p.textContent; p.setAttribute("aria-label", txt); p.textContent = "";
-    txt.split(/(\s+)/).forEach(function (w) { if (/^\s+$/.test(w)) p.appendChild(document.createTextNode(w)); else if (w) { var s = document.createElement("span"); s.className = "fx-w"; s.setAttribute("aria-hidden", "true"); s.textContent = w; p.appendChild(s); } });
+    var txt = p.textContent; p.textContent = "";
+    txt.split(/(\s+)/).forEach(function (w) { if (/^\s+$/.test(w)) p.appendChild(document.createTextNode(w)); else if (w) { var s = document.createElement("span"); s.className = "fx-w"; s.textContent = w; p.appendChild(s); } });
   }
   function build() { busy = true; groups = []; Array.prototype.forEach.call(ps, function (p) { split(p); groups.push({ p: p, w: p.querySelectorAll(".fx-w") }); }); busy = false; tick(); }
   var raf = 0, touchOnly = matchMedia("(hover: none), (pointer: coarse)").matches;
@@ -483,7 +483,7 @@
   if (anchor) {
     var b = document.createElement("button"); b.type = "button"; b.className = "fx-rec-btn";
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span></span>';
-    var lab = function () { b.querySelector("span").textContent = L("Resumo em 30s", "30s summary"); b.setAttribute("aria-label", L("Abrir resumo em 30 segundos para recrutadores", "Open 30-second summary for recruiters")); }; lab();
+    var lab = function () { b.querySelector("span").textContent = L("Resumo em 30s", "30s summary"); b.setAttribute("aria-label", L("Resumo em 30s: abrir para recrutadores", "30s summary: open for recruiters")); }; lab();
     new MutationObserver(lab).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     b.addEventListener("click", open); anchor.parentNode.insertBefore(b, anchor);
   }
