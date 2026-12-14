@@ -401,13 +401,14 @@
   if (!reduced && matchMedia("(pointer: fine)").matches) {
     var lens = document.createElement("div"); lens.className = "fx-lens"; lens.setAttribute("aria-hidden", "true"); lens.innerHTML = "<span></span>"; document.body.appendChild(lens);
     document.documentElement.classList.add("fx-lensable");
-    var cur = null, Z = 2.2;
+    var cur = null, Z = 2.2, nat = {};
     document.addEventListener("pointermove", function (e) {
       var m = e.target.closest && e.target.closest(".project-media");
       if (!m || e.target.closest(".fx-try") || m.querySelector(".fx-vid")) { if (cur) { lens.classList.remove("on"); cur = null; } return; }
       var img = m.querySelector("img"); if (!img) return;
-      if (cur !== img) { cur = img; var hi = img.src; lens.style.backgroundImage = 'url("' + hi + '")'; lens.querySelector("span").textContent = en() ? "Read case study" : "Ler estudo de caso"; }
+      if (cur !== img) { cur = img; var hi = img.src; lens.style.backgroundImage = 'url("' + hi + '")'; if (!nat[hi]) { var pi = new Image(); pi.onload = function () { nat[hi] = pi.naturalWidth; }; pi.src = hi; } lens.querySelector("span").textContent = en() ? "Read case study" : "Ler estudo de caso"; }
       var r = img.getBoundingClientRect();
+      Z = Math.max(1.6, Math.min(2.4, (nat[img.src] || 0) / r.width || 2));
       lens.style.backgroundSize = (r.width * Z) + "px " + (r.height * Z) + "px";
       lens.style.backgroundPosition = (-(e.clientX - r.left) * Z + 95) + "px " + (-(e.clientY - r.top) * Z + 95) + "px";
       lens.style.left = e.clientX + "px"; lens.style.top = e.clientY + "px"; lens.classList.add("on");
