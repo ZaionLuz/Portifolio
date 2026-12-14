@@ -406,7 +406,7 @@
       var m = e.target.closest && e.target.closest(".project-media");
       if (!m || e.target.closest(".fx-try") || m.querySelector(".fx-vid")) { if (cur) { lens.classList.remove("on"); cur = null; } return; }
       var img = m.querySelector("img"); if (!img) return;
-      if (cur !== img) { cur = img; lens.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")'; lens.querySelector("span").textContent = en() ? "Read case study" : "Ler estudo de caso"; }
+      if (cur !== img) { cur = img; var hi = img.src; lens.style.backgroundImage = 'url("' + hi + '")'; lens.querySelector("span").textContent = en() ? "Read case study" : "Ler estudo de caso"; }
       var r = img.getBoundingClientRect();
       lens.style.backgroundSize = (r.width * Z) + "px " + (r.height * Z) + "px";
       lens.style.backgroundPosition = (-(e.clientX - r.left) * Z + 95) + "px " + (-(e.clientY - r.top) * Z + 95) + "px";
