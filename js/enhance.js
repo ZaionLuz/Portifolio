@@ -1,3 +1,4 @@
+if (/[?&]lite\b/.test(location.search)) throw new Error("modo lite: efeitos desligados");
 /* Zaion portfolio: camada de micro-interações (progresso, brilho, magnetismo, revelações). */
 (function () {
   "use strict";
