@@ -422,3 +422,6 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
  .fx-cta a{transition:none;background-size:0 0}
 }
 html,body{overscroll-behavior:none}
+/* celular: a rolagem acontece dentro da página, então a barra do Chrome não esconde nem mostra */
+html.fx-bodyscroll{height:100%;overflow:hidden;scroll-behavior:auto}
+html.fx-bodyscroll body{height:100%;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;scroll-padding-top:calc(var(--header-height,64px) + 22px);-webkit-overflow-scrolling:touch}
