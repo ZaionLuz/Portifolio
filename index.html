@@ -38,7 +38,7 @@
  <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('fx-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('fx-intro','1');document.documentElement.classList.add('fx-intro');setTimeout(function(){document.documentElement.classList.remove('fx-intro')},1900)}}catch(e){}</script>
  <link rel="stylesheet" href="css/style.css">
  <link rel="stylesheet" href="css/enhance.css">
- <script>(function(){try{if(!matchMedia("(pointer: coarse)").matches||/[?&]nobody\b/.test(location.search))return;var d=document,h=d.documentElement,w=window;h.classList.add("fx-bodyscroll");var sc=function(){return d.body};
+ <script>(function(){try{if(!matchMedia("(pointer: coarse)").matches)return;var d=document,h=d.documentElement,w=window;h.classList.add("fx-bodyscroll");var sc=function(){return d.body};
 Object.defineProperty(w,"scrollY",{get:function(){return sc()?sc().scrollTop:0},configurable:true});Object.defineProperty(w,"pageYOffset",{get:function(){return sc()?sc().scrollTop:0},configurable:true});
 Object.defineProperty(w,"scrollX",{get:function(){return 0},configurable:true});
 Object.defineProperty(h,"scrollHeight",{get:function(){return sc()?sc().scrollHeight:0},configurable:true});
