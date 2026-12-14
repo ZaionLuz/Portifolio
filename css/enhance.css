@@ -429,3 +429,20 @@ html.fx-bodyscroll body{height:100%;overflow-x:clip;overflow-y:auto;overscroll-b
 html[data-theme="light"] .service-card,html[data-theme="light"] .skill-card,html[data-theme="light"] .process-grid>li,html[data-theme="light"] .contact-form,html[data-theme="light"] .github-dashboard{box-shadow:0 1px 2px rgba(73,54,83,.06),0 14px 34px -18px rgba(73,54,83,.22)}
 html[data-theme="light"] #project-grid .project-card{box-shadow:0 2px 4px rgba(73,54,83,.06),0 30px 60px -34px rgba(73,54,83,.35)}
 html[data-theme="light"] .button-secondary{background:#fff;border-color:var(--line-strong);color:var(--accent)}
+
+/* v16: contato rápido, bloco "em evolução", contato no tema claro */
+.fx-dock{position:fixed;left:22px;bottom:22px;z-index:900;display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 10px 30px -14px rgba(0,0,0,.45);opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.fx-dock.is-on{opacity:1;transform:none;pointer-events:auto}
+.fx-dock a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--accent);transition:background .2s,color .2s,transform .2s}
+.fx-dock a:hover,.fx-dock a:focus-visible{background:var(--accent);color:var(--surface);transform:translateY(-2px)}
+.fx-dock svg{width:18px;height:18px}
+@media (max-width:640px){.fx-dock{left:12px;bottom:16px}.fx-dock a{width:36px;height:36px}}
+.fx-learn{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:20px 40px;align-items:start;margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.fx-learn h3{margin:6px 0 0;line-height:1.2;font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:-.02em}
+.fx-learn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fx-learn li{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);transition:transform .25s,border-color .25s}
+.fx-learn li:hover{transform:translateY(-3px);border-color:var(--accent)}
+.fx-learn small{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+.fx-learn strong{font-weight:550;color:var(--heading);line-height:1.4}
+@media (max-width:760px){.fx-learn{grid-template-columns:1fr;padding:20px}.fx-learn ul{grid-template-columns:1fr}}
+@media print{.fx-dock{display:none}}

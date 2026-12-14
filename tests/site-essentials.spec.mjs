@@ -12,14 +12,14 @@ test('unknown pages return a real 404 with the custom page in Portuguese', async
   await expect(page.locator('#trace')).toContainText('404 Not Found');
 });
 
-test('404 page follows the saved language and theme, and its links lead home', async ({ page }) => {
+test('404 page follows the saved language and is always dark, and its links lead home', async ({ page }) => {
   await page.addInitScript(() => {
     try { localStorage.setItem('zaion.lang', 'en'); localStorage.setItem('zaion.theme', 'light'); } catch (e) {}
   });
   await page.goto(BASE + 'nested/missing/path');
   await expect(page.locator('h1')).toHaveText('This page does not exist.');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   // base href keeps assets and links working from nested missing paths
   const styled = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(styled).not.toBe('rgba(0, 0, 0, 0)');
