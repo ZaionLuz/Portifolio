@@ -404,3 +404,15 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
 .project-media{position:relative}.fx-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#000;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
 .fx-vid-on .fx-vid{opacity:1}.fx-vid-on .project-media-action{z-index:2}
 .project-media:has(.fx-vid){cursor:pointer!important}
+/* v14 celular: sem inclinação do perfil e sem efeitos pesados na rolagem */
+@media (hover:none),(pointer:coarse){
+ html{scroll-behavior:auto;overscroll-behavior-y:none}
+ .fx-3d{transform:none!important;transition:none}.fx-3d .fx-ring,.fx-3d .fx-glare{display:none}
+ .fx-3d .portrait-halo-window,.fx-3d .identity-card{transform:none}
+ #site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ .footer-wordmark{animation:none}
+ .fx-w{filter:none;transition:opacity .25s ease}.fx-hw>span{will-change:auto}
+ .fx-z3d:before,.fx-z3d:after{filter:none;animation:none}
+ .contact-glow{filter:none}
+ .fx-w{opacity:1!important}.fx-hw>span{transform:none!important}
+}

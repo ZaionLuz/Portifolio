@@ -360,9 +360,6 @@
   if (matchMedia("(pointer: fine)").matches) {
     addEventListener("pointermove", function (e) { var r = w.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; src = "mouse"; w.classList.add("live"); tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * .9)); ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height * .9)); req(); }, { passive: true });
     document.documentElement.addEventListener("pointerleave", function () { w.classList.remove("live"); tx = ty = 0; req(); });
-  } else {
-    addEventListener("deviceorientation", function (e) { if (e.gamma == null) return; src = "gyro"; w.classList.add("live"); tx = clamp(e.gamma / 30); ty = clamp((e.beta - 45) / 30); req(); }, { passive: true });
-    addEventListener("scroll", function () { if (src === "gyro") return; var r = w.getBoundingClientRect(); var p = (r.top + r.height / 2) / innerHeight - .5; ty = clamp(-p * 1.4); tx = clamp(Math.sin(scrollY / 180) * .35); req(); }, { passive: true });
   }
   req();
 })();
