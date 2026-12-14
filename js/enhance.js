@@ -19,14 +19,14 @@ if (/[?&]lite\b/.test(location.search)) throw new Error("modo lite: efeitos desl
     top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
     doc.body.appendChild(bar); doc.body.appendChild(top);
 
-    var ticking = false;
+    var ticking = false, lastP = -1;
     function onScroll() {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
         var max = root.scrollHeight - innerHeight, y = scrollY;
         var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-        root.style.setProperty("--fx-progress", p.toFixed(4));
+        var pq = Math.round(p * 100); if (pq !== lastP) { lastP = pq; root.style.setProperty("--fx-progress", (pq / 100).toFixed(2)); }
         root.classList.toggle("fx-scrolled", y > 24);
         top.classList.toggle("is-on", y > innerHeight * 0.8);
       });
@@ -313,9 +313,9 @@ if (/[?&]lite\b/.test(location.search)) throw new Error("modo lite: efeitos desl
     txt.split(/(\s+)/).forEach(function (w) { if (/^\s+$/.test(w)) p.appendChild(document.createTextNode(w)); else if (w) { var s = document.createElement("span"); s.className = "fx-w"; s.setAttribute("aria-hidden", "true"); s.textContent = w; p.appendChild(s); } });
   }
   function build() { busy = true; groups = []; Array.prototype.forEach.call(ps, function (p) { split(p); groups.push({ p: p, w: p.querySelectorAll(".fx-w") }); }); busy = false; tick(); }
-  var raf = 0;
+  var raf = 0, touchOnly = matchMedia("(hover: none), (pointer: coarse)").matches;
   function tick() {
-    raf = 0; var vh = innerHeight;
+    raf = 0; if (touchOnly) return; var vh = innerHeight;
     groups.forEach(function (g) { var r = g.p.getBoundingClientRect(); var pr = (vh * .88 - r.top) / (r.height + vh * .35); pr = Math.max(0, Math.min(1, pr)); var n = Math.round(pr * g.w.length); for (var i = 0; i < g.w.length; i++) g.w[i].classList.toggle("on", i < n); });
   }
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
@@ -333,7 +333,7 @@ if (/[?&]lite\b/.test(location.search)) throw new Error("modo lite: efeitos desl
   }
   function build() { busy = true; items = secs.map(function (s) { s.classList.add("fx-sec"); var h = s.querySelector("h2"); if (h) split(h); return { s: s, h: h, w: h ? h.querySelectorAll(".fx-hw>span") : [] }; }); busy = false; tick(); }
   function tick() {
-    raf = 0; var vh = innerHeight;
+    raf = 0; if (matchMedia("(hover: none), (pointer: coarse)").matches) return; var vh = innerHeight;
     items.forEach(function (it) {
       var top = it.s.getBoundingClientRect().top, p = Math.max(0, Math.min(1, (vh - top) / (vh * .55)));
       it.s.style.setProperty("--sp", p.toFixed(3));

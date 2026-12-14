@@ -416,3 +416,8 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
  .contact-glow{filter:none}
  .fx-w{opacity:1!important}.fx-hw>span{transform:none!important}
 }
+@media (hover:none),(pointer:coarse){
+ .project-link img,.project-card{animation:none!important}
+ .fx-sec::before{transform:none}
+ .fx-cta a{transition:none;background-size:0 0}
+}
