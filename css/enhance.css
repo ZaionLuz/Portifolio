@@ -421,3 +421,4 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
  .fx-sec::before{transform:none}
  .fx-cta a{transition:none;background-size:0 0}
 }
+html,body{overscroll-behavior:none}
