@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+ <meta charset="UTF-8">
+ <script>(function(){document.write('<base href="'+(location.pathname.indexOf('/Portifolio/')===0?'/Portifolio/':'/')+'">');})();</script>
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#110B12">
+ <meta name="color-scheme" content="dark light">
+ <meta name="robots" content="noindex">
+ <title>Sem conexão — Zaion Araújo</title>
+ <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+ <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/geist-latin.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/geist-mono-latin.woff2) format('woff2')}</style>
+ <link rel="stylesheet" href="css/style.css">
+ <script>(function(){var t,l;try{t=localStorage.getItem('zaion.theme');l=localStorage.getItem('zaion.lang');}catch(e){}t='dark';document.documentElement.dataset.theme=t;if(l!=='en')l='pt';document.documentElement.dataset.lang=l;document.documentElement.lang=l==='en'?'en':'pt-BR';})();</script>
+ <style>
+  .nf{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,4vw,40px) clamp(24px,7vw,110px);position:relative;isolation:isolate}
+  .nf::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 18% 72%,rgba(var(--accent-rgb),.09),transparent 70%)}
+  .nf-brand{display:inline-block;font-size:30px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--accent)}
+  .nf-main{display:grid;align-content:center;justify-items:start;gap:clamp(14px,2.4vw,26px);padding-block:clamp(40px,8vw,90px)}
+  .nf-code{margin:0;font-size:clamp(7rem,28vw,20rem);font-weight:800;letter-spacing:-.07em;line-height:.8;background:var(--brand-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nf-title{margin:0;font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:650;letter-spacing:-.04em;line-height:1.1;color:var(--heading,var(--ink))}
+  .nf-text{margin:0;max-width:52ch;font-size:clamp(15px,1.6vw,18px);color:var(--muted)}
+  .nf-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .nf-trace{font:400 12px/1.6 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+  .nf-trace b{font-weight:500;color:var(--accent)}
+  .nf-foot{font:400 11px/1.6 var(--mono);color:var(--muted);letter-spacing:.04em}
+  @media (max-width:520px){.nf-actions .button{width:100%}}
+  .nf-game{display:grid;gap:10px;justify-items:start;margin-top:10px}
+  .nf-game canvas{width:min(360px,86vw);aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:var(--surface);touch-action:none;display:block}
+  .nf-game p{margin:0;font:400 12px/1.6 var(--mono);color:var(--muted)}
+  .nf-game p b{color:var(--accent);font-weight:600}
+  @media (min-width:1000px){.nf-main{grid-template-columns:1fr auto;column-gap:clamp(40px,6vw,100px)}.nf-main>*{grid-column:1}.nf-main>.nf-game{grid-column:2;grid-row:1/span 7;align-self:center;margin:0}}
+ </style>
+</head>
+<body>
+ <div class="nf">
+  <header><a class="nf-brand" href="./" aria-label="Zaion Araújo — início">Z</a></header>
+  <main class="nf-main" id="main">
+   <p class="eyebrow" data-t="eyebrow">SEM CONEXÃO · MODO OFFLINE</p>
+   <p class="nf-code" aria-hidden="true">OFF</p>
+   <h1 class="nf-title" data-t="title">Você está sem internet.</h1>
+   <p class="nf-text" data-t="text">Sem problema: joga uma cobrinha enquanto a conexão volta. Quando ela voltar, o portfólio abre sozinho.</p>
+   <div class="nf-actions">
+    <a class="button button-primary" href="./" data-t="home">Tentar de novo</a>
+   </div>
+   <div class="nf-game">
+    <canvas id="snake" width="360" height="360" tabindex="0" aria-label="Mini jogo da cobrinha: use as setas ou deslize para jogar"></canvas>
+    <p><span id="g-tip">Enquanto isso: setas, WASD ou deslize para jogar.</span> <b id="g-score">0</b> · <span id="g-best-l">recorde</span> <b id="g-best">0</b></p>
+   </div>
+   <p class="nf-trace" id="trace" aria-hidden="true"></p>
+  </main>
+  <footer class="nf-foot">Zaion</footer>
+ </div>
+ <script>
+ (function () {
+  var copy = {
+   pt: { eyebrow: 'SEM CONEXÃO · MODO OFFLINE', title: 'Você está sem internet.', text: 'Sem problema: joga uma cobrinha enquanto a conexão volta. Quando ela voltar, o portfólio abre sozinho.', home: 'Tentar de novo', projects: 'Ver projetos', whatsapp: 'Chamar no WhatsApp', homeLabel: 'Zaion Araújo — início', docTitle: 'Sem conexão — Zaion Araújo' },
+   en: { eyebrow: 'NO CONNECTION · OFFLINE MODE', title: 'You are offline.', text: 'No worries: play a round of snake while the connection comes back. When it does, the portfolio opens on its own.', home: 'Try again', projects: 'See projects', whatsapp: 'Message on WhatsApp', homeLabel: 'Zaion Araújo — home', docTitle: 'Offline — Zaion Araújo' }
+  };
+  var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'pt';
+  var dict = copy[lang];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { var v = dict[el.getAttribute('data-t')]; if (v) el.textContent = v; });
+  var brand = document.querySelector('.nf-brand'); if (brand) brand.setAttribute('aria-label', dict.homeLabel);
+  document.title = dict.docTitle;
+  var trace = document.getElementById('trace');
+  if (trace) {
+   var path = location.pathname + location.search;
+   try { path = decodeURIComponent(path); } catch (e) {}
+   if (path.length > 90) path = path.slice(0, 87) + '…';
+   var get = document.createElement('span'); get.textContent = 'GET ' + path + '  →  ';
+   var code = document.createElement('b'); code.textContent = 'offline';
+   trace.appendChild(get); trace.appendChild(code);
+  }
+ })();
+ </script>
+ <script>window.addEventListener('online',function(){location.reload();});</script>
+ <script>
+ (function () {
+  var cv = document.getElementById('snake'); if (!cv) return;
+  var en = document.documentElement.dataset.lang === 'en';
+  if (en) { document.getElementById('g-tip').textContent = 'Meanwhile: arrows, WASD or swipe to play.'; document.getElementById('g-best-l').textContent = 'best'; cv.setAttribute('aria-label', 'Snake mini game: use arrow keys or swipe to play'); }
+  var x = cv.getContext('2d'), N = 18, S = cv.width / N, cs = getComputedStyle(document.documentElement);
+  var ac = cs.getPropertyValue('--accent').trim() || '#CF95DC', mu = cs.getPropertyValue('--muted').trim() || '#999';
+  var best = +(localStorage.getItem('zaion.snake') || 0), scoreEl = document.getElementById('g-score'), bestEl = document.getElementById('g-best'); bestEl.textContent = best;
+  var snake, dir, next, food, score, alive = false, t;
+  function reset() { snake = [[8, 9], [7, 9], [6, 9]]; dir = [1, 0]; next = dir; score = 0; scoreEl.textContent = 0; drop(); }
+  function drop() { do { food = [Math.random() * N | 0, Math.random() * N | 0]; } while (snake.some(function (p) { return p[0] === food[0] && p[1] === food[1]; })); }
+  function draw(msg) {
+   x.clearRect(0, 0, cv.width, cv.height);
+   x.fillStyle = ac; x.font = '800 ' + (S * 1.1) + 'px Geist, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+   x.fillText('Z', food[0] * S + S / 2, food[1] * S + S / 2 + 1);
+   snake.forEach(function (p, i) { x.globalAlpha = i ? Math.max(.35, 1 - i / snake.length) : 1; x.beginPath(); x.roundRect(p[0] * S + 1.5, p[1] * S + 1.5, S - 3, S - 3, 5); x.fill(); });
+   x.globalAlpha = 1;
+   if (msg) { x.fillStyle = mu; x.font = '500 15px Geist, sans-serif'; x.fillText(msg, cv.width / 2, cv.height / 2); }
+  }
+  function step() {
+   dir = next; var h = [(snake[0][0] + dir[0] + N) % N, (snake[0][1] + dir[1] + N) % N];
+   if (snake.some(function (p) { return p[0] === h[0] && p[1] === h[1]; })) { alive = false; clearInterval(t); if (score > best) { best = score; bestEl.textContent = best; try { localStorage.setItem('zaion.snake', best); } catch (e) {} } draw(en ? 'Game over · press any arrow' : 'Fim de jogo · aperte uma seta'); return; }
+   snake.unshift(h);
+   if (h[0] === food[0] && h[1] === food[1]) { score++; scoreEl.textContent = score; drop(); } else snake.pop();
+   draw();
+  }
+  function turn(d) {
+   if (!alive) { reset(); alive = true; dir = next = d; clearInterval(t); t = setInterval(step, 110); return; }
+   if (d[0] !== -dir[0] || d[1] !== -dir[1]) next = d;
+  }
+  var K = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+  addEventListener('keydown', function (e) { var d = K[e.key] || K[e.key.toLowerCase()]; if (!d) return; if (document.activeElement && /^(A|BUTTON)$/.test(document.activeElement.tagName) && !alive && e.key.indexOf('Arrow') < 0) return; e.preventDefault(); turn(d); });
+  var sx, sy; cv.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+  cv.addEventListener('pointerup', function (e) { var dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) < 12 && Math.abs(dy) < 12) { if (!alive) turn([1, 0]); return; } turn(Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 1 : -1, 0] : [0, dy > 0 ? 1 : -1]); });
+  reset(); draw(en ? 'Press an arrow or tap to start' : 'Aperte uma seta ou toque para começar');
+ })();
+ </script>
+</body>
+</html>

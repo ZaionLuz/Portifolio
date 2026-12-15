@@ -107,3 +107,17 @@ for (const viewport of [{ width: 360, height: 780 }, { width: 1440, height: 860 
     expect(overflow).toBe(0);
   });
 }
+
+test('without internet the service worker shows the offline snake page', async ({ browser }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(BASE + 'index.html');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.goto(BASE + 'index.html').catch(() => {});
+  await expect(page.locator('h1')).toHaveText('Você está sem internet.');
+  await expect(page.locator('#snake')).toBeVisible();
+  await context.close();
+});
