@@ -260,7 +260,7 @@
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var grid = document.getElementById("project-grid");
-  var wide = window.matchMedia("(min-width: 901px)");
+  var wide = window.matchMedia("all");
   if (grid) {
     var ticking = false;
     var update = function () {
@@ -273,7 +273,7 @@
         var h = c.offsetHeight || 1;
         return Math.max(0, Math.min(1, 1 - (next.top - rects[i].top) / h));
       });
-      cards.forEach(function (c, i) { c.style.setProperty("--p", ps[i].toFixed(3)); });
+      cards.forEach(function (c, i) { c.style.setProperty("--p", ps[i].toFixed(2)); });
     };
     var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.__fxStack = req;
@@ -538,12 +538,13 @@
   dock.appendChild(link("mailto:Zaion0301@gmail.com", L("Enviar e-mail", "Send email"), ico.mail, false));
   dock.appendChild(link("https://github.com/ZaionLuz", "GitHub", ico.gh, true));
   document.body.appendChild(dock);
-  var past = false, atContact = false;
-  function upd() { dock.classList.toggle("is-on", past && !atContact); }
+  var past = false, atContact = false, inProj = false, small = matchMedia("(max-width: 640px)");
+  function upd() { dock.classList.toggle("is-on", past && !atContact && !(inProj && small.matches)); }
   var hero = document.getElementById("home"), contact = document.getElementById("contact");
   if ("IntersectionObserver" in window) {
     if (hero) new IntersectionObserver(function (e) { past = !e[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(hero);
     if (contact) new IntersectionObserver(function (e) { atContact = e[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(contact);
+    var projs = document.getElementById("project-grid"); if (projs) new IntersectionObserver(function (e) { inProj = e[0].isIntersecting; upd(); }, { threshold: 0 }).observe(projs);
   }
 
   function learn() {
