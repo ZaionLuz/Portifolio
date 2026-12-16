@@ -19,7 +19,7 @@
     var service = String(values.service || "");
     var message = String(values.message || "").trim();
     if (name.length < 2 || name.length > 80) return { valid: false, field: "name", key: "form.error.name" };
-    if (service !== "other" && !data.services.some(function (s) { return s.id === service; })) return { valid: false, field: "service", key: "form.error.service" };
+    if (service !== "other" && service !== "internship" && !data.services.some(function (s) { return s.id === service; })) return { valid: false, field: "service", key: "form.error.service" };
     if (message.length < 10 || message.length > 900) return { valid: false, field: "message", key: "form.error.message" };
     return { valid: true, name: name, service: service, message: message };
   }
@@ -28,7 +28,7 @@
     if (!checked.valid) throw new Error(checked.key);
     var dictionary = data.copy[lang === "en" ? "en" : "pt"];
     var service = data.services.find(function (s) { return s.id === checked.service; });
-    var vars = { name: checked.name, service: service ? service.request[lang === "en" ? "en" : "pt"] : dictionary["form.service.other"], message: checked.message };
+    var vars = { name: checked.name, service: service ? service.request[lang === "en" ? "en" : "pt"] : dictionary[checked.service === "internship" ? "form.service.internship" : "form.service.other"], message: checked.message };
     var text = dictionary["form.whatsapp.template"].replace(/\{(name|service|message)\}/g, function (_, key) { return vars[key]; });
     if (!/^\d{10,15}$/.test(data.site.phone)) throw new Error("Invalid contact configuration.");
     return "https://wa.me/" + data.site.phone + "?text=" + encodeURIComponent(text);
@@ -350,7 +350,7 @@
     });
     $$("[data-service-card]").forEach(function (card) { var service = data.services.find(function (s) { return s.id === card.getAttribute("data-service-card"); }); if (!service) return; setText($("[data-service-title]", card), service.title[state.lang]); setText($("[data-service-summary]", card), service.summary[state.lang]); });
     var select = $("#contact-service");
-    if (select) Array.from(select.options).forEach(function (option) { var s = data.services.find(function (item) { return item.id === option.value; }); if (s) option.textContent = s.request[state.lang]; else option.textContent = t(option.value === "other" ? "form.service.other" : "form.service.placeholder"); });
+    if (select) Array.from(select.options).forEach(function (option) { var s = data.services.find(function (item) { return item.id === option.value; }); if (s) option.textContent = s.request[state.lang]; else option.textContent = t(option.value === "other" ? "form.service.other" : option.value === "internship" ? "form.service.internship" : "form.service.placeholder"); });
   }
 
   function studyHTML(p) {
