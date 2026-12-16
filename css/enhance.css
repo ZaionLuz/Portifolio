@@ -154,7 +154,7 @@ html[data-theme="light"] .project-number,html[data-theme="light"] .project-media
 #project-grid .fx-featured .project-media{aspect-ratio:16/10}
 #project-grid .fx-featured .project-copy h3{font-size:clamp(36px,4.2vw,60px);line-height:1;letter-spacing:-.06em}
 #project-grid .fx-featured .project-copy>p{font-size:15px;-webkit-line-clamp:unset;display:block;max-width:520px}
-#project-grid .fx-featured .project-copy:before{content:"Em destaque";display:block;font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+#project-grid .fx-featured .project-copy:before{content:"Em destaque";display:block;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
 html[lang="en"] #project-grid .fx-featured .project-copy:before{content:"Featured"}
 
 /* Moldura uniforme para todas as imagens */
@@ -186,7 +186,7 @@ html[lang="en"] #project-grid .fx-featured .project-copy:before{content:"Feature
 
 /* CTA final gigante */
 .fx-cta{display:block;padding:clamp(90px,14vw,190px) 0 clamp(70px,10vw,140px);text-align:left;border-top:1px solid var(--line)}
-.fx-cta small{display:block;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.fx-cta small{display:block;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
 .fx-cta a{display:inline;font-weight:700;font-size:clamp(46px,9vw,150px);line-height:.92;letter-spacing:-.07em;color:var(--heading);background:var(--brand-gradient) 0 100%/0 .08em no-repeat;transition:background-size .7s cubic-bezier(.16,1,.3,1),color .4s;padding-bottom:.08em}
 .fx-cta a:hover,.fx-cta a:focus-visible{background-size:100% .08em;color:var(--accent)}
 .fx-cta-arrow{display:inline-grid;place-items:center;width:.72em;height:.72em;margin-left:.12em;vertical-align:-.04em;border-radius:50%;border:.045em solid currentColor;transition:transform .5s cubic-bezier(.16,1,.3,1)}
@@ -388,7 +388,7 @@ html.fx-intro .identity-stage,html.fx-intro .hero-copy>:not(h1){animation:fx-ris
  .portrait-portfolio .hero-grid{gap:22px;padding-top:18px}
  .portrait-portfolio .orb-controls,.portrait-portfolio .identity-under{display:none}
  .fx-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 0}
- .fx-tools li{font-size:11px;padding:7px 10px}
+ .fx-tools li{font-size:12px;padding:7px 10px}
 }
 @media (prefers-reduced-motion:reduce){.fx-tools li{animation:none}}
 /* v13 antes/depois */
@@ -442,7 +442,7 @@ html[data-theme="light"] .button-secondary{background:#fff;border-color:var(--li
 .fx-learn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .fx-learn li{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);transition:transform .25s,border-color .25s}
 .fx-learn li:hover{transform:translateY(-3px);border-color:var(--accent)}
-.fx-learn small{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+.fx-learn small{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
 .fx-learn strong{font-weight:550;color:var(--heading);line-height:1.4}
 @media (max-width:760px){.fx-learn{grid-template-columns:1fr;padding:20px}.fx-learn ul{grid-template-columns:1fr}}
 @media print{.fx-dock{display:none}}

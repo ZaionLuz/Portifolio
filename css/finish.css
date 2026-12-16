@@ -1,0 +1,65 @@
+/* Acabamento: carregado por último. Ajusta o que já existe sem repetir regras. */
+
+/* Retrato em código */
+.portrait-code{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
+@media (min-width:761px){
+ /* pausar e imprimir lado a lado, abaixo do anel de ferramentas */
+ .portrait-portfolio .identity-column{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px}
+ .portrait-portfolio .identity-stage{flex:0 0 100%}
+ .portrait-portfolio .orb-controls,.portrait-portfolio .identity-under{margin:60px 0 0;padding:0}
+}
+.portrait-portfolio .hero h1{letter-spacing:-.07em}
+@media (min-width:1400px){
+ .portrait-portfolio .identity-column{max-width:480px}
+ .portrait-portfolio .identity-stage{max-width:410px}
+ .portrait-portfolio .hero h1{font-size:10rem;line-height:.88}
+ .portrait-portfolio .hero-grid{gap:130px;padding-block:46px 40px}
+ .portrait-portfolio .hero-rotating{margin-top:34px}
+ .portrait-portfolio .hero-description{font-size:17px;max-width:560px}
+}
+
+/* Projetos: o palco de cada imagem usa a cor da marca do projeto */
+#project-grid .project-card{--pc:#3A0630;--pl:#7A1470}
+#project-grid [data-project-card="rota304"]{--pc:#2A1608;--pl:#8A4A12}
+#project-grid [data-project-card="barbermanager"]{--pc:#17123A;--pl:#4A3AA8}
+#project-grid [data-project-card="fantasy"]{--pc:#0D1730;--pl:#B4561C}
+#project-grid [data-project-card="helly"]{--pc:#14110A;--pl:#7A5C1E}
+#project-grid [data-project-card="marta"]{--pc:#4A1826;--pl:#A8505E}
+#project-grid [data-project-card="seudente"]{--pc:#1C090D;--pl:#8E1B30}
+#project-grid .project-card .project-media{border-color:transparent;background:radial-gradient(90% 80% at 50% 108%,var(--pl),transparent 70%),var(--pc)}
+#project-grid .project-card:hover .project-media{border-color:transparent;box-shadow:0 34px 70px -38px var(--pl)}
+#project-grid .project-card .project-media--web img{box-shadow:0 26px 50px -22px rgba(0,0,0,.7)}
+@media (min-width:901px){
+ #project-grid .project-card .project-media--web{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:26px}
+ #project-grid .project-card .project-media--web img{width:100%;height:auto;max-height:100%}
+}
+@supports (animation-timeline:view()){
+ @media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  /* cartões empilhados nunca ficam transparentes: o texto de um aparecia por baixo do outro */
+  .project-card{animation:none}
+ }
+}
+
+/* Leitura: o texto ainda não lido continua legível */
+.fx-w{opacity:.42;filter:none}
+
+/* GitHub */
+.gh-source[data-source="live"]+.gh-status,.gh-source[data-source="cache"]+.gh-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#github-dashboard.is-short .gh-table tbody tr:nth-child(n+7){display:none}
+.gh-more{margin-top:20px}
+
+/* Contato rápido na margem lateral, sem cobrir o conteúdo */
+@media (min-width:1400px){.fx-dock{flex-direction:column;left:22px}}
+@media (max-width:1399px){.is-reading .fx-dock{opacity:0;transform:translateY(16px);pointer-events:none}}
+
+@media (max-width:640px){
+ .portrait-portfolio .hero-eyebrow{letter-spacing:.02em;white-space:nowrap}
+ .portrait-portfolio .hero-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+ .portrait-portfolio .hero-actions .button{justify-content:center;padding-inline:10px;gap:8px;white-space:nowrap}
+ .gh-source{display:block}.gh-source .gh-dot{display:inline-block;margin-right:8px}
+}
+@media (min-width:1200px) and (max-width:1399px){
+ .portrait-portfolio .hero h1{font-size:8.6rem;line-height:.9}
+ .portrait-portfolio .hero-grid{padding-block:48px 40px}
+ .portrait-portfolio .orb-controls,.portrait-portfolio .identity-under{margin-top:22px}
+}

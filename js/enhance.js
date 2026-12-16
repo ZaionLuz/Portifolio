@@ -336,7 +336,7 @@
     items.forEach(function (it) {
       var top = it.s.getBoundingClientRect().top, p = Math.max(0, Math.min(1, (vh - top) / (vh * .55)));
       it.s.style.setProperty("--sp", p.toFixed(3));
-      if (!it.h) return; var hp = Math.max(0, Math.min(1, (vh * .95 - it.h.getBoundingClientRect().top) / (vh * .3))), n = it.w.length;
+      if (!it.h) return; var hp = Math.max(0, Math.min(1, (vh * .98 - it.h.getBoundingClientRect().top) / (vh * .18))), n = it.w.length;
       for (var i = 0; i < n; i++) { var w = Math.max(0, Math.min(1, hp * (n + 1.5) - i)); it.w[i].style.setProperty("--wp", (1 - Math.pow(1 - w, 3)).toFixed(3)); }
     });
   }
