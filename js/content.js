@@ -696,7 +696,7 @@
             "A composição se organiza em anéis concêntricos. O nome HELLY acompanha a curva superior e VIAGENS a inferior, em maiúsculas serifadas. No centro, o carro visto de frente, desenhado com linhas finas e brilhos dourados, aparece sobre uma estrada que converge para um ponto de fuga, sugerindo trajeto e destino. Limitar a paleta a preto e dourado metálico dá aparência de selo e mantém a marca reconhecível com poucos elementos. O número de contato fica na base, entre duas linhas."
           ],
           "result": [
-            "Logo final, com versão sobre fundo preto e versão sem fundo. Não há registro, neste portfólio, de aplicações em materiais ou de resultados de uso."
+            "Logo final em duas versões: sobre fundo preto e sem fundo, esta para aplicar em outras superfícies."
           ]
         },
         "en": {
@@ -708,7 +708,7 @@
             "The composition is built on concentric rings. HELLY follows the upper curve and VIAGENS the lower one, in serif capitals. At the center, the car seen from the front, drawn with thin lines and gold highlights, sits on a road that converges to a vanishing point, suggesting a route and a destination. Limiting the palette to black and metallic gold gives the look of a seal and keeps the brand recognizable with few elements. The contact number sits at the base, between two lines."
           ],
           "result": [
-            "Final logo, with a black-background version and a transparent-background version. This portfolio holds no record of applications on materials or of usage results."
+            "Final logo in two versions: on a black background and transparent, the latter for use on other surfaces."
           ]
         }
       }
@@ -818,7 +818,7 @@
             "É uma aplicação estática, sem backend, formulário, analytics ou cookies de rastreamento. O visitante encontra o consultório, os tratamentos, o endereço, os horários e dois telefones, e pode chamar o consultório pelo WhatsApp com uma mensagem já preenchida."
           ],
           "context": [
-            "O objetivo é apresentar o consultório e levar o visitante ao contato, sem recorrer a recursos que não podem ser comprovados. Por isso os tratamentos são descritos sem promessas, com a indicação sempre condicionada à avaliação individual, e a página não tem depoimentos, fotos de pacientes, números de atendimentos nem apelos de urgência. O público é quem procura atendimento odontológico em Aracati e quer saber o que é oferecido, onde fica e como marcar."
+            "O objetivo é apresentar o consultório e levar o visitante ao contato, usando só informações que podem ser comprovadas. Os tratamentos são descritos sem promessas, com a indicação sempre condicionada à avaliação individual, e a página não usa depoimentos, fotos de pacientes, números de atendimentos nem apelos de urgência. O público é quem procura atendimento odontológico em Aracati e quer saber o que é oferecido, onde fica e como marcar."
           ],
           "visual": [
             "A paleta (vinho #69313e, rosé #85414f e champagne #e8b9a7) parte da logo do consultório, e a composição do primeiro bloco coloca a logo dentro de um arco, forma que retoma as curvas da marca. Os títulos usam a serifa Cormorant Garamond e o texto corrido usa Inter, ambas embutidas no próprio site, sem carregar fontes de servidores externos. A hierarquia é direta: uma ação principal (agendar pelo WhatsApp), uma secundária (ligar) e seções sem numeração decorativa; só a sequência de atendimento é numerada, porque é uma sequência de fato. Cada tratamento e cada etapa têm um ícone de traço fino no tom da marca."
@@ -836,8 +836,8 @@
           ],
           "challenges": [
             {
-              "t": "Informações ainda não confirmadas",
-              "d": "O código foi preparado para não exibir o que não foi verificado: o registro profissional (CRO) só aparece quando preenchido, os dados estruturados (Schema.org) só são ativados com um endereço final definido e o botão de WhatsApp muda de comportamento conforme o canal esteja confirmado."
+              "t": "Mostrar só o que foi confirmado",
+              "d": "O código só exibe o que foi confirmado: o registro profissional (CRO) só aparece quando preenchido, os dados estruturados (Schema.org) só são ativados com um endereço final definido e o botão de WhatsApp muda de comportamento conforme o canal esteja confirmado."
             },
             {
               "t": "Persuadir sem exagerar",
@@ -845,7 +845,7 @@
             }
           ],
           "result": [
-            "Site publicado e acessível em consultorio-odontologico-marta-andrade.pages.dev. Não há dados de tráfego ou de agendamentos que permitam medir resultado, e a própria revisão do repositório registra que não é possível concluir desempenho comercial."
+            "Site publicado em consultorio-odontologico-marta-andrade.pages.dev, com o código aberto no GitHub."
           ]
         },
         "en": {
@@ -854,7 +854,7 @@
             "It is a static application with no backend, form, analytics or tracking cookies. Visitors find the practice, its treatments, address, opening hours and two phone numbers, and can message the practice on WhatsApp with a pre-filled text."
           ],
           "context": [
-            "The goal is to introduce the practice and lead visitors to get in touch, without relying on claims that cannot be verified. Treatments are therefore described without promises and always subject to an individual assessment, and the page has no testimonials, patient photos, appointment numbers or urgency tactics. The audience is anyone in Aracati looking for dental care who wants to know what is offered, where the practice is and how to book."
+            "The goal is to introduce the practice and lead visitors to get in touch, using only information that can be verified. Treatments are described without promises and always subject to an individual assessment, and the page uses no testimonials, patient photos, appointment numbers or urgency tactics. The audience is anyone in Aracati looking for dental care who wants to know what is offered, where the practice is and how to book."
           ],
           "visual": [
             "The palette (wine #69313e, rosé #85414f and champagne #e8b9a7) starts from the practice’s logo, and the opening composition places the logo inside an arch, a shape that echoes the brand’s curves. Headings use the Cormorant Garamond serif and body text uses Inter, both bundled with the site itself, so no fonts load from external servers. The hierarchy is plain: one main action (book on WhatsApp), a secondary one (call) and sections without decorative numbering; only the care sequence is numbered, because it really is a sequence. Each treatment and each step has a thin-line icon in the brand tone."
@@ -872,8 +872,8 @@
           ],
           "challenges": [
             {
-              "t": "Details not yet confirmed",
-              "d": "The code is set up not to show anything unverified: the professional registration (CRO) only appears once filled in, structured data (Schema.org) is only enabled when a final address is set, and the WhatsApp button changes behavior depending on whether the channel is confirmed."
+              "t": "Showing only what is confirmed",
+              "d": "The code only shows what is confirmed: the professional registration (CRO) only appears once filled in, structured data (Schema.org) is only enabled when a final address is set, and the WhatsApp button changes behavior depending on whether the channel is confirmed."
             },
             {
               "t": "Persuading without overselling",
@@ -881,7 +881,7 @@
             }
           ],
           "result": [
-            "The site is published at consultorio-odontologico-marta-andrade.pages.dev. There is no traffic or booking data to measure results, and the repository’s own review notes that commercial performance cannot be concluded."
+            "The site is published at consultorio-odontologico-marta-andrade.pages.dev, with the code open on GitHub."
           ]
         }
       }
@@ -1021,7 +1021,7 @@
             }
           ],
           "result": [
-            "Demonstração publicada e funcional em zaionluz.github.io/Landing_Demo, com testes de navegador executados a cada push. É um projeto demonstrativo: não há cliente, barbearia real ou métricas de uso."
+            "Demonstração publicada e funcional em zaionluz.github.io/Landing_Demo, com testes de navegador executados a cada push. Marca, barbeiros e preços são fictícios."
           ]
         },
         "en": {
@@ -1060,7 +1060,7 @@
             }
           ],
           "result": [
-            "A published, working demo at zaionluz.github.io/Landing_Demo, with browser tests run on every push. It is a demonstration project: there is no client, real barbershop or usage data."
+            "A published, working demo at zaionluz.github.io/Landing_Demo, with browser tests run on every push. The brand, barbers and prices are fictional."
           ]
         }
       }
