@@ -777,8 +777,8 @@
         {
           "n": "React 19",
           "r": {
-            "pt": "Interface em componentes, estado do menu, da janela de contato e das animações de entrada.",
-            "en": "Component-based interface, with state for the menu, the contact dialog and entrance animations."
+            "pt": "Interface em componentes, com estado para o menu, a janela de telefones e o cabeçalho ao rolar a página.",
+            "en": "Component-based interface, with state for the menu, the phone dialog and the header on scroll."
           }
         },
         {
@@ -820,18 +820,18 @@
             "O objetivo é apresentar o consultório e levar o visitante ao contato, sem recorrer a recursos que não podem ser comprovados. Por isso os tratamentos são descritos sem promessas, com a indicação sempre condicionada à avaliação individual, e a página não tem depoimentos, fotos de pacientes, números de atendimentos nem apelos de urgência. O público é quem procura atendimento odontológico em Aracati e quer saber o que é oferecido, onde fica e como marcar."
           ],
           "visual": [
-            "A paleta (vinho #69313e, rosé #85414f e champagne #e8b9a7) parte da logo do consultório, e a composição do primeiro bloco, com círculos em torno do logotipo, retoma as curvas da marca. Os títulos usam serifa (Georgia) com trechos em itálico para ênfase; o texto corrido usa Arial, o que evita carregar fontes externas. A hierarquia é direta: uma ação principal (agendar), um link secundário para os tratamentos e seções numeradas que organizam a leitura."
+            "A paleta (vinho #69313e, rosé #85414f e champagne #e8b9a7) parte da logo do consultório, e a composição do primeiro bloco coloca a logo dentro de um arco, forma que retoma as curvas da marca. Os títulos usam a serifa Cormorant Garamond e o texto corrido usa Inter, ambas embutidas no próprio site, sem carregar fontes de servidores externos. A hierarquia é direta: uma ação principal (agendar pelo WhatsApp), uma secundária (ligar) e seções sem numeração decorativa; só a sequência de atendimento é numerada, porque é uma sequência de fato. Cada tratamento e cada etapa têm um ícone de traço fino no tom da marca."
           ],
           "build": [
-            "Construído com React 19, TypeScript e Vite, com estilos em CSS próprio e ícones da biblioteca Lucide. Os dados do consultório (nome, endereço, horários, telefones, logo e WhatsApp) ficam em um único arquivo, clinic.ts, e os seis tratamentos em uma lista. Assim, atualizar uma informação não exige mexer nos componentes."
+            "Construído com React 19, TypeScript e Vite, com estilos em CSS próprio, ícones da biblioteca Lucide e as fontes Cormorant Garamond e Inter embutidas no site. Os dados do consultório (nome, endereço, horários, telefones, logo e WhatsApp) ficam em um único arquivo, clinic.ts, e os seis tratamentos em uma lista. Assim, atualizar uma informação não exige mexer nos componentes."
           ],
           "features": [
             "Menu responsivo com link para pular ao conteúdo, fechamento por Escape e atributos ARIA.",
             "Botão de agendamento que abre o WhatsApp com mensagem pré-preenchida; se o canal não estiver confirmado, abre uma janela com o telefone.",
-            "Seis cartões de tratamentos e um FAQ de cinco perguntas, usando o elemento nativo details.",
+            "Seis tratamentos em lista, cada um com ícone e um link que abre o WhatsApp já perguntando sobre aquele tratamento, e um FAQ de cinco perguntas com o elemento nativo details.",
             "Seção de localização com endereço, horários, dois telefones e link para o Google Maps, aberto apenas quando o visitante clica.",
-            "Animações de entrada por IntersectionObserver, com regra própria para prefers-reduced-motion.",
-            "Layout ajustado em três pontos de quebra: 1000 px, 700 px e telas acima de 1450 px."
+            "Seção “Como é o atendimento” em três etapas (contato, avaliação individual e plano de cuidado) e uma única animação de abertura, no arco do topo, desativada com prefers-reduced-motion.",
+            "Layout ajustado em dois pontos de quebra, 1020 px e 820 px, com o menu em gaveta no celular."
           ],
           "challenges": [
             {
@@ -856,18 +856,18 @@
             "The goal is to introduce the practice and lead visitors to get in touch, without relying on claims that cannot be verified. Treatments are therefore described without promises and always subject to an individual assessment, and the page has no testimonials, patient photos, appointment numbers or urgency tactics. The audience is anyone in Aracati looking for dental care who wants to know what is offered, where the practice is and how to book."
           ],
           "visual": [
-            "The palette (wine #69313e, rosé #85414f and champagne #e8b9a7) starts from the practice’s logo, and the opening composition, with circles around the logotype, echoes the brand’s curves. Headings use a serif (Georgia) with italic phrases for emphasis; body text uses Arial, which avoids loading external fonts. The hierarchy is plain: one main action (book), a secondary link to the treatments, and numbered sections that structure the reading."
+            "The palette (wine #69313e, rosé #85414f and champagne #e8b9a7) starts from the practice’s logo, and the opening composition places the logo inside an arch, a shape that echoes the brand’s curves. Headings use the Cormorant Garamond serif and body text uses Inter, both bundled with the site itself, so no fonts load from external servers. The hierarchy is plain: one main action (book on WhatsApp), a secondary one (call) and sections without decorative numbering; only the care sequence is numbered, because it really is a sequence. Each treatment and each step has a thin-line icon in the brand tone."
           ],
           "build": [
-            "Built with React 19, TypeScript and Vite, with custom CSS and icons from the Lucide library. The practice data (name, address, hours, phones, logo and WhatsApp) lives in a single file, clinic.ts, and the six treatments in one list, so updating information does not require touching the components."
+            "Built with React 19, TypeScript and Vite, with custom CSS, icons from the Lucide library and the Cormorant Garamond and Inter fonts bundled with the site. The practice data (name, address, hours, phones, logo and WhatsApp) lives in a single file, clinic.ts, and the six treatments in one list, so updating information does not require touching the components."
           ],
           "features": [
             "Responsive menu with a skip-to-content link, Escape to close and ARIA attributes.",
             "A booking button that opens WhatsApp with a pre-filled message; if the channel is not confirmed it opens a dialog with the phone number.",
-            "Six treatment cards and a five-question FAQ built on the native details element.",
+            "Six treatments in a list, each with an icon and a link that opens WhatsApp already asking about that treatment, and a five-question FAQ built on the native details element.",
             "A location section with address, hours, two phone numbers and a Google Maps link that only opens when the visitor clicks.",
-            "Entrance animations through IntersectionObserver, with a dedicated prefers-reduced-motion rule.",
-            "Layout adjusted at three breakpoints: 1000 px, 700 px and screens above 1450 px."
+            "A “How care works” section in three steps (contact, individual assessment and care plan) and a single opening animation, on the top arch, switched off under prefers-reduced-motion.",
+            "Layout adjusted at two breakpoints, 1020 px and 820 px, with a drawer menu on mobile."
           ],
           "challenges": [
             {
