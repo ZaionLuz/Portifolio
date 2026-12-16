@@ -348,6 +348,7 @@
         "en": "Web system"
       },
       "links": {
+        "site": "https://zaionluz.github.io/Portifolio/demos/barbermanager/",
         "repo": "https://github.com/ZaionLuz/barbermanager-web"
       },
       "tech": [

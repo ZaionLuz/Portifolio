@@ -365,7 +365,7 @@
 })();
 (function () {
   var en = function () { return document.documentElement.lang === "en"; };
-  var demos = { rota304: "demos/rota304/index.html", fantasy: "demos/fantasy/index.html" };
+  var demos = { rota304: "demos/rota304/index.html", barbermanager: "demos/barbermanager/index.html", fantasy: "demos/fantasy/index.html" };
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Demo dentro do site */
@@ -522,7 +522,7 @@
 
 /* v13 vídeo real da demo no card (hover no desktop, ao centralizar no celular) */
 (function () {
-  var V = { rota304: "assets/video/rota304.webm", fantasy: "assets/video/fantasy.webm" };
+  var V = { rota304: "assets/video/rota304.webm", barbermanager: "assets/video/barbermanager.webm", fantasy: "assets/video/fantasy.webm" };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var touch = matchMedia("(hover: none)").matches;

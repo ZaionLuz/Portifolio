@@ -66,3 +66,34 @@ test('generated pages are in sync with js/content.js', async () => {
   const after = SLUGS.map((s) => fs.readFileSync(`projetos/${s}/index.html`, 'utf8'));
   expect(after).toEqual(before);
 });
+
+test('BarberManager demo: pick service, barber and time, then see it on the day agenda', async ({ page }) => {
+  await page.goto(`${BASE}demos/barbermanager/index.html`);
+  await expect(page.locator('.demo-faixa')).toContainText('dados fictícios');
+  await page.locator('[data-servico="3"]').click();
+  await page.locator('[data-barbeiro="2"]').click();
+  await page.locator('[data-dia]').nth(1).click();
+  const hora = page.locator('[data-hora]').nth(3);
+  const texto = (await hora.textContent()).trim();
+  await hora.click();
+  await page.locator('#nome').fill('Cliente Exemplo');
+  await page.locator('#form-cliente button[type=submit]').click();
+  await expect(page.getByRole('heading', { name: 'Horário marcado!' })).toBeVisible();
+  await page.locator('[data-ver-agenda]').click();
+  const item = page.locator('.agenda li', { hasText: 'Cliente Exemplo' });
+  await expect(item).toContainText(texto);
+  await expect(item).toContainText('marcou online');
+  await expect(item).toContainText('R$ 65,00');
+  // o mesmo horário não aparece mais para o mesmo barbeiro
+  await page.locator('#aba-cliente').click();
+  await page.locator('[data-novo]').click();
+  await page.locator('[data-servico="3"]').click();
+  await page.locator('[data-barbeiro="2"]').click();
+  await page.locator('[data-dia]').nth(1).click();
+  await expect(page.locator(`[data-hora="${await page.evaluate((t) => { const [h, m] = t.split(':'); return +h * 60 + +m; }, texto)}"]`)).toHaveCount(0);
+});
+
+test('BarberManager demo video is small enough and linked from the card', async () => {
+  expect(fs.statSync('assets/video/barbermanager.webm').size).toBeLessThanOrEqual(200 * 1024);
+  expect(fs.readFileSync('js/enhance.js', 'utf8')).toContain('assets/video/barbermanager.webm');
+});
