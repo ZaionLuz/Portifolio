@@ -541,7 +541,7 @@
   function setLanguage(language, persist) {
     state.lang = choose(language, ["pt","en"], "pt");
     doc.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
-    doc.title = data.site.name + (state.lang === "pt" ? " — Desenvolvimento e Design" : " — Development & Design");
+    doc.title = data.site.name + (state.lang === "pt" ? " — Desenvolvedor de software em formação" : " — Software developer in training");
     translate(doc); updateCards(); updateClock(); resetWords(); themeButton(); motionButtons();
     var currentCard = $("#identity-card");
     if (currentCard) currentCard.setAttribute("aria-label", state.flipped ? L("Girar para voltar à minha foto", "Rotate back to my photo") : t("hero.flipAria"));

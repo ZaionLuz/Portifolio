@@ -72,7 +72,7 @@ test('structured data parses and describes the person and the business', async (
   expect(byType.Person.name).toBe('Zaion Araújo');
   expect(byType.Person.address.addressCountry).toBe('BR');
   expect(byType.ProfessionalService).toBeUndefined();
-  expect(byType.Person.jobTitle).toBe('Desenvolvedor e designer digital');
+  expect(byType.Person.jobTitle).toBe('Estudante de Ciência da Computação e desenvolvedor de software');
   expect(byType.WebSite.url).toBe('https://zaionluz.github.io/Portifolio/');
 });
 

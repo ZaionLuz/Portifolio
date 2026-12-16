@@ -1,11 +1,11 @@
-/* ZAION — Dark: Dark Crimson Violet (#53003A core). Light: Rose Gold (#D7B8B0 / #B98E89) on champagne. */
+/* ZAION — Dark: Dark Crimson Violet (#53003A core, mesmo tom do Z do tema). Light: Rose Gold (#D7B8B0 / #B98E89) on champagne. */
 :root{
- --bg:#110B12;--surface:#21151B;--surface-2:#2D1728;--surface-3:#3A2034;--ink:#EEE3EA;--heading:#F8EFF4;--muted:#B8A7B2;--muted-2:#9F8E9A;--line:#3A2434;--line-strong:#6A2A58;
- --brand-gradient:linear-gradient(105deg,#E39AA6 4%,#D687BC 50%,#BE8AE0 100%);
- --accent:#D58BBE;--accent-bright:#E6A9D2;--accent-rgb:213,139,190;--button-ink:#110B12;--terminal:#21151B;--terminal-ink:#E6A9D2;--terminal-muted:#B8A7B2;--success:#D58BBE;--error:#E58AA0;--action-ink:#FBEFF6;
- --primary-gradient:linear-gradient(115deg,#610019,#53003A 50%,#4F004F);--primary-hover-gradient:linear-gradient(115deg,#7A0A24,#68094A 50%,#620062);
- --profile-gradient:linear-gradient(145deg,#2D1728,#53003A 56%,#3C0056);--action-bg:#53003A;--action-hover:#68094A;--photo-rgb:17,11,18;--photo-accent:#D58BBE;
- --chart-1:#8E2A3A;--chart-2:#B04A6A;--chart-3:#53003A;--chart-4:#7A2A6E;--chart-5:#610019;--chart-6:#C47AA6;--chart-7:#4F004F;--chart-8:#8A5AB0;
+ --bg:#25011D;--section-alt:#2F0226;--surface:#3A0630;--surface-2:#460B3A;--surface-3:#531247;--ink:#F3E4EE;--heading:#FFF4FA;--muted:#CBA5C1;--muted-2:#B58BAA;--line:#5C1B50;--line-strong:#8A3A7C;
+ --brand-gradient:linear-gradient(105deg,#F0A4B4 4%,#E08ACB 50%,#C48DF0 100%);
+ --accent:#E39AD0;--accent-bright:#F2B8E2;--accent-rgb:227,154,208;--button-ink:#25011D;--terminal:#3A0630;--terminal-ink:#F2B8E2;--terminal-muted:#CBA5C1;--success:#E39AD0;--error:#FF9DB4;--action-ink:#FFF4FA;
+ --primary-gradient:linear-gradient(115deg,#7A1470,#53003A 60%,#53003A);--primary-hover-gradient:linear-gradient(115deg,#8E1F82,#68094A 60%,#68094A);
+ --profile-gradient:linear-gradient(145deg,#460B3A,#7A1470 56%,#3C0056);--action-bg:#53003A;--action-hover:#68094A;--photo-rgb:37,1,29;--photo-accent:#E39AD0;
+ --chart-1:#C4607A;--chart-2:#E08ACB;--chart-3:#7A1470;--chart-4:#A24A9A;--chart-5:#8E2A3A;--chart-6:#F0A4B4;--chart-7:#53003A;--chart-8:#C48DF0;
  --font:"Geist",Inter,Arial,sans-serif;--mono:"Geist Mono","SFMono-Regular",Consolas,monospace;--radius:22px;--small-radius:12px;--header-height:80px;--page-width:1240px;
  color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 22px);font-family:var(--font)
 }
