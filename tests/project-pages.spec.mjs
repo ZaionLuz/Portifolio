@@ -97,3 +97,12 @@ test('BarberManager demo video is small enough and linked from the card', async 
   expect(fs.statSync('assets/video/barbermanager.webm').size).toBeLessThanOrEqual(200 * 1024);
   expect(fs.readFileSync('js/enhance.js', 'utf8')).toContain('assets/video/barbermanager.webm');
 });
+
+test('only the code portrait opens the page: no intro screen or curtain, and name and projects button show at once', async ({ page }) => {
+  await page.addInitScript(() => { window.__first = null; const t = () => { const h = document.querySelector('#hero-title'), b = document.querySelector('.hero .button-primary'); if (h && b && window.__first === null) { const ok = [...h.querySelectorAll('.fx-ch'), h, b].every((e) => +getComputedStyle(e).opacity === 1) && b.getBoundingClientRect().top < innerHeight; if (ok) window.__first = Math.round(performance.now()); } requestAnimationFrame(t); }; t(); });
+  await page.goto(BASE + 'index.html');
+  await expect(page.locator('#intro')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.classList.contains('fx-intro'))).toBe(false);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.__first)).toBeLessThan(1000);
+});

@@ -171,7 +171,6 @@
     doc.documentElement.setAttribute("data-motion", state.reduced ? "reduce" : "full");
     if (global.ZaionMotion) global.ZaionMotion.setReduced(state.reduced);
     if (state.reduced && themeTransition && typeof themeTransition.skipTransition === "function") themeTransition.skipTransition();
-    if (state.reduced) hideIntro();
     motionButtons(); resetWords(); scheduleOrb();
   }
   function toggleMotion() {
@@ -206,16 +205,6 @@
   function startClock() {
     global.clearTimeout(timers.clock); updateClock();
     if (!doc.hidden) timers.clock = global.setTimeout(startClock, 30000);
-  }
-  function hideIntro() {
-    global.clearTimeout(timers.intro);
-    var intro = $("#intro"); if (intro) { intro.hidden = true; intro.classList.remove("is-active"); }
-  }
-  function firstIntro() {
-    var intro = $("#intro"); if (!intro || state.reduced) return;
-    try { if (global.sessionStorage.getItem("zaion.intro-seen")) return; global.sessionStorage.setItem("zaion.intro-seen", "1"); } catch (_) { return; }
-    intro.hidden = false; intro.classList.add("is-active");
-    timers.intro = global.setTimeout(hideIntro, 900);
   }
   function lockScroll() {
     if (unlockStyles) return;
@@ -533,7 +522,7 @@
     var target=event.target, editing=target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase()==="k") { event.preventDefault(); var palette=$("#command-dialog"); if(palette && palette.open)closeDialog(palette); else openCommands(); return; }
     if(event.key==="/" && !editing && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); openCommands(); return; }
-    if(event.key==="Escape") { hideIntro(); if(state.dialog) { event.preventDefault(); closeDialog(state.dialog); } return; }
+    if(event.key==="Escape") { if(state.dialog) { event.preventDefault(); closeDialog(state.dialog); } return; }
     if(state.dialog && state.dialog.id==="command-dialog" && target && target.id==="command-search") {
       if(event.key==="ArrowDown" || event.key==="ArrowUp") { event.preventDefault(); moveCommand(event.key==="ArrowDown" ? 1 : -1); }
       else if(event.key==="Enter") { event.preventDefault(); executeCommand(state.commandIndex); }
@@ -574,7 +563,7 @@
     var dashboard=$("#github-dashboard");
     if(dashboard&&global.ZaionGitHub) { try { global.ZaionGitHub.init({root:dashboard,lang:state.lang});state.dashboardReady=true; } catch (_) { /* Static repository links remain usable. */ } }
     doc.documentElement.classList.add("app-ready");doc.documentElement.setAttribute("data-motion",state.reduced?"reduce":"full");
-    setText($("#year"),new Date().getFullYear());updateURL();firstIntro();onScroll();raf(updatePill);
+    setText($("#year"),new Date().getFullYear());updateURL();onScroll();raf(updatePill);
     if(global.location.hash) {var section=doc.getElementById(global.location.hash.slice(1));if(section)raf(function(){section.scrollIntoView({behavior:"auto"});});}
   }
   global.ZaionApp=Object.freeze({setLanguage:setLanguage,setFocus:setFocus,setProjectFilter:setProjectFilter,openProject:openProject,openCommands:openCommands,closeDialog:closeDialog,toggleTheme:toggleTheme,toggleMotion:toggleMotion,copyEmail:copyEmail,printCV:printCV,getState:function(){return {lang:state.lang,theme:state.theme,focus:state.focus,filter:state.filter,reduced:state.reduced,active:state.active};}});

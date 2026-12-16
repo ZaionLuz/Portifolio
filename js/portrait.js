@@ -119,7 +119,7 @@
   function start() {
     try { if (!setup()) return; } catch (_) { return; }
     face.appendChild(canvas); size();
-    introAt = performance.now() + (root.classList.contains("fx-intro") ? 1500 : 450);
+    introAt = performance.now() + 450;
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", function () { size(); ask(); });
     canvas.addEventListener("webglcontextlost", function () { lost = true; canvas.remove(); });

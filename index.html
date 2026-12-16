@@ -35,7 +35,7 @@
  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
  <style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/geist-latin.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/geist-mono-latin.woff2) format('woff2')}</style>
  <link rel="preload" as="image" href="assets/zaion-portrait.webp" type="image/webp">
- <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('fx-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('fx-intro','1');document.documentElement.classList.add('fx-intro');setTimeout(function(){document.documentElement.classList.remove('fx-intro')},1900)}}catch(e){}</script>
+ <script>document.documentElement.classList.add('js')</script>
  <link rel="stylesheet" href="css/style.css">
  <link rel="stylesheet" href="css/enhance.css">
  <link rel="stylesheet" href="css/finish.css">
@@ -63,7 +63,6 @@ w.removeEventListener=function(t,f,o){if(t==="scroll"&&d.body){d.body.removeEven
 </head>
 <body class="portrait-portfolio">
  <a class="skip-link" href="#home" data-t="nav.skip">Ir para o conteúdo</a>
- <div id="intro" class="intro" hidden aria-hidden="true"><div class="intro-mark">Zaion</div><p data-t="intro.subtitle">Design, desenvolvimento e ideias em movimento.</p><span class="intro-line"></span></div>
  <header id="site-header" class="site-header">
   <div class="header-inner">
    <a class="wordmark header-wordmark" href="#home" aria-label="Zaion Araújo — início"><span class="brand-initial" aria-hidden="true">Z</span><span class="sr-only">Zaion Araújo</span></a>
