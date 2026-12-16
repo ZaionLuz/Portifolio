@@ -5,7 +5,7 @@
   if (!data || global.ZaionApp) return;
   var doc = global.document || null;
   var keys = { theme: "zaion.theme", lang: "zaion.lang", focus: "zaion.focus", motion: "zaion.motion" };
-  var state = { lang: "pt", theme: "dark", focus: "all", filter: "all", active: "home", flipped: false, reduced: false, paused: false, osReduced: false, dialog: null, project: null, projectTab: "about", zoomed: false, commands: [], commandIndex: 0, commandOrigin: null, formStatus: null, submitting: false, heroVisible: true, dashboardReady: false, initialised: false };
+  var state = { lang: "pt", theme: "dark", focus: "all", filter: "all", active: "home", flipped: false, reduced: false, paused: false, osReduced: false, dialog: null, commands: [], commandIndex: 0, commandOrigin: null, formStatus: null, submitting: false, heroVisible: true, dashboardReady: false, initialised: false };
   var returnFocus = new Map(), timers = {}, sectionObserver = null, heroObserver = null, scrollFrame = 0;
   var themeTransition = null, themeAnimation = null, themeTarget = null, themeVersion = 0, wordIndex = 0, wordList = [], unlockStyles = null;
   var reduceMedia = null, themeMedia = null, explicitTheme = false;
@@ -346,76 +346,16 @@
       setText($("[data-project-title]",card), p.title); setText($("[data-project-summary]",card), (p.card||p.summary)[state.lang]); setText($("[data-project-status]",card), p.status[state.lang]);
       var tags = $("[data-project-tags]",card); if (tags) tags.innerHTML = p.tags[state.lang].map(function (tag) { return "<span>" + escapeHTML(tag) + "</span>"; }).join("");
       var image = $("img",card); if (image) image.alt = p.imageAlt[state.lang];
-      $$("[data-project-open]", card).forEach(function (a) { a.setAttribute("aria-label", t("projects.open") + ": " + p.title); a.setAttribute("aria-haspopup", "dialog"); });
+      $$("[data-project-open]", card).forEach(function (a) { a.setAttribute("aria-label", t("projects.open") + ": " + p.title); a.setAttribute("href", projectURL(p.id)); });
     });
     $$("[data-service-card]").forEach(function (card) { var service = data.services.find(function (s) { return s.id === card.getAttribute("data-service-card"); }); if (!service) return; setText($("[data-service-title]", card), service.title[state.lang]); setText($("[data-service-summary]", card), service.summary[state.lang]); });
     var select = $("#contact-service");
     if (select) Array.from(select.options).forEach(function (option) { var s = data.services.find(function (item) { return item.id === option.value; }); if (s) option.textContent = s.request[state.lang]; else option.textContent = t(option.value === "other" ? "form.service.other" : option.value === "internship" ? "form.service.internship" : "form.service.placeholder"); });
   }
 
-  function studyHTML(p) {
-    var S = p.study && p.study[state.lang]; if (!S) return "";
-    var titles = { overview: L("Visão geral","Overview"), context: L("Contexto e objetivo","Context and goal"), visual: L("Conceito e direção visual","Concept and visual direction"), build: L("Desenvolvimento e implementação","Development and implementation"), features: L("Funcionalidades","Features"), challenges: L("Desafios e soluções","Challenges and solutions"), result: L("Resultado e status","Result and status") };
-    var n = 0, html = '<div class="case-study"><p class="case-intro">' + escapeHTML(S.intro) + '</p>';
-    var M = {
-      rota304: [["16", L("tabelas no banco de dados","database tables")], ["72", L("rotas de API","API routes")], ["9", L("telas no sistema","app screens")], ["39", L("testes automatizados","automated tests")]],
-      barbermanager: [["52", L("testes automatizados","automated tests")], ["37", L("rotas no sistema","app routes")], ["6", L("tabelas no banco de dados","database tables")], ["14", L("dias grátis na assinatura","free trial days")]],
-      fantasy: [["98", L("rotas de API","API routes")], ["140", L("jogadores simulados","simulated players")], ["16", L("rodadas na demo","rounds in the demo")], ["3", L("interfaces: celular, desktop e terminal","interfaces: mobile, desktop and terminal")]]
-    }[p.id];
-    if (M) html += '<div class="case-metrics" aria-label="' + escapeHTML(L("Números do projeto, contados no código","Project numbers, counted in the code")) + '">' + M.map(function (m) { return '<div><strong data-count="' + m[0] + '">' + m[0] + '</strong><span>' + escapeHTML(m[1]) + '</span></div>'; }).join("") + '</div>';
-    if (p.id === "marta") html += '<figure class="case-ba" style="--cut:50%"><div class="case-ba-box"><img src="assets/marta-andrade-site.webp" alt="' + escapeHTML(L("Versão atual do site","Current version of the site")) + '" width="1833" height="943" loading="lazy"><img class="case-ba-old" src="assets/marta-antes.webp" alt="' + escapeHTML(L("Versão anterior do site","Previous version of the site")) + '" width="1833" height="943" loading="lazy"><span class="case-ba-tag l">' + escapeHTML(L("Antes","Before")) + '</span><span class="case-ba-tag r">' + escapeHTML(L("Depois","After")) + '</span><input type="range" min="0" max="100" value="50" aria-label="' + escapeHTML(L("Comparar versão anterior e atual","Compare previous and current version")) + '" oninput="this.closest(\'.case-ba\').style.setProperty(\'--cut\',this.value+\'%\')"></div><figcaption>' + escapeHTML(L("Arraste para comparar a primeira versão do site com a atual.","Drag to compare the first version of the site with the current one.")) + '</figcaption></figure>';
-    var F = p.id === "rota304" ? [
-      ["assets/rota304-mesas.webp", L("19h02 · Mesa aberta","7:02 pm · Table opened"), L("O garçom toca na mesa livre no mapa do salão e entra com o PIN dele.","The waiter taps a free table on the floor map and signs in with their PIN.")],
-      ["assets/rota304-com.webp", L("19h04 · Pedido lançado","7:04 pm · Order placed"), L("Os itens vão para a comanda pelo celular, com observações por item.","Items go onto the order from the phone, with notes per item.")],
-      ["assets/rota304-kds.webp", L("19h04 · Cozinha recebe","7:04 pm · Kitchen receives it"), L("No mesmo segundo o pedido aparece na tela da cozinha e do bar, em tempo real.","In the same second the order shows up on the kitchen and bar screens, in real time.")],
-      ["assets/rota304-caixa.webp", L("20h10 · Conta fechada","8:10 pm · Bill closed"), L("O caixa divide a conta, aplica a taxa de serviço e recebe no PIX.","The cashier splits the bill, adds the service charge and takes payment by PIX.")],
-      ["assets/rota304-rel.webp", L("23h30 · Dia fechado","11:30 pm · Day closed"), L("O dono vê faturamento, itens mais vendidos e horários de pico nos relatórios.","The owner sees revenue, best sellers and peak hours in the reports.")]
-    ] : null;
-    if (F) { n += 1; html += '<section class="case-block case-flow-block"><h3><span>' + (n < 10 ? "0" : "") + n + "</span>" + escapeHTML(L("Uma noite no restaurante","One night at the restaurant")) + '</h3><div class="case-flow"><div class="case-flow-screen">' + F.map(function (f, i) { return '<img src="' + f[0] + '" alt="" loading="lazy" width="1000" height="640"' + (i ? '' : ' class="on"') + '>'; }).join("") + '</div><ol class="case-flow-steps">' + F.map(function (f, i) { return '<li data-flow="' + i + '"' + (i ? '' : ' class="on"') + '><strong>' + escapeHTML(f[1]) + '</strong><p>' + escapeHTML(f[2]) + '</p></li>'; }).join("") + '</ol></div></section>'; }
-    ["overview","context","visual","build","features","challenges","result"].forEach(function (key) {
-      var v = S[key]; if (!v || !v.length) return; n += 1;
-      var body = key === "features" ? '<ul class="case-list">' + v.map(function (x) { return "<li>" + escapeHTML(x) + "</li>"; }).join("") + "</ul>"
-        : key === "challenges" ? v.map(function (x) { return '<div class="case-challenge"><h4>' + escapeHTML(x.t) + "</h4><p>" + escapeHTML(x.d) + "</p></div>"; }).join("")
-        : v.map(function (x) { return "<p>" + escapeHTML(x) + "</p>"; }).join("");
-      html += '<section class="case-block"><h3><span>' + (n < 10 ? "0" : "") + n + "</span>" + escapeHTML(titles[key]) + "</h3><div>" + body + "</div></section>";
-    });
-    if (p.tech && p.tech.length) { n += 1; html += '<section class="case-block"><h3><span>' + (n < 10 ? "0" : "") + n + "</span>" + escapeHTML(L("Tecnologias utilizadas","Technologies used")) + '</h3><div><ul class="case-tech">' + p.tech.map(function (x) { return "<li><strong>" + escapeHTML(x.n) + "</strong><span>" + escapeHTML(x.r[state.lang]) + "</span></li>"; }).join("") + "</ul></div></section>"; }
-    var links = p.links || {};
-    if (links.site || links.repo) html += '<div class="case-links">' + (links.site ? '<a class="button button-secondary" data-project-visit href="' + escapeHTML(links.site) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(L(p.statusCode === "demo" ? "Explorar demo" : "Visitar site", p.statusCode === "demo" ? "Explore demo" : "Visit website")) + " ↗</a>" : "") + (links.repo ? '<a class="button button-ghost" href="' + escapeHTML(links.repo) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(L("Ver repositório","View repository")) + " ↗</a>" : "") + "</div>";
-    return html + "</div>";
-  }
-  function renderProject() {
-    var p = projectData(state.project), root = $("#project-detail-content");
-    if (!p || !root) return;
-    setText($("#project-dialog-title"), p.title);
-    var previewLabel = L("Prévia visual", "Visual preview"), imageLabel = L("Abrir imagem original", "Open original image");
-    root.innerHTML =
-      '<div class="project-detail-grid' + (p.study ? ' is-study' : '') + '"><div class="project-preview' + (state.zoomed ? ' is-zoomed' : '') + '"><img src="' + escapeHTML(p.image) + '" alt="' + escapeHTML(p.imageAlt[state.lang]) + '" width="1000" height="700"></div>' + (p.gallery ? '<div class="project-gallery" role="group" aria-label="' + escapeHTML(L('Mais telas do projeto','More project screens')) + '">' + [{ src: p.image, alt: p.imageAlt }].concat(p.gallery).map(function (g, i) { return '<button type="button" data-gallery-src="' + escapeHTML(g.src) + '" aria-pressed="' + (i === 0) + '" aria-label="' + escapeHTML(g.alt[state.lang]) + '"><img src="' + escapeHTML(g.src) + '" alt="" loading="lazy" width="160" height="100"></button>'; }).join('') + '</div>' : '') +
-      '<div class="project-detail-copy"><span class="status-badge">' + escapeHTML(p.status[state.lang]) + '</span>' + (p.study ? '' : '<p class="project-lead">' + escapeHTML(p.summary[state.lang]) + '</p>') +
-      '<div class="detail-tabs" role="tablist" aria-label="' + escapeHTML(t("projects.details")) + '">' +
-      ['about','scope','preview'].map(function (id, i) { var names=[p.study ? L("Estudo de caso","Case study") : t("projects.details"),t("projects.deliverables"),previewLabel]; return '<button type="button" role="tab" id="project-tab-' + id + '" data-detail-tab="' + id + '" aria-controls="project-panel-' + id + '" aria-selected="' + (state.projectTab === id) + '" tabindex="' + (state.projectTab === id ? '0' : '-1') + '">' + escapeHTML(names[i]) + '</button>'; }).join('') + '</div>' +
-      '<div class="detail-panel" id="project-panel-about" role="tabpanel" aria-labelledby="project-tab-about"' + (state.projectTab !== 'about' ? ' hidden' : '') + '>' + (p.study ? studyHTML(p) : '<p>' + escapeHTML(p.detail[state.lang]) + '</p>') + '</div>' +
-      '<div class="detail-panel" id="project-panel-scope" role="tabpanel" aria-labelledby="project-tab-scope"' + (state.projectTab !== 'scope' ? ' hidden' : '') + '><ul>' + p.deliverables[state.lang].map(function (line) { return '<li>' + escapeHTML(line) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="detail-panel" id="project-panel-preview" role="tabpanel" aria-labelledby="project-tab-preview"' + (state.projectTab !== 'preview' ? ' hidden' : '') + '><p>' + escapeHTML(L('Explore a imagem do trabalho. Propostas e demonstrações mantêm o status indicado na ficha.', 'Explore the project image. Proposals and demonstrations retain the status shown in this record.')) + '</p><div class="preview-actions"><button type="button" class="button button-small button-ghost" data-preview-zoom aria-pressed="' + state.zoomed + '">' + escapeHTML(state.zoomed ? L('Ajustar imagem','Fit image') : L('Ampliar imagem','Zoom image')) + '</button><a class="text-link" href="' + escapeHTML(p.image) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(imageLabel) + ' ↗</a></div></div>' +
-      (!p.study && p.url && /^https:\/\//.test(p.url) ? '<a class="button button-secondary" data-project-visit href="' + escapeHTML(p.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(L(p.statusCode === 'demo' ? 'Explorar demo' : 'Visitar site', p.statusCode === 'demo' ? 'Explore demo' : 'Visit website')) + ' ↗</a>' : '') +
-      '<button type="button" class="button button-primary" data-project-inquire="' + escapeHTML(p.id) + '">' + escapeHTML(t('projects.cta')) + ' ↗</button></div></div>';
-  }
-  function openProject(id, trigger) {
-    if (!projectData(id)) return;
-    state.project = id; state.projectTab = "about"; state.zoomed = false;
-    var card = doc.querySelector('[data-project-card="' + id + '"] .project-media img');
-    var go = function () { renderProject(); openDialog($("#project-dialog"), trigger); };
-    if (!doc.startViewTransition || state.reduced || !card) { go(); return; }
-    card.style.viewTransitionName = "fx-shot";
-    var vt = doc.startViewTransition(function () { card.style.viewTransitionName = ""; go(); var img = $("#project-detail-content .project-preview img"); if (img) img.style.viewTransitionName = "fx-shot"; });
-    vt.finished.finally(function () { var img = $("#project-detail-content .project-preview img"); if (img) img.style.viewTransitionName = ""; });
-  }
-  function selectProjectTab(id, focus) {
-    if (["about","scope","preview"].indexOf(id) < 0) return;
-    state.projectTab = id;
-    $$("[data-detail-tab]").forEach(function (tab) { var active = tab.getAttribute("data-detail-tab") === id; tab.setAttribute("aria-selected", String(active)); tab.tabIndex = active ? 0 : -1; if (active && focus) tab.focus(); });
-    ["about","scope","preview"].forEach(function (key) { var panel = $("#project-panel-" + key); if (panel) panel.hidden = key !== id; });
-  }
+  var projectSlugs = { rota304: "rota304", barbermanager: "barbermanager", fantasy: "fantasy", helly: "helly", marta: "marta", seudente: "corte-navalha" };
+  function projectURL(id) { return projectSlugs[id] ? "projetos/" + projectSlugs[id] + "/" + (state.lang === "en" ? "en/" : "") : null; }
+  function openProject(id) { var url = projectURL(id); if (url) global.location.assign(url); }
   function selectService(id, fromProject) {
     var service = data.services.find(function (s) { return s.id === id; }); if (!service) return;
     var select = $("#contact-service"); if (select) { select.value = service.id; select.setCustomValidity(""); select.removeAttribute("aria-invalid"); }
@@ -556,7 +496,6 @@
       setText(destinationLabel, destination.toUpperCase());
       if (destinationLabel) destinationLabel.setAttribute("lang", destination === "pt" ? "pt-BR" : "en");
     }
-    if (state.project && state.dialog && state.dialog.id === "project-dialog") renderProject();
     if (state.dialog && state.dialog.id === "command-dialog") renderCommands();
     setProjectFilter(state.filter); renderFormStatus(); updateMessageCounter();
     if (state.dashboardReady && global.ZaionGitHub) global.ZaionGitHub.setLanguage(state.lang);
@@ -575,12 +514,6 @@
     if ((button=target.closest("[data-command-index]"))) { event.preventDefault(); executeCommand(Number(button.getAttribute("data-command-index"))); return; }
     if ((button=target.closest("[data-focus]"))) { event.preventDefault(); setFocus(button.getAttribute("data-focus")); return; }
     if ((button=target.closest("[data-project-filter]"))) { event.preventDefault(); setProjectFilter(button.getAttribute("data-project-filter")); return; }
-    if ((button=target.closest("[data-project-open]"))) { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openProject(button.getAttribute("data-project-open"),button); return; }
-    if ((button=target.closest("[data-detail-tab]"))) { event.preventDefault(); selectProjectTab(button.getAttribute("data-detail-tab")); return; }
-    var galleryButton = target.closest("[data-gallery-src]");
-    if (galleryButton) { event.preventDefault(); var main = $("#project-detail-content .project-preview img"); if (main) { main.src = galleryButton.getAttribute("data-gallery-src"); main.alt = galleryButton.getAttribute("aria-label"); } $$("[data-gallery-src]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === galleryButton)); }); return; }
-    if (target.closest("[data-preview-zoom]")) { event.preventDefault(); state.zoomed=!state.zoomed; renderProject(); var zoom=$("[data-preview-zoom]"); if(zoom)zoom.focus(); return; }
-    if ((button=target.closest("[data-project-inquire]"))) { var p=projectData(button.getAttribute("data-project-inquire")); if(p) { event.preventDefault(); selectService(p.kind === "design" ? "brand" : "web",p.title); } return; }
     if ((button=target.closest("[data-service-select]"))) { event.preventDefault(); selectService(button.getAttribute("data-service-select")); return; }
     if (target.closest("[data-copy-email]")) { event.preventDefault(); copyEmail(); return; }
     if (target.closest("[data-print-cv]")) { event.preventDefault(); printCV(); return; }
@@ -604,10 +537,6 @@
     if(state.dialog && state.dialog.id==="command-dialog" && target && target.id==="command-search") {
       if(event.key==="ArrowDown" || event.key==="ArrowUp") { event.preventDefault(); moveCommand(event.key==="ArrowDown" ? 1 : -1); }
       else if(event.key==="Enter") { event.preventDefault(); executeCommand(state.commandIndex); }
-    }
-    if(target && target.hasAttribute && target.hasAttribute("data-detail-tab") && ["ArrowLeft","ArrowRight","Home","End"].indexOf(event.key)>=0) {
-      event.preventDefault(); var tabs=["about","scope","preview"], index=tabs.indexOf(state.projectTab);
-      index=event.key==="Home" ? 0 : event.key==="End" ? 2 : (index+(event.key==="ArrowRight" ? 1 : -1)+3)%3; selectProjectTab(tabs[index],true);
     }
   }
   function mediaListen(media,callback) { if(!media)return; if(typeof media.addEventListener==="function")media.addEventListener("change",callback); else if(typeof media.addListener==="function")media.addListener(callback); }

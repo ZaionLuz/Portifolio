@@ -236,17 +236,15 @@ test('circular portrait reveals tools by keyboard with reduced motion', async ({
   await expect(card).not.toHaveClass(/is-flipped/);
   await noOverflow(page);
 });
-test('project dialog preserves project status and returns focus on close', async ({ page }) => {
+test('project card opens its own page and the page links back', async ({ page }) => {
   await ready(page);
-  const trigger = page.locator('[data-project-open="marta"]').first();
-  await trigger.click();
-  await expect(page.locator('#project-dialog')).toBeVisible();
-  await expect(page.locator('#project-dialog-title')).toContainText('Maria Marta');
-  await expect(page.locator('#project-detail-content .status-badge')).toHaveText('Site publicado');
-  await expect(page.locator('#project-detail-content .project-preview img')).toHaveAttribute('src', /marta-andrade-site\.webp$/);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#project-dialog')).not.toBeVisible();
-  await expect(trigger).toBeFocused();
+  await page.locator('[data-project-open="marta"]').first().click();
+  await expect(page).toHaveURL(/\/projetos\/marta\/$/);
+  await expect(page.locator('h1')).toContainText('Maria Marta');
+  await expect(page.locator('.status-badge')).toHaveText('Site publicado');
+  await expect(page.locator('.project-stage img')).toHaveAttribute('src', /marta-andrade-site\.webp$/);
+  await page.locator('.project-back').click();
+  await expect(page).toHaveURL(/#projects$/);
 });
 test('command palette supports shortcuts, selection and ignores slash in an editor', async ({ page }) => {
   await ready(page);
@@ -261,10 +259,10 @@ test('command palette supports shortcuts, selection and ignores slash in an edit
   await search.fill('Helly');
   await page.keyboard.press('Enter');
   await expect(page.locator('#command-dialog')).not.toBeVisible();
-  await expect(page.locator('#project-dialog')).toBeVisible();
-  await expect(page.locator('#project-dialog-title')).toContainText('Helly');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#command-open')).toBeFocused();
+  await expect(page).toHaveURL(/\/projetos\/helly\/$/);
+  await expect(page.locator('h1')).toContainText('Helly');
+  await page.goBack();
+  await ready(page);
   await page.keyboard.press('/');
   await expect(page.locator('#command-dialog')).toBeVisible();
   await page.keyboard.press('Escape');
@@ -350,7 +348,7 @@ test('no-JavaScript HTML remains readable and keeps projects, services and conta
   await expect(page.locator('[data-service-card]')).toHaveCount(8);
   await expect(page.locator('a[href*="wa.me/5588997173005"]:visible').first()).toBeVisible();
   await expect(page.locator('#intro')).not.toBeVisible();
-  await expect(page.locator('[data-project-open="helly"]')).toHaveAttribute('href', /assets\/helly/);
+  await expect(page.locator('[data-project-open="helly"]')).toHaveAttribute('href', 'projetos/helly/');
   await noOverflow(page);
   await context.close();
 });
@@ -562,16 +560,16 @@ test('three rapid native theme toggles finish at the requested theme and clean u
   expect(consoleErrors).toEqual([]);
 });
 
-test('Corte & Navalha demo is available with a working project link in both languages', async ({ page }) => {
+test('Corte & Navalha has a project page with a working demo link in both languages', async ({ page }) => {
   await ready(page);
   const card=page.locator('[data-project-card="seudente"]');
   await expect(card).toBeVisible();
   await card.locator('[data-project-open]').click();
-  await expect(page.locator('#project-dialog-title')).toHaveText('Corte & Navalha');
-  await expect(page.locator('[data-project-visit]')).toHaveAttribute('href','https://zaionluz.github.io/Landing_Demo/');
-  await expect(page.locator('[data-project-visit]')).toHaveText(/Explorar demo/);
-  await page.keyboard.press('Escape');
-  await page.locator('#language-toggle').click();
-  await card.locator('[data-project-open]').click();
-  await expect(page.locator('[data-project-visit]')).toHaveText(/Explore demo/);
+  await expect(page).toHaveURL(/\/projetos\/corte-navalha\/$/);
+  await expect(page.locator('h1')).toHaveText('Corte & Navalha');
+  await expect(page.locator('.project-links a').first()).toHaveAttribute('href','https://zaionluz.github.io/Landing_Demo/');
+  await expect(page.locator('.project-links a').first()).toHaveText(/Explorar a demo/);
+  await page.locator('.project-lang').click();
+  await expect(page).toHaveURL(/\/projetos\/corte-navalha\/en\/$/);
+  await expect(page.locator('.project-links a').first()).toHaveText(/Explore the demo/);
 });

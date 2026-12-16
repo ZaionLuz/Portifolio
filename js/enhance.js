@@ -470,7 +470,7 @@
         var t = e.target;
         if (t === dlg || t.closest(".fx-rec-close")) return dlg.close();
         var d = t.closest("[data-rec-demo]"); if (d) { dlg.close(); window.__fxDemo(d.getAttribute("data-rec-demo")); return; }
-        var c = t.closest("[data-rec-case]"); if (c) { dlg.close(); var a = document.querySelector('[data-project-open="' + c.getAttribute("data-rec-case") + '"]'); if (a) a.click(); return; }
+        var c = t.closest("[data-rec-case]"); if (c) { dlg.close(); var a = document.querySelector('[data-project-open="' + c.getAttribute("data-rec-case") + '"]'); if (a) location.assign(a.getAttribute("href")); return; }
       });
     }
     var other = document.querySelector("dialog[open]"); if (other && other !== dlg) other.close();

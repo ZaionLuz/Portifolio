@@ -63,3 +63,7 @@
  .portrait-portfolio .hero-grid{padding-block:48px 40px}
  .portrait-portfolio .orb-controls,.portrait-portfolio .identity-under{margin-top:22px}
 }
+
+/* Transição de imagem entre a página inicial e as páginas de projeto (navegadores com View Transitions entre páginas) */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

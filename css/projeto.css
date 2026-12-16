@@ -1,0 +1,33 @@
+/* Páginas de projeto (projetos/<slug>/). Usa as variáveis do site; só layout novo aqui. */
+@view-transition{navigation:auto}
+.project-page{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.project-bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.project-bar-inner{width:min(var(--page-width),calc(100% - 48px));margin-inline:auto;min-height:64px;display:flex;align-items:center;gap:20px}
+.project-bar .wordmark{font-size:28px}
+.project-bar nav{flex:1}
+.project-back{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:13px;color:var(--muted)}
+.project-back:hover,.project-back:focus-visible{color:var(--heading)}
+.project-bar-actions{display:flex;gap:6px;align-items:center}
+.project-lang{font:500 12px/1 var(--mono);text-decoration:none;color:var(--ink)}
+.project-main{flex:1;width:min(var(--page-width),calc(100% - 48px));margin-inline:auto;padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
+.project-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.project-head h1{margin:18px 0 16px;font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;letter-spacing:-.045em;color:var(--heading);text-wrap:balance}
+.project-lead{margin:0 0 20px;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.55;color:var(--ink);max-width:56ch}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.project-tags li{font:400 12px/1 var(--mono);padding:7px 11px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.project-links{border-top:0;padding-top:0}
+.project-stage{margin:0;border-radius:20px;padding:clamp(14px,2.4vw,30px);background:radial-gradient(90% 80% at 50% 108%,var(--pl),transparent 70%),var(--pc);box-shadow:0 34px 70px -38px var(--pl)}
+.project-stage img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 26px 50px -22px rgba(0,0,0,.7)}
+.project-study{max-width:980px;margin-inline:auto}
+.case-flow-list{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.case-flow-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.case-flow-list figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1b1512}
+.case-flow-list img{display:block;width:100%;height:auto}
+.case-flow-list strong{display:block;color:var(--heading);margin-bottom:4px}
+.case-flow-list p{margin:0;color:var(--muted)}
+.project-footer{width:min(var(--page-width),calc(100% - 48px));margin-inline:auto;padding:28px 0 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;color:var(--muted);font-size:13px}
+.project-footer p{margin:0}.project-footer .wordmark{font-size:24px;margin-right:auto}
+.project-page :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:900px){.project-head{grid-template-columns:1fr}.project-stage{order:-1}.case-flow-list li{grid-template-columns:1fr}.case-metrics{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.project-bar-inner{gap:10px;width:calc(100% - 32px)}.project-main,.project-footer{width:calc(100% - 32px)}.project-back{font-size:12px}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

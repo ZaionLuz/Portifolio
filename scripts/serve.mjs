@@ -29,7 +29,8 @@ const server = createServer(async (req, res) => {
     res.writeHead(302, { Location: base }); res.end(); return;
   }
   if (!pathname.startsWith(base)) return send(res, 404, 'Not found');
-  const relative = pathname.slice(base.length) || 'index.html';
+  let relative = pathname.slice(base.length) || 'index.html';
+  if (relative.endsWith('/')) relative += 'index.html'; // como no GitHub Pages: pasta abre o index.html
   if (relative.includes('\0') || relative.includes('\\') ||
       relative.split('/').some((part) => part === '..' || part.startsWith('.')) ||
       relative.split('/').includes('node_modules')) return send(res, 400, 'Invalid path');

@@ -1687,3 +1687,53 @@
   }
 };
 })(window);
+
+/* Dados extras dos estudos de caso: números contados no código, passo a passo do Rota 304 e antes/depois da Marta. */
+(function (global) {
+  'use strict';
+  var extras = {
+    rota304: {
+      metrics: [
+        ["16", { pt: "tabelas no banco de dados", en: "database tables" }],
+        ["72", { pt: "rotas de API", en: "API routes" }],
+        ["9", { pt: "telas no sistema", en: "app screens" }],
+        ["39", { pt: "testes automatizados", en: "automated tests" }]
+      ],
+      flow: [
+        ["assets/rota304-mesas.webp", { pt: "19h02 · Mesa aberta", en: "7:02 pm · Table opened" }, { pt: "O garçom toca na mesa livre no mapa do salão e entra com o PIN dele.", en: "The waiter taps a free table on the floor map and signs in with their PIN." }],
+        ["assets/rota304-com.webp", { pt: "19h04 · Pedido lançado", en: "7:04 pm · Order placed" }, { pt: "Os itens vão para a comanda pelo celular, com observações por item.", en: "Items go onto the order from the phone, with notes per item." }],
+        ["assets/rota304-kds.webp", { pt: "19h04 · Cozinha recebe", en: "7:04 pm · Kitchen receives it" }, { pt: "No mesmo segundo o pedido aparece na tela da cozinha e do bar, em tempo real.", en: "In the same second the order shows up on the kitchen and bar screens, in real time." }],
+        ["assets/rota304-caixa.webp", { pt: "20h10 · Conta fechada", en: "8:10 pm · Bill closed" }, { pt: "O caixa divide a conta, aplica a taxa de serviço e recebe no PIX.", en: "The cashier splits the bill, adds the service charge and takes payment by PIX." }],
+        ["assets/rota304-rel.webp", { pt: "23h30 · Dia fechado", en: "11:30 pm · Day closed" }, { pt: "O dono vê faturamento, itens mais vendidos e horários de pico nos relatórios.", en: "The owner sees revenue, best sellers and peak hours in the reports." }]
+      ]
+    },
+    barbermanager: {
+      metrics: [
+        ["52", { pt: "testes automatizados", en: "automated tests" }],
+        ["37", { pt: "rotas no sistema", en: "app routes" }],
+        ["6", { pt: "tabelas no banco de dados", en: "database tables" }],
+        ["14", { pt: "dias grátis na assinatura", en: "free trial days" }]
+      ]
+    },
+    fantasy: {
+      metrics: [
+        ["98", { pt: "rotas de API", en: "API routes" }],
+        ["140", { pt: "jogadores simulados", en: "simulated players" }],
+        ["16", { pt: "rodadas na demo", en: "rounds in the demo" }],
+        ["3", { pt: "interfaces: celular, desktop e terminal", en: "interfaces: mobile, desktop and terminal" }]
+      ]
+    },
+    marta: {
+      compare: {
+        now: "assets/marta-andrade-site.webp",
+        before: "assets/marta-antes.webp",
+        width: 1833,
+        height: 943
+      }
+    }
+  };
+  global.ZaionContent.projects.forEach(function (p) {
+    var e = extras[p.id];
+    if (e) Object.keys(e).forEach(function (k) { p[k] = e[k]; });
+  });
+})(window);

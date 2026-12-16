@@ -2,11 +2,119 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://zaionluz.github.io/Portifolio/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/?lang=pt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/?lang=pt"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/rota304/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/rota304/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/rota304/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/rota304/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/rota304/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/rota304/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/rota304/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/rota304/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/barbermanager/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/barbermanager/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/barbermanager/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/barbermanager/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/barbermanager/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/barbermanager/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/barbermanager/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/barbermanager/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/fantasy/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/fantasy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/fantasy/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/fantasy/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/fantasy/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/fantasy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/fantasy/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/fantasy/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/helly/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/helly/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/helly/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/helly/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/helly/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/helly/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/helly/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/helly/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/marta/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/marta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/marta/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/marta/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/marta/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/marta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/marta/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/marta/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/corte-navalha/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/corte-navalha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/corte-navalha/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/corte-navalha/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/corte-navalha/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/corte-navalha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/corte-navalha/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/corte-navalha/"/>
   </url>
 </urlset>
