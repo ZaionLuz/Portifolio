@@ -107,6 +107,8 @@
     themeVersion += 1; var version = themeVersion;
     cancelThemeVisuals(); global.clearTimeout(timers.themeSafety);
     themeTarget = next;
+    var origin = $("#theme-toggle"), spot = origin && origin.getBoundingClientRect();
+    if (spot && spot.width) { doc.documentElement.style.setProperty("--dots-x", Math.round(spot.left + spot.width / 2) + "px"); doc.documentElement.style.setProperty("--dots-y", Math.round(spot.top + spot.height / 2) + "px"); }
     doc.documentElement.classList.add("theme-switching");
     doc.documentElement.setAttribute("data-theme-transition", "pending");
     flushThemeStyles();
@@ -135,8 +137,8 @@
         doc.documentElement.setAttribute("data-theme-transition", "revealing");
         try {
           var animation = doc.documentElement.animate(
-            { opacity: [0, 1] },
-            { duration: 400, easing: "ease-in-out", fill: "both", pseudoElement: "::view-transition-new(root)" }
+            { opacity: [0.99, 1] }, // os pontos são desenhados por css/vidro.css, com a mesma duração
+            { duration: 600, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" }
           );
           themeAnimation = animation;
           animation.finished.then(function () { releaseTheme(version); }, function () { releaseTheme(version); });
