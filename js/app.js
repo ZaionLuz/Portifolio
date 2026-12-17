@@ -345,6 +345,13 @@
   }
 
   var projectSlugs = { rota304: "rota304", barbermanager: "barbermanager", fantasy: "fantasy", helly: "helly", marta: "marta", seudente: "corte-navalha" };
+  /* Os cards ficam empilhados (sticky): soma as alturas anteriores para achar a posição real */
+  function goToCard(card) {
+    var grid = card.parentElement, top = grid.getBoundingClientRect().top + global.scrollY, item = grid.firstElementChild;
+    while (item && item !== card) { if (!item.hidden) { var style = global.getComputedStyle(item); top += item.offsetHeight + (parseFloat(style.marginBottom) || 0); } item = item.nextElementSibling; }
+    global.scrollTo({ top: Math.max(0, top - 110), behavior: state.reduced ? "auto" : "smooth" });
+    var link = $(".project-link", card); if (link) link.focus({ preventScroll: true });
+  }
   function projectURL(id) { return projectSlugs[id] ? "projetos/" + projectSlugs[id] + "/" + (state.lang === "en" ? "en/" : "") : null; }
   function openProject(id) { var url = projectURL(id); if (url) global.location.assign(url); }
   function selectService(id, fromProject) {
@@ -367,7 +374,8 @@
     }
     toast(t(ok ? "contact.emailCopied" : "contact.copyUnavailable")); return ok;
   }
-  function printCV() { if (state.dialog) closeDialog(state.dialog, false); global.print(); }
+  function cvURL() { return state.lang === "en" ? "assets/resume-zaion-araujo.pdf" : "assets/curriculo-zaion-araujo.pdf"; }
+  function downloadCV() { if (state.dialog) closeDialog(state.dialog, false); var link = doc.createElement("a"); link.href = cvURL(); link.download = ""; doc.body.appendChild(link); link.click(); link.remove(); }
   function commands() {
     var list = ["home","about","projects","stack","github","services","contact"].map(function (id) { return { id: "nav-" + id, title: t("nav." + id), group: t("palette.navigation"), keywords: id + " navegar section", run: function () { navigateTo(id); } }; });
     list.push({ id: "recruiter", title: L("Resumo em 30 segundos (modo recrutador)", "30-second summary (recruiter mode)"), group: t("palette.actions"), keywords: "recrutador recruiter resumo summary cv vaga job", run: function () { if (global.__fxRecruiter) global.__fxRecruiter(); } });
@@ -376,7 +384,7 @@
     [
       ["theme", t("palette.toggleTheme"), "dark light claro escuro", toggleTheme],
       ["language", t("palette.switchLanguage"), "pt en idioma language", function () { setLanguage(state.lang === "pt" ? "en" : "pt"); }],
-      ["cv",t("palette.printCV"),"curriculo curriculum resume pdf",printCV],
+      ["cv",t("palette.cv"),"curriculo curriculum resume pdf cv",downloadCV],
       ["email",t("palette.copyEmail"),"email contato contact",copyEmail],
       ["motion",state.reduced ? L("Retomar animações","Resume animations") : L("Pausar animações","Pause animations"),"motion movimento acessibilidade accessibility",toggleMotion],
       ["whatsapp",t("palette.openWhatsApp"),"whatsapp contato contact",function () { global.location.assign("https://wa.me/" + data.site.phone); }],
@@ -473,7 +481,7 @@
     state.lang = choose(language, ["pt","en"], "pt");
     doc.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
     doc.title = data.site.name + (state.lang === "pt" ? " — Desenvolvedor de software em formação" : " — Software developer in training");
-    translate(doc); updateCards(); updateClock(); resetWords(); themeButton(); motionButtons();
+    translate(doc); $$("[data-cv]").forEach(function (link) { link.href = cvURL(); }); updateCards(); updateClock(); resetWords(); themeButton(); motionButtons();
     var currentCard = $("#identity-card");
     if (currentCard) currentCard.setAttribute("aria-label", state.flipped ? L("Girar para voltar à minha foto", "Rotate back to my photo") : t("hero.flipAria"));
     var languageButton = $("#language-toggle");
@@ -507,12 +515,12 @@
     if ((button=target.closest("[data-project-filter]"))) { event.preventDefault(); setProjectFilter(button.getAttribute("data-project-filter")); return; }
     if ((button=target.closest("[data-service-select]"))) { event.preventDefault(); selectService(button.getAttribute("data-service-select")); return; }
     if (target.closest("[data-copy-email]")) { event.preventDefault(); copyEmail(); return; }
-    if (target.closest("[data-print-cv]")) { event.preventDefault(); printCV(); return; }
     if (target.closest("[data-flip]")) { event.preventDefault(); flipCard(); return; }
     if (target.closest("[data-motion-toggle]")) { event.preventDefault(); toggleMotion(); return; }
     if ((button=target.closest("[data-skill]"))) {
       event.preventDefault(); var skill=button.getAttribute("data-skill");
-      if (["HTML","CSS","JavaScript","Design"].indexOf(skill)>=0) { setProjectFilter(skill === "Design" ? "design" : "web"); navigateTo("projects"); }
+      var usedIn = button.getAttribute("data-skill-project"), card = usedIn && $('[data-project-card="' + usedIn + '"]');
+      if (card) { setProjectFilter("all"); goToCard(card); }
       else { navigateTo("github"); if (state.dashboardReady && global.ZaionGitHub) global.ZaionGitHub.runQuery(skill === "Git" ? "SELECT name, language, stars FROM repos ORDER BY updated DESC" : "SELECT name, language, stars FROM repos WHERE language = '" + skill + "'"); }
       return;
     }
@@ -568,6 +576,6 @@
     setText($("#year"),new Date().getFullYear());updateURL();onScroll();raf(updatePill);
     if(global.location.hash) {var section=doc.getElementById(global.location.hash.slice(1));if(section)raf(function(){section.scrollIntoView({behavior:"auto"});});}
   }
-  global.ZaionApp=Object.freeze({setLanguage:setLanguage,setFocus:setFocus,setProjectFilter:setProjectFilter,openProject:openProject,openCommands:openCommands,closeDialog:closeDialog,toggleTheme:toggleTheme,toggleMotion:toggleMotion,copyEmail:copyEmail,printCV:printCV,getState:function(){return {lang:state.lang,theme:state.theme,focus:state.focus,filter:state.filter,reduced:state.reduced,active:state.active};}});
+  global.ZaionApp=Object.freeze({setLanguage:setLanguage,setFocus:setFocus,setProjectFilter:setProjectFilter,openProject:openProject,openCommands:openCommands,closeDialog:closeDialog,toggleTheme:toggleTheme,toggleMotion:toggleMotion,copyEmail:copyEmail,downloadCV:downloadCV,getState:function(){return {lang:state.lang,theme:state.theme,focus:state.focus,filter:state.filter,reduced:state.reduced,active:state.active};}});
   if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })(window);

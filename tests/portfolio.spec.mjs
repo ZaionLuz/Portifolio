@@ -366,7 +366,7 @@ test('reduced motion keeps the portrait still while manual controls work', async
   await expect(orb).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('[data-card-back]')).toHaveAttribute('aria-hidden','false');
   await expect(page.locator('.orb-tools-list')).toContainText('JavaScript');
-  await expect(page.locator('.orb-learning')).toContainText('Python');
+  await expect(page.locator('.orb-tools-list')).toContainText('Python');
 });
 test('portrait stays on the photo until the visitor turns it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion:'no-preference' });

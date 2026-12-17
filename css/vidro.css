@@ -66,3 +66,5 @@ html:not([data-theme-transition])::view-transition-new(root){mask:none}
 
 /* No topo da página a luz passa por baixo do cabeçalho; ao rolar, ele volta a ter fundo */
 html.fx-ready:not(.fx-scrolled) #site-header{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+@media (max-width:640px){.portrait-portfolio .hero-cv{grid-column:1/-1}}
