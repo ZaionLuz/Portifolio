@@ -508,7 +508,7 @@
         "en": "Application"
       },
       "links": {
-        "site": "https://zaionluz.github.io/Portifolio/demos/fantasy/",
+        "site": "https://fantasy-basquete.onrender.com/app/",
         "repo": "https://github.com/ZaionLuz/ProjetoCartolaNBA"
       },
       "tech": [
