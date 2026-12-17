@@ -340,3 +340,6 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#D7
 @keyframes fx-zshadow{0%,100%{transform:scaleX(.6)}50%{transform:scaleX(1)}}
 @keyframes fx-rise-lite{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 @keyframes fx-float{50%{margin-top:-6px}}
+/* Reserva o espaço das fichas de ferramentas (inseridas por JS) para o retrato não empurrar o texto */
+@media (max-width:700px){.portrait-column:not(:has(.fx-tools))::after{content:"";display:block;height:78px}}
+@media (max-width:380px){.portrait-column:not(:has(.fx-tools))::after{height:112px}}
