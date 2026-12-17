@@ -31,7 +31,7 @@ for (const slug of SLUGS) {
 test('system pages open with problem, what was built and technical challenge', async ({ page }) => {
   for (const slug of ['rota304', 'barbermanager', 'fantasy']) {
     await page.goto(`${BASE}projetos/${slug}/index.html`);
-    const titles = await page.locator('.case-block h3').allTextContents();
+    const titles = await page.locator('.case-block h2').allTextContents();
     expect(titles[0]).toMatch(/O problema/);
     expect(titles[1]).toMatch(/O que eu construí/);
     expect(titles.join('|')).toMatch(/Desafio técnico e solução/);

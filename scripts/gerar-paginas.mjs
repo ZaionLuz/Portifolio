@@ -20,7 +20,7 @@ const CORES = {
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ui = {
   pt: {
-    lang: 'pt-BR', og: 'pt_BR', home: 'Início', back: 'Voltar aos projetos', skip: 'Ir para o conteúdo', switchTo: 'EN', switchLabel: 'Read this page in English', theme: 'Alternar tema claro e escuro',
+    lang: 'pt-BR', og: 'pt_BR', home: 'Início', back: 'Voltar aos projetos', skip: 'Ir para o conteúdo', switchTo: 'EN', switchLabel: 'EN, read this page in English', theme: 'Alternar tema claro e escuro',
     nav: 'Navegação principal', study: 'Estudo de caso', tech: 'Tecnologias utilizadas', numbers: 'Números do projeto, contados no código', night: 'Uma noite no restaurante',
     before: 'Antes', after: 'Depois', compare: 'Versão anterior e atual do site, lado a lado.', site: 'Visitar o site', demo: 'Explorar a demo', repo: 'Ver o código', talk: 'Conversar sobre este projeto',
     footer: 'Ideias em soluções reais.', madeBy: 'Criado por Zaion Araújo', imgPrev: 'Versão anterior do site', imgNow: 'Versão atual do site',
@@ -28,7 +28,7 @@ const ui = {
     sys: { problem: 'O problema', built: 'O que eu construí', challenge: 'Desafio técnico e solução', visual: 'Direção visual', result: 'Resultado e status' }
   },
   en: {
-    lang: 'en', og: 'en_US', home: 'Home', back: 'Back to projects', skip: 'Skip to content', switchTo: 'PT', switchLabel: 'Ler esta página em português', theme: 'Toggle light and dark theme',
+    lang: 'en', og: 'en_US', home: 'Home', back: 'Back to projects', skip: 'Skip to content', switchTo: 'PT', switchLabel: 'PT, ler esta página em português', theme: 'Toggle light and dark theme',
     nav: 'Main navigation', study: 'Case study', tech: 'Technologies used', numbers: 'Project numbers, counted in the code', night: 'One night at the restaurant',
     before: 'Before', after: 'After', compare: 'Previous and current version of the site, side by side.', site: 'Visit the site', demo: 'Explore the demo', repo: 'View the code', talk: 'Talk about this project',
     footer: 'Ideas into real solutions.', madeBy: 'Made by Zaion Araújo', imgPrev: 'Previous version of the site', imgNow: 'Current version of the site',
@@ -39,7 +39,7 @@ const ui = {
 
 const paragrafos = (v) => v.map((x) => `<p>${esc(x)}</p>`).join('');
 const lista = (v) => `<ul class="case-list">${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-const desafios = (v) => v.map((x) => `<div class="case-challenge"><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p></div>`).join('');
+const desafios = (v) => v.map((x) => `<div class="case-challenge"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('');
 
 function secoes(p, lang, u) {
   const S = p.study[lang];
@@ -64,7 +64,7 @@ function secoes(p, lang, u) {
   if (p.tech && p.tech.length) {
     blocos.push([u.tech, `<ul class="case-tech">${p.tech.map((x) => `<li><strong>${esc(x.n)}</strong><span>${esc(x.r[lang])}</span></li>`).join('')}</ul>`]);
   }
-  return blocos.map(([t, c], i) => `<section class="case-block"><h3><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</h3><div>${c}</div></section>`).join('\n');
+  return blocos.map(([t, c], i) => `<section class="case-block"><h2><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</h2><div>${c}</div></section>`).join('\n');
 }
 
 let rel = '';
