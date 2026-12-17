@@ -89,7 +89,7 @@
     return true;
   }
   function size() {
-    var s = Math.round(face.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
+    var s = Math.round(face.clientWidth * Math.min(window.devicePixelRatio || 1, 1.5));
     if (s && canvas.width !== s) { canvas.width = canvas.height = s; gl.viewport(0, 0, s, s); }
   }
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -137,7 +137,12 @@
     onScroll(); ask();
   }
   var font = document.fonts && document.fonts.load ? document.fonts.load('600 20px "Geist Mono"').catch(function () {}) : Promise.resolve();
-  Promise.all([photo.decode ? photo.decode() : Promise.resolve(), font]).then(start, function () {});
+  /* O WebGL só começa depois da primeira pintura e do evento load: a foto aparece primeiro e o texto não espera o shader. */
+  function later() {
+    var go = function () { if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 200); };
+    if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+  }
+  Promise.all([photo.decode ? photo.decode() : Promise.resolve(), font]).then(later, function () {});
 })();
 
 /* Painel do GitHub: mostra 6 repositórios e deixa o resto a um clique */

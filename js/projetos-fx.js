@@ -142,3 +142,16 @@
     }
   });
 })();
+
+/* Demo do Fantasy: a hospedagem gratuita dorme sem uso, então avisa antes de abrir */
+(function () {
+  var t;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="fantasy-basquete.onrender.com"]'); if (!a) return;
+    var node = document.getElementById("toast"); if (!node) return;
+    var en = document.documentElement.lang.indexOf("en") === 0;
+    node.textContent = en ? "The free host may take up to 40 seconds to wake up on the first visit." : "A hospedagem gratuita pode levar até 40 segundos para acordar na primeira visita.";
+    node.hidden = false; node.classList.add("is-visible");
+    clearTimeout(t); t = setTimeout(function () { node.classList.remove("is-visible"); node.hidden = true; }, 6000);
+  });
+})();
