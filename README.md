@@ -2,6 +2,8 @@
 
 Meu portfólio de desenvolvimento e design, feito no Brasil. Ele reúne quem eu sou, os projetos que já apresentei, os serviços que ofereço e um jeito direto de falar comigo.
 
+[![Testes](https://github.com/ZaionLuz/Portifolio/actions/workflows/portfolio-checks.yml/badge.svg)](https://github.com/ZaionLuz/Portifolio/actions/workflows/portfolio-checks.yml)
+
 **Acesse:** https://zaionluz.github.io/Portifolio/
 
 ## O que você encontra no site
