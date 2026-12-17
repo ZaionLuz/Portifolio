@@ -348,3 +348,12 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#D7
 .hero-proof li{display:flex;align-items:center;gap:8px}
 .hero-proof li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
 @media (max-width:700px){.hero-proof{flex-direction:column;gap:6px;font-size:12px}}
+/* Celular estreito: o verso do retrato não cabe no círculo com tudo; fica o essencial */
+@media (max-width:700px){
+.portrait-portfolio .orb-skills{padding:20px 18px;gap:7px}
+.orb-spark,.orb-learning{display:none}
+.orb-kicker{letter-spacing:.06em;white-space:nowrap}
+.orb-title{font-size:22px;max-width:170px}
+.orb-tools-list{gap:2px;max-width:190px}
+}
+html[data-theme="light"] .orb-skills .orb-title,html[data-theme="light"] .orb-skills .orb-kicker,html[data-theme="light"] .orb-skills .orb-learning{color:var(--ink)}
