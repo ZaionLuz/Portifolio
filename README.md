@@ -19,6 +19,8 @@ Meu portfólio de desenvolvimento e design, feito no Brasil. Ele reúne quem eu 
 - Em português e em inglês, com tema claro e escuro.
 - Com foco **Geral**, **Desenvolvimento** ou **Design**, que reorganiza a leitura das seções e dos projetos.
 - Responsivo, do celular ao desktop, e legível mesmo sem JavaScript.
+- Nome em vidro: "Zaion" refrata feixes de luz e adesivos dos meus projetos, em WebGL puro (`js/vidro.js`); o relevo das letras sai de `scripts/vidro_nome.py`.
+- A troca de tema e os vídeos dos projetos abrem em uma matriz de pontos, e os rótulos se decodificam na troca de idioma.
 - Retrato em código: a foto é redesenhada em WebGL com o texto do próprio script (`js/portrait.js`), sem biblioteca externa.
 - Respeita a preferência de movimento reduzido e funciona por teclado.
 - Com página 404 própria, no mesmo estilo do site.
@@ -30,3 +32,5 @@ A paleta é a mesma da minha identidade: carmesim escuro, violeta, rosa e roxo.
 HTML, CSS e JavaScript puros, sem framework e sem etapa de build, publicado no GitHub Pages. Tipografia Geist e Geist Mono.
 
 A estrutura de interação foi inspirada em um [portfólio de referência](https://lopsxzale.github.io/?lang=en), com implementação própria.
+
+O vidro, a matriz de pontos e o texto que se decodifica foram inspirados no [HAOQI.DESIGN](https://haoqi.design/), de Haoqi Wen, a partir do [artigo técnico](https://tympanus.net/codrops/2026/08/15/inside-haoqi-design-letting-dom-and-webgl-share-a-retro-futurist-stage/) dele, com código, forma e desenhos próprios.
