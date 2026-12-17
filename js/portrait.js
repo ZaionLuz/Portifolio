@@ -123,15 +123,6 @@
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", function () { size(); ask(); });
     canvas.addEventListener("webglcontextlost", function () { lost = true; canvas.remove(); });
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        state.tx = (e.clientX - r.left) / r.width; state.ty = (e.clientY - r.top) / r.height;
-        if (!state.lensTo) { state.x = state.tx; state.y = state.ty; }
-        state.lensTo = .29; ask();
-      }, { passive: true });
-      card.addEventListener("pointerleave", function () { state.lensTo = 0; ask(); });
-    }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) ask(); }).observe(card);
     new MutationObserver(ask).observe(root, { attributes: true, attributeFilter: ["class"] });
     onScroll(); ask();

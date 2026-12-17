@@ -342,3 +342,4 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#D7
 .orb-tools-list{gap:2px;max-width:190px}
 }
 html[data-theme="light"] .orb-skills .orb-title,html[data-theme="light"] .orb-skills .orb-kicker,html[data-theme="light"] .orb-skills .orb-learning{color:var(--ink)}
+.hero{overflow-x:clip}
