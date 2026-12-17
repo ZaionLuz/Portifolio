@@ -301,7 +301,7 @@
   }
   function setFocus(focus, persist) {
     state.focus = choose(focus, ["all", "dev", "design"], "all");
-    var orders = { all: ["about","projects","stack","github","services","contact"], dev: ["projects","github","stack","about","services","contact"], design: ["projects","services","about","stack","github","contact"] };
+    var orders = { all: ["projects","about","stack","github","services","contact"], dev: ["projects","github","stack","about","services","contact"], design: ["projects","services","about","stack","github","contact"] };
     var wrapper = $("#page-sections"), order = orders[state.focus];
     if (wrapper) order.forEach(function (id, index) { var section = doc.getElementById(id); if (section && section.parentElement === wrapper) { wrapper.appendChild(section); $$("[data-section-number]", section).forEach(function (span) { setText(span, String(index + 1).padStart(2, "0")); }); } });
     reorderNavigation(["home"].concat(order));

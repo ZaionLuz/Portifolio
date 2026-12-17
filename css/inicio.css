@@ -343,3 +343,8 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#D7
 /* Reserva o espaço das fichas de ferramentas (inseridas por JS) para o retrato não empurrar o texto */
 @media (max-width:700px){.portrait-column:not(:has(.fx-tools))::after{content:"";display:block;height:78px}}
 @media (max-width:380px){.portrait-column:not(:has(.fx-tools))::after{height:112px}}
+
+.hero-proof{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:13px;line-height:1.5}
+.hero-proof li{display:flex;align-items:center;gap:8px}
+.hero-proof li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+@media (max-width:700px){.hero-proof{flex-direction:column;gap:6px;font-size:12px}}

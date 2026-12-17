@@ -198,9 +198,11 @@ test('theme and language persist through reload and keep the nested base path', 
 test('focus selection changes actual section and project reading order', async ({ page }) => {
   await ready(page);
   const firstSection = () => page.locator('#page-sections > section').first().getAttribute('id');
-  expect(await firstSection()).toBe('about');
+  const secondSection = () => page.locator('#page-sections > section').nth(1).getAttribute('id');
+  expect(await firstSection()).toBe('projects');
+  expect(await secondSection()).toBe('about');
   await page.locator('#focus-tabs [data-focus="dev"]').click();
-  await expect.poll(firstSection).toBe('projects');
+  await expect.poll(secondSection).toBe('github');
   await expect(page.locator('#focus-tabs [data-focus="dev"]')).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => page.locator('#project-grid [data-project-card]').first().getAttribute('data-kind')).toBe('web');
   await page.locator('#focus-tabs [data-focus="design"]').click();
@@ -208,7 +210,7 @@ test('focus selection changes actual section and project reading order', async (
   await expect(page.locator('#page-sections > section').nth(1)).toHaveAttribute('id', 'services');
   await expect.poll(() => page.locator('#project-grid [data-project-card]').first().getAttribute('data-kind')).toBe('design');
   await page.locator('#focus-tabs [data-focus="all"]').click();
-  await expect.poll(firstSection).toBe('about');
+  await expect.poll(secondSection).toBe('about');
   await expect(page.locator('#project-grid [data-project-card]:visible')).toHaveCount(6);
 });
 test('mobile menu has Escape dismissal, restored focus and working navigation', async ({ page }) => {
