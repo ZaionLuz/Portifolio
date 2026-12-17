@@ -124,10 +124,10 @@ function pagina(p, lang) {
  <link rel="preload" href="${rel}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
  <script>(function(){var t;try{t=localStorage.getItem('zaion.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
  <style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 900;font-display:swap;src:url(${rel}assets/fonts/geist-latin.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(${rel}assets/fonts/geist-mono-latin.woff2) format('woff2')}</style>
- <link rel="stylesheet" href="${rel}css/style.css">
- <link rel="stylesheet" href="${rel}css/enhance.css">
- <link rel="stylesheet" href="${rel}css/finish.css">
- <link rel="stylesheet" href="${rel}css/projeto.css">
+ <link rel="stylesheet" href="${rel}css/base.css">
+ <link rel="stylesheet" href="${rel}css/topo.css">
+ <link rel="stylesheet" href="${rel}css/projetos.css">
+ <link rel="stylesheet" href="${rel}css/pagina-projeto.css">
  <script type="application/ld+json">${JSON.stringify(ld)}</script>
  <script defer src="${rel}js/projeto.js"></script>
 </head>

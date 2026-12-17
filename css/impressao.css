@@ -1,0 +1,28 @@
+/* Impressão: currículo em uma página. */
+.print-only{display:none}
+@media print{
+:root{color-scheme:light}
+html,body{background:#fff!important;color:#1F1A20!important;font-family:Arial,sans-serif!important}
+body>*:not(#print-cv){display:none!important}
+#print-cv{display:block!important;background:#fff;color:#1F1A20;font:10pt/1.5 Arial,sans-serif;width:100%;margin:0;padding:0}
+#print-cv *{animation:none!important;transition:none!important;color:inherit;box-shadow:none!important}
+.cv-header{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;border-bottom:2px solid #1F1A20;padding-bottom:17px}
+.cv-header h1{font-size:30pt;line-height:1.1;letter-spacing:-1.7pt;font-weight:700;margin:0}
+.cv-header p{font-size:10pt;letter-spacing:.15pt;margin-top:7px}
+.cv-header>strong{font-size:10pt;letter-spacing:1.2pt;padding-top:7px}
+.cv-header>strong>span{display:block;text-align:right;font-size:18pt;margin-top:7px}
+.cv-summary{font-size:10pt;line-height:1.6;margin-top:19px}
+.cv-contact{display:flex;flex-wrap:wrap;gap:4px 17px;font-size:8pt;margin:17px 0 23px;padding:12px 0;border-block:1px solid #E4D6DF}
+.cv-grid{display:grid;grid-template-columns:.95fr 1.15fr;gap:28px}
+.cv-grid h2{font-size:10pt;text-transform:uppercase;letter-spacing:.7pt;font-weight:700;margin:0 0 11px;padding-top:5px}
+.cv-grid>section:first-child>p{font-size:9pt;line-height:1.7;margin:0 0 22px}
+.cv-project{break-inside:avoid;page-break-inside:avoid;margin:0 0 16px;border-bottom:1px solid #EDE3E9;padding-bottom:11px}
+.cv-project h3{font-size:10pt;line-height:1.4;font-weight:700;margin:0 0 4px}
+.cv-project strong{font-size:8pt;font-weight:400;text-transform:uppercase;letter-spacing:.2pt;color:#5E4A58!important}
+.cv-project p{font-size:8.5pt;line-height:1.6;margin-top:7px}
+a[href]:after{content:none!important}
+.fx-progress,.fx-top{display:none!important}
+.fx-marquee{display:none!important}
+.fx-cta{display:none}
+.fx-dock{display:none}
+}

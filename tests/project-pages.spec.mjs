@@ -95,7 +95,7 @@ test('BarberManager demo: pick service, barber and time, then see it on the day 
 
 test('BarberManager demo video is small enough and linked from the card', async () => {
   expect(fs.statSync('assets/video/barbermanager.webm').size).toBeLessThanOrEqual(200 * 1024);
-  expect(fs.readFileSync('js/enhance.js', 'utf8')).toContain('assets/video/barbermanager.webm');
+  expect(fs.readFileSync('js/projetos-fx.js', 'utf8')).toContain('assets/video/barbermanager.webm');
 });
 
 test('only the code portrait opens the page: no intro screen or curtain, and name and projects button show at once', async ({ page }) => {

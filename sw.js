@@ -1,6 +1,6 @@
 /* Service worker: sem internet, mostra a página offline com a cobrinha. */
 var CACHE = 'zaion-offline-v1';
-var SHELL = ['offline.html', 'css/style.css', 'assets/favicon.svg', 'assets/fonts/geist-latin.woff2', 'assets/fonts/geist-mono-latin.woff2'];
+var SHELL = ['offline.html', 'css/base.css', 'assets/favicon.svg', 'assets/fonts/geist-latin.woff2', 'assets/fonts/geist-mono-latin.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
