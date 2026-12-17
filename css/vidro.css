@@ -1,0 +1,68 @@
+/* Topo em vidro (js/vidro.js) e a matriz de pontos usada na troca de tema e nos vídeos dos projetos. */
+@property --dots{syntax:"<number>";inherits:false;initial-value:0}
+
+/* O nome ocupa uma caixa com a proporção do relevo; o canvas desenha o vidro exatamente ali */
+.portrait-portfolio .hero-atmosphere{background:none;opacity:1}
+.hero-vidro{position:absolute;inset:0;width:100%;height:100%;display:block;animation:vidro-luz .7s ease both}
+@keyframes vidro-luz{from{opacity:0}}
+.portrait-portfolio .hero-grid{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:76px;padding-block:26px 44px;align-items:center}
+.portrait-portfolio .hero-copy{grid-column:1;container-type:inline-size}
+.portrait-portfolio .identity-column{grid-column:2;max-width:350px;padding:0;justify-self:end}
+.portrait-portfolio .identity-stage{max-width:330px}
+.portrait-portfolio .hero h1{font-size:13cqw;line-height:.95}
+.portrait-portfolio .hero h1>span:first-child{width:100%;aspect-ratio:1280/404;font-size:38.4cqw;line-height:30.2cqw;letter-spacing:-.06em;white-space:nowrap;transition:color .5s ease}
+.portrait-portfolio .hero h1.is-vidro>span:first-child{color:transparent}
+.portrait-portfolio .hero h1>span:nth-child(2){padding-left:2.2cqw;margin-top:.04em}
+.portrait-portfolio .hero-rotating{margin-top:18px;min-height:0;padding-left:2.2cqw;max-width:none}
+.portrait-portfolio .hero-description{padding-left:2.2cqw;max-width:640px}
+.portrait-portfolio :is(.hero-actions,.hero-proof){padding-left:2.2cqw}
+.portrait-portfolio .hero-actions{margin-top:24px}
+/* Sobre a luz colorida o texto precisa de mais contraste que o cinza do resto do site */
+.tem-vidro :is(.hero-description,.hero-proof,.hero-location,.hero-eyebrow){color:var(--ink)}
+.fx-3d .fx-ring{display:none}
+.portrait-portfolio :is(.orb-controls,.identity-under){margin-top:26px!important}
+
+@media (max-width:1100px){
+.portrait-portfolio .hero-grid{gap:44px}
+}
+@media (max-width:760px){
+.portrait-portfolio .hero-grid{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:16px 34px}
+.portrait-portfolio .identity-column{grid-column:1;max-width:none;justify-self:stretch}
+.portrait-portfolio .identity-stage{max-width:210px}
+.portrait-portfolio .hero h1{font-size:16cqw}
+}
+
+/* Matriz de pontos: um círculo cheio se abre e, na frente dele, pontos cada vez menores */
+::view-transition-new(root),.fx-vid{
+ --dots-r:calc(var(--dots) * var(--dots-max,150vmax));--cel:var(--dots-cel,18px);
+ mask-image:
+  radial-gradient(circle at var(--dots-x,50%) var(--dots-y,50%),#000 calc(var(--dots-r) - 240px),transparent calc(var(--dots-r) - 239px)),
+  radial-gradient(circle,#000 62%,transparent 66%),
+  radial-gradient(circle at var(--dots-x,50%) var(--dots-y,50%),#000 calc(var(--dots-r) - 120px),transparent calc(var(--dots-r) - 119px)),
+  radial-gradient(circle,#000 34%,transparent 38%),
+  radial-gradient(circle at var(--dots-x,50%) var(--dots-y,50%),#000 var(--dots-r),transparent calc(var(--dots-r) + 1px));
+ mask-size:auto,var(--cel) var(--cel),auto,var(--cel) var(--cel),auto;
+ mask-composite:add,intersect,add,intersect
+}
+::view-transition-new(root){--dots:1;--dots-max:calc(140vmax + 240px)}
+html[data-theme-transition]::view-transition-new(root){animation:dots-open .6s cubic-bezier(.45,.05,.4,1) both}
+html:not([data-theme-transition])::view-transition-new(root){mask:none}
+@keyframes dots-open{from{--dots:0}to{--dots:1}}
+
+/* Vídeo do projeto abre em pontos a partir do centro do card */
+.fx-vid{--dots:0;--dots-x:50%;--dots-y:50%;--dots-max:900px;--dots-cel:14px;opacity:1;transition:--dots .35s ease-in}
+.fx-vid-on .fx-vid{--dots:1;transition:--dots .9s cubic-bezier(.3,.1,.3,1)}
+
+/* A imagem do projeto se revela do negativo para a cor */
+.fx-ready #project-grid .project-media img,.fx-ready #project-grid .project-card.fx-in .project-media img{clip-path:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.fx-ready #project-grid .project-card.fx-in .project-media img{animation:revelar .9s ease-out both}
+@keyframes revelar{from{filter:invert(1) hue-rotate(40deg)}to{filter:none}}
+
+@media (prefers-reduced-motion:reduce){
+.hero-vidro,.fx-ready #project-grid .project-card.fx-in .project-media img{animation:none}
+::view-transition-new(root){mask:none}
+}
+@media print{.hero-vidro{display:none}.portrait-portfolio .hero h1.is-vidro>span:first-child{color:inherit}}
+
+/* No topo da página a luz passa por baixo do cabeçalho; ao rolar, ele volta a ter fundo */
+html.fx-ready:not(.fx-scrolled) #site-header{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}

@@ -267,24 +267,14 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#D7
 .fx-lens{display:none}
 }
 .orb-caption,.orb-manual{display:none!important}
-.fx-tools{list-style:none;margin:0;padding:0}
-.fx-tools li{font:500 12px/1 var(--mono,monospace);padding:8px 12px;border-radius:99px;border:1px solid var(--line-strong,var(--line));background:var(--surface);color:var(--ink);white-space:nowrap;box-shadow:0 8px 24px rgba(var(--accent-rgb),.12)}
-.fx-tools li.learn{border-style:dashed;color:var(--muted)}
 @media (min-width:761px){
 .identity-stage{position:relative}
-.fx-tools li{position:absolute;z-index:5;transform-origin:0 0}
-.fx-tools li{transform:none;left:calc(50% + var(--x));top:calc(50% + var(--y));translate:-50% -50%;animation:fx-float 6s ease-in-out infinite;animation-delay:var(--d)}
 }
 @media (max-width:760px){
 .portrait-portfolio .identity-column{max-width:none;width:100%;padding:0}
 .portrait-portfolio .identity-column .identity-stage{width:210px;max-width:210px;margin:14px auto 0}
 .portrait-portfolio .hero-grid{gap:22px;padding-top:18px}
 .portrait-portfolio .orb-controls,.portrait-portfolio .identity-under{display:none}
-.fx-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 0}
-.fx-tools li{font-size:12px;padding:7px 10px}
-}
-@media (prefers-reduced-motion:reduce){
-.fx-tools li{animation:none}
 }
 @media (hover:none),(pointer:coarse){
 .fx-3d .portrait-halo-window,.fx-3d .identity-card{transform:none}
@@ -303,8 +293,6 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#D7
 .fx-learn{grid-template-columns:1fr;padding:20px}
 .fx-learn ul{grid-template-columns:1fr}
 }
-.fx-tools.fx-flat{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 0}
-.fx-tools.fx-flat li{position:static;translate:none;animation:none;margin:0;transform:none;left:auto;top:auto}
 .portrait-code{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
 @media (min-width:761px){
 .portrait-portfolio .identity-column{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px}
@@ -340,8 +328,6 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#D7
 @keyframes fx-zshadow{0%,100%{transform:scaleX(.6)}50%{transform:scaleX(1)}}
 @keyframes fx-rise-lite{from{opacity:0;transform:translateY(.3em)}to{opacity:1;transform:none}}
 @keyframes fx-float{50%{margin-top:-6px}}
-/* Celular: as fichas repetiam o que o verso do retrato e a faixa de tecnologias já mostram; sem elas o nome sobe na primeira tela */
-@media (max-width:700px){.fx-tools{display:none}}
 
 .hero-proof{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:13px;line-height:1.5}
 .hero-proof li{display:flex;align-items:center;gap:8px}

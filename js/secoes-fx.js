@@ -1,34 +1,4 @@
-/* Zaion portfolio: seções: ferramentas, bloco de estudo e contato */
-(function () {
-  /* Ferramentas sempre visíveis em volta do retrato */
-  var stage = document.querySelector(".identity-stage"); if (!stage || stage.querySelector(".fx-tools")) return;
-  var tools = [["HTML e CSS", -62, -30], ["JavaScript", 58, -40], ["TypeScript", 66, 6], ["React", -64, 14], ["Node.js", 50, 42], ["Python", -46, 46], ["Git", 4, -54], ["Design", 2, 56, 1]];
-  var ul = document.createElement("ul"); ul.className = "fx-tools"; ul.setAttribute("aria-label", document.documentElement.lang === "en" ? "Tools I use" : "Ferramentas que uso");
-  tools.forEach(function (t, i) { var li = document.createElement("li"); li.textContent = t[0]; li.style.setProperty("--x", t[1] + "%"); li.style.setProperty("--y", t[2] + "%"); li.style.setProperty("--d", (-i * .7) + "s"); ul.appendChild(li); });
-  var mobile = matchMedia("(max-width: 760px)");
-  function place() { var flat = mobile.matches || ul.classList.contains("fx-flat"); var host = flat ? stage.parentNode : stage; if (ul.parentNode !== host) { if (flat) stage.parentNode.insertBefore(ul, stage.nextSibling); else stage.appendChild(ul); } }
-  place(); if (mobile.addEventListener) mobile.addEventListener("change", place);
-  /* Os nomes ficam num anel fora da foto: nunca entram no retrato */
-  var ang = { "HTML e CSS": -148, "JavaScript": -52, "TypeScript": -8, "React": 180, "Node.js": 38, "Python": 142, "Git": -96, "Design": 90 };
-  function ring() {
-    ul.classList.remove("fx-flat"); place();
-    if (mobile.matches) { ul.childNodes.forEach(function (li) { li.style.removeProperty("--x"); li.style.removeProperty("--y"); }); return; }
-    var card = stage.querySelector(".identity-card") || stage; var R = card.offsetWidth / 2 + 34;
-    var maxX = Math.max(0, (document.documentElement.clientWidth - 24) / 2), tight = false;
-    var sr = stage.getBoundingClientRect(), cx = sr.left + sr.width / 2;
-    ul.childNodes.forEach(function (li) {
-      var a = (ang[li.textContent] || 0) * Math.PI / 180, w = li.offsetWidth, h = li.offsetHeight;
-      var d = R + Math.abs(Math.cos(a)) * w / 2 + Math.abs(Math.sin(a)) * h / 2;
-      var x = Math.cos(a) * d, y = Math.sin(a) * d;
-      var lim = Math.min(maxX, cx - 12 - w / 2); if (x < -lim) { tight = true; x = -lim; }
-      li.style.setProperty("--x", x.toFixed(1) + "px"); li.style.setProperty("--y", y.toFixed(1) + "px");
-    });
-    if (tight) { ul.classList.add("fx-flat"); place(); }
-  }
-  ring(); addEventListener("resize", ring); addEventListener("load", ring);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ring);
-  if (mobile.addEventListener) mobile.addEventListener("change", ring);
-})();
+/* Zaion portfolio: seções: bloco de estudo e contato */
 (function () {
   /* Contato rápido flutuante + bloco "Em evolução" */
   var root = document.documentElement, en = function () { return root.lang && root.lang.indexOf("en") === 0; };
