@@ -28,10 +28,10 @@
     /* na borda as letras embaralham antes de assentar */
     " vec2 q=c+floor(vec2(h(c+floor(tempo*14.)),h(c.yx+floor(tempo*14.)))*grade)*step(.35,borda);",
     " float t=texture2D(texto,(mod(q,grade)+fract(v*grade))/grade).r;",
-    " vec3 fundo=vec3(.085,.004,.066);",
-    " vec3 tinta=mix(vec3(.36,.05,.29),mix(vec3(.89,.5,.78),vec3(1.,.93,.97),smoothstep(.5,1.,l)),smoothstep(0.,.6,l));",
+    " vec3 fundo=vec3(.10,.03,.14);",
+    " vec3 tinta=mix(vec3(.48,.12,.36),mix(vec3(1.,.58,.36),vec3(1.,.94,.86),smoothstep(.5,1.,l)),smoothstep(0.,.6,l));",
     " vec3 code=fundo+tinta*l*.2+tinta*t*(.22+l*1.05);",
-    " code+=vec3(.95,.6,.88)*t*borda*.55;",
+    " code+=vec3(1.,.66,.4)*t*borda*.55;",
     " gl_FragColor=vec4(mix(f.rgb,code,k),1.);",
     "}"
   ].join("\n");

@@ -1,21 +1,11 @@
 /* Base: variáveis dos temas claro e escuro, tipografia, botões, ícones, caixas de diálogo e regras gerais de movimento. */
 :root{
- --bg:#25011D;--section-alt:#2F0226;--surface:#3A0630;--surface-2:#460B3A;--surface-3:#531247;--ink:#F3E4EE;--heading:#FFF4FA;--muted:#CBA5C1;--muted-2:#B58BAA;--line:#5C1B50;--line-strong:#8A3A7C;
- --brand-gradient:linear-gradient(105deg,#F0A4B4 4%,#E08ACB 50%,#C48DF0 100%);
- --accent:#E39AD0;--accent-bright:#F2B8E2;--accent-rgb:227,154,208;--button-ink:#25011D;--terminal:#3A0630;--terminal-ink:#F2B8E2;--terminal-muted:#CBA5C1;--success:#E39AD0;--error:#FF9DB4;--action-ink:#FFF4FA;
- --primary-gradient:linear-gradient(115deg,#7A1470,#53003A 60%,#53003A);--primary-hover-gradient:linear-gradient(115deg,#8E1F82,#68094A 60%,#68094A);
- --profile-gradient:linear-gradient(145deg,#460B3A,#7A1470 56%,#3C0056);--action-bg:#53003A;--action-hover:#68094A;--photo-rgb:37,1,29;--photo-accent:#E39AD0;
- --chart-1:#C4607A;--chart-2:#E08ACB;--chart-3:#7A1470;--chart-4:#A24A9A;--chart-5:#8E2A3A;--chart-6:#F0A4B4;--chart-7:#53003A;--chart-8:#C48DF0;
+ --bg:#200B2B;--section-alt:#280E29;--surface:#341127;--surface-2:#3C1426;--surface-3:#471824;--ink:#FFF0E4;--heading:#FFF9F3;--muted:#C1B0B0;--muted-2:#B1A0A3;--line:#4D2C37;--line-strong:#7E5044;--accent:#FFB067;--accent-bright:#FFC895;--accent-rgb:255,176,103;--button-ink:#200B2B;--action-ink:#FFFAF5;--brand-gradient:linear-gradient(105deg,#FFC163 4%,#FF8A5C 50%,#FF4D7A 100%);--primary-gradient:linear-gradient(115deg,#C4400C,#B8265C);--primary-hover-gradient:linear-gradient(115deg,#C84D1D,#BF3C6C);--action-bg:#C4400C;--action-hover:#AC380B;--profile-gradient:linear-gradient(145deg,#3A1440,#B8265C 56%,#C4400C);--terminal:#341127;--terminal-ink:#FFCF9E;--terminal-muted:#C1B0B0;--success:#FFB067;--error:#FF9D9D;--photo-rgb:32,11,43;--photo-accent:#FFB067;--chart-1:#FF8A5C;--chart-2:#FFB067;--chart-3:#C4400C;--chart-4:#E0508A;--chart-5:#8E2F86;--chart-6:#FFD07A;--chart-7:#7A1F6B;--chart-8:#FF6F91;
  --font:"Geist",Inter,Arial,sans-serif;--mono:"Geist Mono","SFMono-Regular",Consolas,monospace;--radius:22px;--small-radius:12px;--header-height:80px;--page-width:1240px;
  color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 22px);font-family:var(--font)
 }
 html[data-theme="light"]{
- --bg:#FBF7F3;--section-alt:#F3E9E4;--surface:#FFFFFF;--surface-2:#F7EEEA;--surface-3:#EBDCD6;--ink:#33252C;--heading:#26181F;--muted:#5E4A52;--muted-2:#6A555D;--line:#E8D9D2;--line-strong:#CDAFA6;
- --brand-gradient:linear-gradient(105deg,#6A2046 4%,#9A3B68 50%,#6A2046 100%);--accent:#8A2F58;--accent-bright:#C06A90;--accent-rgb:138,47,88;--button-ink:#FFFBFC;--action-ink:#FFFBFC;
- --terminal:#F0DDE3;--terminal-ink:#6A2046;--terminal-muted:#5E4A52;--success:#6A2046;--error:#9B2C2C;
- --primary-gradient:linear-gradient(115deg,#7A2750,#8A2F58);--primary-hover-gradient:linear-gradient(115deg,#6A2046,#732549);
- --profile-gradient:linear-gradient(145deg,#26181F,#8A2F58 56%,#1F1219);--action-bg:#8A2F58;--action-hover:#732549;--photo-rgb:17,11,18;--photo-accent:#C06A90;
- --chart-1:#33252C;--chart-2:#B0507A;--chart-3:#8A2F58;--chart-4:#C06A90;--chart-5:#8A6F78;--chart-6:#A0476E;--chart-7:#6A2046;--chart-8:#D79AB5;color-scheme:light
+ --bg:#FFCB92;--section-alt:#FFC181;--surface:#FFE1C0;--surface-2:#FFD6AA;--surface-3:#F2B881;--ink:#34102A;--heading:#34102A;--muted:#4E2838;--muted-2:#542E3B;--line:#E4A470;--line-strong:#C77A4C;--accent:#8F2A06;--accent-bright:#C4440F;--accent-rgb:143,42,6;--button-ink:#FFF4E6;--action-ink:#FFFAF5;--brand-gradient:linear-gradient(105deg,#A83608 4%,#C4325A 50%,#981D4E 100%);--primary-gradient:linear-gradient(115deg,#A83608,#981D4E);--primary-hover-gradient:linear-gradient(115deg,#AE4419,#A23460);--action-bg:#A83608;--action-hover:#943007;--profile-gradient:linear-gradient(145deg,#34102A,#981D4E 56%,#A83608);--terminal:#F2B881;--terminal-ink:#6E1F05;--terminal-muted:#4E2838;--success:#8F2A06;--error:#8E1020;--photo-rgb:52,16,42;--photo-accent:#8F2A06;--chart-1:#34102A;--chart-2:#C4400C;--chart-3:#981D4E;--chart-4:#D9577A;--chart-5:#7A4A86;--chart-6:#A83608;--chart-7:#5E1A52;--chart-8:#E07A2E;color-scheme:light
 }
 *{box-sizing:border-box}
 html{overflow-x:clip}
@@ -189,7 +179,6 @@ html{scrollbar-color:var(--line-strong) transparent}
 .fx-progress{box-shadow:none}
 .button-primary:after{display:none}
 }
-html:not([data-theme="light"]){--heading:#F6E9F1;--ink:#EEE3EA;--accent:#CF95DC;--accent-bright:#E4BCEF;--accent-rgb:207,149,220;--primary-gradient:linear-gradient(115deg,#5B2A78,#6A3488 55%,#6A3488);--primary-hover-gradient:linear-gradient(115deg,#6B3590,#7A3F9C 55%,#7A3F9C);--action-bg:#6A3488;--action-hover:#7A3F9C}
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 .fx-sec{border-top-color:transparent!important}
@@ -210,7 +199,7 @@ p{text-wrap:pretty}
 .fx-3d .fx-ring{animation:none}
 }
 .fx-try{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;border:0;background:rgba(20,10,30,.78);color:#fff;font-family:inherit;font-size:13px;font-weight:600;line-height:1;backdrop-filter:blur(8px);cursor:pointer}
-.fx-try:hover{background:var(--accent)}
+.fx-try:hover{background:var(--accent);color:var(--button-ink)}
 .fx-try svg{width:14px;height:14px}
 @media (hover:none),(pointer:coarse){
 html{scroll-behavior:auto;overscroll-behavior-y:none}
@@ -223,7 +212,7 @@ html{scroll-behavior:auto;overscroll-behavior-y:none}
 html,body{overscroll-behavior:none}
 html.fx-bodyscroll{height:100%;overflow:hidden;scroll-behavior:auto}
 html.fx-bodyscroll body{height:100%;overflow-x:clip;overflow-y:auto;overscroll-behavior:none;scroll-padding-top:calc(var(--header-height,64px) + 22px);-webkit-overflow-scrolling:touch}
-html[data-theme="light"] .button-secondary{background:#fff;border-color:var(--line-strong);color:var(--accent)}
+html[data-theme="light"] .button-secondary{background:var(--surface);border-color:var(--line-strong);color:var(--accent)}
 @keyframes technology-flow{to{transform:translateX(-100%)}}
 @keyframes fx-pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6)}100%{box-shadow:0 0 0 10px rgba(var(--accent-rgb),0)}}
 @keyframes fx-tilt{from{transform:perspective(900px) rotateX(14deg) translateY(40px);opacity:.3}to{transform:none;opacity:1}}

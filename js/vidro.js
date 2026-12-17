@@ -12,8 +12,8 @@
   var coarse = matchMedia("(hover: none), (pointer: coarse)").matches;
   var MAX_DPR = coarse ? 1.25 : 1.5, COUNT = coarse ? 7 : 12;
   var THEMES = {
-    dark: { bg: [37, 1, 29], a: [122, 20, 112], b: [150, 92, 214], c: [240, 140, 178], top: [214, 150, 255], low: [255, 108, 160], dark: 1 },
-    light: { bg: [251, 247, 243], a: [246, 196, 214], b: [214, 190, 248], c: [255, 214, 196], top: [176, 112, 224], low: [214, 60, 122], dark: 0 }
+    dark: { bg: [32, 11, 43], a: [122, 31, 107], b: [242, 99, 46], c: [255, 194, 77], top: [255, 193, 99], low: [255, 77, 122], dark: 1 },
+    light: { bg: [255, 203, 146], a: [255, 158, 69], b: [255, 143, 149], c: [255, 217, 94], top: [255, 138, 31], low: [232, 40, 92], dark: 0 }
   };
 
   var QUAD = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";

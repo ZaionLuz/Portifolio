@@ -118,7 +118,7 @@ html[data-theme="dark"] .palette-option[aria-selected="true"],html[data-theme="d
 ::view-transition-group(fx-shot){animation:none}
 }
 .fx-rec-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--accent);background:transparent;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}
-.fx-rec-btn:hover{background:var(--accent);color:#fff}
+.fx-rec-btn:hover{background:var(--accent);color:var(--button-ink)}
 .fx-rec-btn svg{width:16px;height:16px}
 @media (max-width:640px){
 .fx-rec-btn span{display:none}
@@ -136,7 +136,7 @@ html[data-theme="dark"] .palette-option[aria-selected="true"],html[data-theme="d
 .fx-rec-pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
 .fx-rec-pills span{padding:6px 11px;border-radius:99px;border:1px solid var(--line);font-size:13px}
 .fx-rec-pills .ok{border-color:transparent;background:color-mix(in srgb,#3fbf7f 18%,transparent);color:inherit}
-.fx-rec-pills .ok b{color:#2f9e66}
+.fx-rec-pills .ok b{color:var(--accent)}
 .fx-rec h3{margin:22px 0 10px;font:600 12px/1 var(--font-mono,monospace);letter-spacing:.08em;color:var(--muted)}
 .fx-rec-proj{display:grid;gap:10px}
 .fx-rec-proj article{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:16px}
@@ -146,7 +146,7 @@ html[data-theme="dark"] .palette-option[aria-selected="true"],html[data-theme="d
 .fx-rec-proj a,.fx-rec-proj button{font:inherit;font-size:13px;color:var(--accent);background:none;border:0;padding:0;margin-right:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .fx-rec-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fx-rec-act a,.fx-rec-act button{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;text-decoration:none}
-.fx-rec-act .pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.fx-rec-act .pri{background:var(--accent);border-color:var(--accent);color:var(--button-ink)}
 @media (max-width:640px){
 .fx-rec{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0;margin:0}
 .fx-rec-in{padding:22px 18px}

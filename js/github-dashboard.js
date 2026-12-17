@@ -7,7 +7,7 @@
   var TTL = 15 * 60 * 1000;
   var COLS = ["name", "language", "stars", "updated"];
   var DEFAULT_QUERY = "SELECT name, language, stars, updated FROM repos ORDER BY updated DESC";
-  var COLORS = { JavaScript: "#8E2A5A", TypeScript: "#7A2A6E", HTML: "#B04A6A", CSS: "#4F004F", Lua: "#3C0056", Python: "#C47AA6", Java: "#8A5AB0" };
+  var COLORS = { JavaScript: "#D98A1F", TypeScript: "#8E3F96", HTML: "#DB4F22", CSS: "#C22F66", Lua: "#6A4FB8", Python: "#E0703F", Java: "#A8407A" };
   var text = {
     pt: {
       title: "Código em movimento", subtitle: "Repositórios públicos de ZaionLuz",

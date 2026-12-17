@@ -4,7 +4,7 @@
  <meta charset="UTF-8">
  <script>(function(){document.write('<base href="'+(location.pathname.indexOf('/Portifolio/')===0?'/Portifolio/':'/')+'">');})();</script>
  <meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="theme-color" content="#25011D">
+ <meta name="theme-color" content="#200B2B">
  <meta name="color-scheme" content="dark light">
  <meta name="robots" content="noindex">
  <title>Sem conexão — Zaion Araújo</title>
@@ -82,7 +82,7 @@
   var en = document.documentElement.dataset.lang === 'en';
   if (en) { document.getElementById('g-tip').textContent = 'Meanwhile: arrows, WASD or swipe to play.'; document.getElementById('g-best-l').textContent = 'best'; cv.setAttribute('aria-label', 'Snake mini game: use arrow keys or swipe to play'); }
   var x = cv.getContext('2d'), N = 18, S = cv.width / N, cs = getComputedStyle(document.documentElement);
-  var ac = cs.getPropertyValue('--accent').trim() || '#CF95DC', mu = cs.getPropertyValue('--muted').trim() || '#999';
+  var ac = cs.getPropertyValue('--accent').trim() || '#FFB067', mu = cs.getPropertyValue('--muted').trim() || '#999';
   var best = +(localStorage.getItem('zaion.snake') || 0), scoreEl = document.getElementById('g-score'), bestEl = document.getElementById('g-best'); bestEl.textContent = best;
   var snake, dir, next, food, score, alive = false, t;
   function reset() { snake = [[8, 9], [7, 9], [6, 9]]; dir = [1, 0]; next = dir; score = 0; scoreEl.textContent = 0; drop(); }

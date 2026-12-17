@@ -98,7 +98,7 @@ function pagina(p, lang) {
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>${esc(titulo)}</title>
  <meta name="description" content="${esc(desc)}">
- <meta name="theme-color" content="#25011D">
+ <meta name="theme-color" content="#200B2B">
  <link rel="canonical" href="${canonica}">
  <link rel="alternate" hreflang="pt-BR" href="${urlPt}">
  <link rel="alternate" hreflang="en" href="${urlEn}">

@@ -25,7 +25,7 @@ Meu portfólio de desenvolvimento e design, feito no Brasil. Ele reúne quem eu 
 - Respeita a preferência de movimento reduzido e funciona por teclado.
 - Com página 404 própria, no mesmo estilo do site.
 
-A paleta é a mesma da minha identidade: carmesim escuro, violeta, rosa e roxo.
+A paleta é a mesma da minha identidade: pôr do sol, com roxo escuro, laranja, coral e dourado; no tema claro o fundo é pêssego.
 
 ## Tecnologias
 
