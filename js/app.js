@@ -426,7 +426,7 @@
     var front = $("[data-card-front]",card), back = $("[data-card-back]",card);
     if (front) front.setAttribute("aria-hidden", String(state.flipped));
     if (back) back.setAttribute("aria-hidden", String(!state.flipped));
-    card.setAttribute("aria-label", state.flipped ? L("Girar para voltar à minha foto", "Rotate back to my photo") : t("hero.flipAria"));    scheduleOrb();
+    scheduleOrb();
   }
   function scheduleOrb() {
     global.clearTimeout(timers.orb); return; /* sem giro automático: o retrato só gira quando a pessoa clica */
@@ -483,7 +483,6 @@
     doc.title = data.site.name + (state.lang === "pt" ? " — Desenvolvedor de software em formação" : " — Software developer in training");
     translate(doc); $$("[data-cv]").forEach(function (link) { link.href = cvURL(); }); updateCards(); updateClock(); resetWords(); themeButton(); motionButtons();
     var currentCard = $("#identity-card");
-    if (currentCard) currentCard.setAttribute("aria-label", state.flipped ? L("Girar para voltar à minha foto", "Rotate back to my photo") : t("hero.flipAria"));
     var languageButton = $("#language-toggle");
     if (languageButton) {
       var destination = state.lang === "pt" ? "en" : "pt";
