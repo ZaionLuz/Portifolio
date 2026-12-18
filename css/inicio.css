@@ -336,11 +336,13 @@ html[data-theme="light"] .fx-z3d i.fx-face{background:linear-gradient(115deg,#FF
 /* Celular estreito: o verso do retrato não cabe no círculo com tudo; fica o essencial */
 @media (max-width:700px){
 .portrait-portfolio .orb-skills{padding:20px 18px;gap:7px}
-.orb-spark,.orb-learning{display:none}
-.orb-kicker{letter-spacing:.06em;white-space:nowrap}
-.orb-title{font-size:22px;max-width:170px}
-.orb-tools-list{gap:2px;max-width:190px}
+.orb-spark,.orb-learning,.orb-kicker{display:none}
+.orb-title{font-size:20px;max-width:170px}
+.orb-tools-list{gap:0 2px;max-width:184px}
+.orb-tools-list>span{padding:3px 4px;font-size:14px}
 }
 html[data-theme="light"] .orb-skills .orb-title,html[data-theme="light"] .orb-skills .orb-kicker,html[data-theme="light"] .orb-skills .orb-learning{color:var(--ink)}
 /* Corta o brilho do retrato na borda da tela (evita rolagem lateral) sem cortar a luz do topo */
 #main-content{overflow-x:clip}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
