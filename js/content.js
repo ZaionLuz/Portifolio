@@ -351,7 +351,7 @@
         "en": "Web system"
       },
       "links": {
-        "site": "https://zaionluz.github.io/Portifolio/demos/barbermanager/",
+        "site": "https://barbermanager-yk8b.onrender.com/entrar/",
         "repo": "https://github.com/ZaionLuz/barbermanager-web"
       },
       "tech": [

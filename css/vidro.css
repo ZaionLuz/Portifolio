@@ -3,14 +3,14 @@
 
 /* O nome ocupa uma caixa com a proporção do relevo; o canvas desenha o vidro exatamente ali */
 .portrait-portfolio .hero-atmosphere{background:none;opacity:1}
-.hero-vidro{position:absolute;inset:0;width:100%;height:100%;display:block;animation:vidro-luz .7s ease both}
+.hero-vidro{position:absolute;inset:0;width:100%;height:100%;display:block;animation:vidro-luz 1.6s cubic-bezier(.25,.1,.25,1) both}
 @keyframes vidro-luz{from{opacity:0}}
 .portrait-portfolio .hero-grid{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:76px;padding-block:26px 44px;align-items:center}
 .portrait-portfolio .hero-copy{grid-column:1;container-type:inline-size}
 .portrait-portfolio .identity-column{grid-column:2;max-width:350px;padding:0;justify-self:end}
 .portrait-portfolio .identity-stage{max-width:330px}
 .portrait-portfolio .hero h1{font-size:13cqw;line-height:.95}
-.portrait-portfolio .hero h1>span:first-child{width:100%;aspect-ratio:1280/404;font-size:38.4cqw;line-height:30.2cqw;letter-spacing:-.06em;white-space:nowrap;transition:color .5s ease}
+.portrait-portfolio .hero h1>span:first-child{width:100%;aspect-ratio:1280/404;font-size:38.4cqw;line-height:30.2cqw;letter-spacing:-.06em;white-space:nowrap;transition:color 1.3s ease}
 .portrait-portfolio .hero h1.is-vidro>span:first-child{color:transparent}
 .portrait-portfolio .hero h1>span:nth-child(2){padding-left:2.2cqw;margin-top:.04em}
 .portrait-portfolio .hero-rotating{margin-top:18px;min-height:0;padding-left:2.2cqw;max-width:none}
