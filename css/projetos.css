@@ -321,3 +321,10 @@ html[data-theme="light"] #project-grid .project-card{background:var(--surface);b
 }
 @keyframes fx-live{70%{box-shadow:0 0 0 7px rgba(255,176,103,0)}100%{box-shadow:0 0 0 0 rgba(255,176,103,0)}}
 @keyframes fx-open{from{clip-path:inset(18% 14% round 28px);scale:1.25}to{clip-path:inset(0 round 0);scale:1}}
+
+.demo-guide{margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface,transparent) 70%,transparent);max-width:60ch}
+.demo-guide h2{margin:0 0 8px;font-size:1rem}
+.demo-guide ol{margin:0 0 10px;padding-left:1.2em;display:grid;gap:6px}
+.demo-guide p{margin:4px 0}
+.demo-guide a{text-decoration:underline;text-underline-offset:3px}
+.demo-guide .demo-note{font-size:.85rem;opacity:.75}

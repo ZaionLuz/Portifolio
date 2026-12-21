@@ -342,6 +342,23 @@
         ]
       },
       "url": "https://github.com/ZaionLuz/barbermanager-web",
+      "demoGuide": {
+        "title": { "pt": "Como testar a demo", "en": "How to try the demo" },
+        "steps": {
+          "pt": [
+            "Abra o painel e entre com o e-mail barber@gmail.com e a senha barber123.",
+            "Veja a agenda do dia, o relatório de faturamento e os clientes da Barbearia do Zé (dados fictícios).",
+            "Para ver o lado do cliente, abra a página de agendamento no celular ou no computador."
+          ],
+          "en": [
+            "Open the dashboard and sign in with the email barber@gmail.com and the password barber123.",
+            "Browse the day's schedule, the revenue report and the clients of Barbearia do Zé (fictional data).",
+            "To see the customer side, open the booking page on your phone or computer."
+          ]
+        },
+        "note": { "pt": "A hospedagem é gratuita: a primeira abertura pode levar até 1 minuto.", "en": "The hosting is free: the first visit may take up to a minute." },
+        "booking": { "href": "https://barbermanager-yk8b.onrender.com/b/barbearia-do-ze/", "label": { "pt": "Abrir a página de agendamento", "en": "Open the booking page" } }
+      },
       "card": {
         "pt": "Agenda online para barbearias no modelo SaaS. Cada barbearia ganha um endereço próprio onde o cliente escolhe serviço, barbeiro e horário pelo celular, sem criar conta. O painel tem agenda do dia, clientes, relatório de faturamento e assinatura mensal pelo Mercado Pago.",
         "en": "Online booking for barbershops as a SaaS. Each shop gets its own address where customers pick a service, barber and time from their phone, with no account. The dashboard has the day's schedule, clients, revenue report and a monthly Mercado Pago subscription."

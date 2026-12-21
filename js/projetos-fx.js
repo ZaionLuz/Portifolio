@@ -151,8 +151,8 @@
     var bm = a.href.indexOf("barbermanager-yk8b") > -1;
     var node = document.getElementById("toast"); if (!node) return;
     var en = document.documentElement.lang.indexOf("en") === 0;
-    node.textContent = en ? (bm ? "The free host may take up to a minute to wake up on the first visit." : "The free host may take up to 40 seconds to wake up on the first visit.") : (bm ? "A hospedagem gratuita pode levar até 1 minuto para acordar na primeira visita." : "A hospedagem gratuita pode levar até 40 segundos para acordar na primeira visita.");
+    node.textContent = en ? (bm ? "Sign in with barber@gmail.com / barber123. The free host may take up to a minute to wake up." : "The free host may take up to 40 seconds to wake up on the first visit.") : (bm ? "Entre com barber@gmail.com / barber123. A hospedagem gratuita pode levar até 1 minuto para acordar." : "A hospedagem gratuita pode levar até 40 segundos para acordar na primeira visita.");
     node.hidden = false; node.classList.add("is-visible");
-    clearTimeout(t); t = setTimeout(function () { node.classList.remove("is-visible"); node.hidden = true; }, 6000);
+    clearTimeout(t); t = setTimeout(function () { node.classList.remove("is-visible"); node.hidden = true; }, bm ? 10000 : 6000);
   });
 })();

@@ -86,6 +86,7 @@ function pagina(p, lang) {
     links.repo && `<a class="button button-secondary" href="${esc(links.repo)}" target="_blank" rel="noopener noreferrer">${esc(u.repo)} ↗</a>`,
     `<a class="button button-secondary" href="${rel}${en ? '?lang=en' : ''}#contact">${esc(u.talk)}</a>`
   ].filter(Boolean).join('');
+  const guia = p.demoGuide ? `<aside class="demo-guide" aria-label="${esc(p.demoGuide.title[lang])}"><h2>${esc(p.demoGuide.title[lang])}</h2><ol>${p.demoGuide.steps[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ol><p><a href="${esc(p.demoGuide.booking.href)}" target="_blank" rel="noopener noreferrer">${esc(p.demoGuide.booking.label[lang])} ↗</a></p><p class="demo-note">${esc(p.demoGuide.note[lang])}</p></aside>` : '';
   const metricas = p.metrics ? `<div class="case-metrics" aria-label="${esc(u.numbers)}">${p.metrics.map((m) => `<div><strong>${m[0]}</strong><span>${esc(m[1][lang])}</span></div>`).join('')}</div>` : '';
   const comparar = p.compare ? `<figure class="case-ba" style="--cut:50%"><div class="case-ba-box"><img src="${rel}${p.compare.now}" alt="${esc(u.imgNow)}" width="${p.compare.width}" height="${p.compare.height}" loading="lazy"><img class="case-ba-old" src="${rel}${p.compare.before}" alt="${esc(u.imgPrev)}" width="${p.compare.width}" height="${p.compare.height}" loading="lazy"><span class="case-ba-tag l">${esc(u.before)}</span><span class="case-ba-tag r">${esc(u.after)}</span></div><figcaption>${esc(u.compare)}</figcaption></figure>` : '';
   const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: desc, url: canonica, image: og, inLanguage: u.lang, author: { '@type': 'Person', name: 'Zaion Araújo', url: BASE }, keywords: p.tags[lang].join(', ') };
@@ -151,7 +152,7 @@ function pagina(p, lang) {
      <h1>${esc(p.title)}</h1>
      <p class="project-lead">${esc(S0(p, lang))}</p>
      <ul class="project-tags" aria-label="Tags">${p.tags[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-     <div class="case-links project-links">${botoes}</div>
+     <div class="case-links project-links">${botoes}</div>${guia}
     </div>
     <figure class="project-stage"><img src="${rel}${p.image}" alt="${esc(p.imageAlt[lang])}" width="${imgW}" height="${imgH}" style="view-transition-name:proj-${slug}" fetchpriority="high"></figure>
    </header>
