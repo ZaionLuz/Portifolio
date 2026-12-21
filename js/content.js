@@ -1724,7 +1724,7 @@
     barbermanager: {
       metrics: [
         ["53", { pt: "testes automatizados", en: "automated tests" }],
-        ["37", { pt: "rotas no sistema", en: "app routes" }],
+        ["36", { pt: "rotas no sistema", en: "app routes" }],
         ["6", { pt: "tabelas no banco de dados", en: "database tables" }],
         ["14", { pt: "dias grátis na assinatura", en: "free trial days" }]
       ]
