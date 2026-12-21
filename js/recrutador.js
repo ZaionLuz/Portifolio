@@ -9,7 +9,7 @@
   /* função, e não lista fixa: o texto acompanha a troca de idioma */
   var picks = function () { return [
     { id: "rota304", img: "assets/rota304-sistema-480w.webp", line: L("Mesas e comandas em tempo real para restaurante · 72 rotas de API · 39 testes", "Real-time tables and orders for a restaurant · 72 API routes · 39 tests"), stack: "React · Node.js · TypeScript · Socket.IO" },
-    { id: "barbermanager", img: "assets/barbermanager-480w.webp", line: L("Agenda SaaS para barbearias com assinatura pelo Mercado Pago · 52 testes", "SaaS booking for barbershops with Mercado Pago subscriptions · 52 tests"), stack: "Python · Django · PostgreSQL" },
+    { id: "barbermanager", img: "assets/barbermanager-480w.webp", line: L("Agenda SaaS para barbearias com assinatura pelo Mercado Pago · 53 testes", "SaaS booking for barbershops with Mercado Pago subscriptions · 53 tests"), stack: "Python · Django · PostgreSQL" },
     { id: "fantasy", img: "assets/fantasy-basquete-480w.webp", line: L("Fantasy com simulador próprio, app mobile e desktop · 98 rotas de API · 86 testes", "Fantasy game with its own simulator, mobile and desktop apps · 98 API routes · 86 tests"), stack: "Python · FastAPI · PySide6 · PWA" },
     { id: "marta", img: "assets/marta-andrade-site-480w.webp", line: L("Site publicado para uma cirurgiã-dentista", "Published website for a dental surgeon"), stack: "React · TypeScript · Tailwind CSS" }
   ]; };

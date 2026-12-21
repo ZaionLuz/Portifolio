@@ -4,7 +4,7 @@ test('test total on the hero matches the sum shown on the projects', async ({ pa
   await page.goto('index.html?lang=pt');
   const total = await page.evaluate(() => {
     const body = JSON.stringify(window.ZaionContent);
-    return ['39 testes automáticos', '86 testes automatizados'].every((t) => body.includes(t)) && /52 (testes|automated)/.test(body) ? 39 + 86 + 52 : 0;
+    return ['39 testes automáticos', '86 testes automatizados'].every((t) => body.includes(t)) && /53 (testes|automated)/.test(body) ? 39 + 86 + 53 : 0;
   });
   await expect(page.locator('.hero-proof li').first()).toHaveText(`${total} testes automatizados`);
 });

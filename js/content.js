@@ -415,7 +415,7 @@
             }
           ],
           "result": [
-            "SaaS completo com 52 testes automáticos rodando no GitHub Actions em SQLite e PostgreSQL, e deploy documentado na Oracle Cloud."
+            "SaaS completo com 53 testes automáticos rodando no GitHub Actions em SQLite e PostgreSQL, e deploy documentado na Oracle Cloud e no Render (plano grátis)."
           ]
         },
         "en": {
@@ -448,7 +448,7 @@
             }
           ],
           "result": [
-            "A complete SaaS with 52 automated tests running on GitHub Actions in SQLite and PostgreSQL, and a documented Oracle Cloud deployment."
+            "A complete SaaS with 53 automated tests running on GitHub Actions in SQLite and PostgreSQL, and documented deployment on Oracle Cloud and Render (free tier)."
           ]
         }
       }
@@ -1226,7 +1226,7 @@
       "hero.title2": "Araújo",
       "hero.description": "Estudante de Ciência da Computação no IFCE. Construo sistemas completos, com banco de dados, testes e deploy, em Python, Java e web. Busco meu primeiro estágio em desenvolvimento de software, de forma remota.",
       "hero.ctaProjects": "Conhecer meus projetos",
-      "hero.proof1": "177 testes automatizados",
+      "hero.proof1": "178 testes automatizados",
       "hero.proof2": "Sistemas com banco de dados",
       "hero.proof3": "Demos no navegador",
       "hero.ctaContact": "Entrar em contato",
@@ -1471,7 +1471,7 @@
       "hero.title2": "Araújo",
       "hero.description": "Computer Science student at IFCE. I build complete systems with databases, tests and deployment in Python, Java and the web. I am looking for my first software development internship, working remotely.",
       "hero.ctaProjects": "Explore my projects",
-      "hero.proof1": "177 automated tests",
+      "hero.proof1": "178 automated tests",
       "hero.proof2": "Systems with a database",
       "hero.proof3": "Browser demos",
       "hero.ctaContact": "Get in touch",
@@ -1723,7 +1723,7 @@
     },
     barbermanager: {
       metrics: [
-        ["52", { pt: "testes automatizados", en: "automated tests" }],
+        ["53", { pt: "testes automatizados", en: "automated tests" }],
         ["37", { pt: "rotas no sistema", en: "app routes" }],
         ["6", { pt: "tabelas no banco de dados", en: "database tables" }],
         ["14", { pt: "dias grátis na assinatura", en: "free trial days" }]
