@@ -47,6 +47,7 @@
       "id": "rota304",
       "kind": "web",
       "title": "Rota 304 · Sistema de Mesas",
+      "titleEn": "Rota 304 · Table & Order System",
       "image": "assets/rota304-sistema.jpg",
       "imageAlt": {
         "pt": "Captura real do sistema Rota 304 rodando: mapa de mesas no computador e no celular, com mesas livres e ocupadas",
@@ -256,6 +257,7 @@
       "id": "barbermanager",
       "kind": "web",
       "title": "BarberManager · Agenda para Barbearias",
+      "titleEn": "BarberManager · Barbershop Booking",
       "image": "assets/barbermanager.jpg",
       "imageAlt": {
         "pt": "Captura real do BarberManager: agenda do dia no painel do computador e página de agendamento no celular",

@@ -341,10 +341,10 @@
   function updateCards() {
     $$("[data-project-card]").forEach(function (card) {
       var p = projectData(card.getAttribute("data-project-card")); if (!p) return;
-      setText($("[data-project-title]",card), p.title); setText($("[data-project-summary]",card), (p.card||p.summary)[state.lang]); setText($("[data-project-status]",card), p.status[state.lang]);
+      setText($("[data-project-title]",card), projectTitle(p)); setText($("[data-project-summary]",card), (p.card||p.summary)[state.lang]); setText($("[data-project-status]",card), p.status[state.lang]);
       var tags = $("[data-project-tags]",card); if (tags) tags.innerHTML = p.tags[state.lang].map(function (tag) { return "<span>" + escapeHTML(tag) + "</span>"; }).join("");
       var image = $("img",card); if (image) image.alt = p.imageAlt[state.lang];
-      $$("[data-project-open]", card).forEach(function (a) { a.setAttribute("aria-label", t("projects.open") + ": " + p.title); a.setAttribute("href", projectURL(p.id)); });
+      $$("[data-project-open]", card).forEach(function (a) { a.setAttribute("aria-label", t("projects.open") + ": " + projectTitle(p)); a.setAttribute("href", projectURL(p.id)); });
     });
     var select = $("#contact-service");
     if (select) Array.from(select.options).forEach(function (option) { option.textContent = t(option.value === "other" ? "form.service.other" : option.value === "internship" ? "form.service.internship" : "form.service.placeholder"); });
@@ -377,8 +377,8 @@
   function commands() {
     var list = ["home","about","projects","stack","github","contact"].map(function (id) { return { id: "nav-" + id, title: t("nav." + id), group: t("palette.navigation"), keywords: id + " navegar section", run: function () { navigateTo(id); } }; });
     list.push({ id: "recruiter", title: L("Resumo em 30 segundos (modo recrutador)", "30-second summary (recruiter mode)"), group: t("palette.actions"), keywords: "recrutador recruiter resumo summary cv vaga job", run: function () { if (global.__fxRecruiter) global.__fxRecruiter(); } });
-    data.projects.forEach(function (p) { if (p.links && p.links.site) list.push({ id: "live-" + p.id, title: L("Abrir ao vivo: ", "Open live: ") + p.title, group: L("Demos ao vivo", "Live demos"), keywords: "demo ao vivo live site " + p.id, run: function () { if (global.__fxDemo && global.__fxDemo(p.id)) return; global.open(p.links.site, "_blank", "noopener,noreferrer"); } }); });
-    data.projects.forEach(function (p) { list.push({ id: "project-" + p.id, title: p.title, group: t("palette.projects"), keywords: p.kind + " projeto marca site " + p.tags[state.lang].join(" "), run: function (origin) { openProject(p.id, origin); } }); });
+    data.projects.forEach(function (p) { if (p.links && p.links.site) list.push({ id: "live-" + p.id, title: L("Abrir ao vivo: ", "Open live: ") + projectTitle(p), group: L("Demos ao vivo", "Live demos"), keywords: "demo ao vivo live site " + p.id, run: function () { if (global.__fxDemo && global.__fxDemo(p.id)) return; global.open(p.links.site, "_blank", "noopener,noreferrer"); } }); });
+    data.projects.forEach(function (p) { list.push({ id: "project-" + p.id, title: projectTitle(p), group: t("palette.projects"), keywords: p.kind + " projeto marca site " + p.tags[state.lang].join(" "), run: function (origin) { openProject(p.id, origin); } }); });
     [
       ["theme", t("palette.toggleTheme"), "dark light claro escuro", toggleTheme],
       ["language", t("palette.switchLanguage"), "pt en idioma language", function () { setLanguage(state.lang === "pt" ? "en" : "pt"); }],
@@ -475,11 +475,24 @@
     try { global.location.assign(url); } catch (_) { state.submitting = false; }
     global.clearTimeout(timers.submit); timers.submit = global.setTimeout(function () { state.submitting = false; }, 1500);
   }
+  function projectTitle(project) { return state.lang === "en" && project.titleEn || project.title; }
+  // Os projetos da versão de impressão usam o mesmo título, status e resumo do site, no idioma atual.
+  function updatePrintProjects() {
+    $$("[data-cv-project]").forEach(function (node) {
+      var id = node.getAttribute("data-cv-project");
+      data.projects.forEach(function (project) {
+        if (project.id !== id) return;
+        setText($("h3", node), projectTitle(project));
+        setText($("[data-cv-project-status]", node), project.status[state.lang]);
+        setText($("[data-cv-project-summary]", node), project.summary[state.lang]);
+      });
+    });
+  }
   function setLanguage(language, persist) {
     state.lang = choose(language, ["pt","en"], "pt");
     doc.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
     doc.title = data.site.name + (state.lang === "pt" ? " — Desenvolvedor de software em formação" : " — Software developer in training");
-    translate(doc); $$("[data-cv]").forEach(function (link) { link.href = cvURL(); }); updateCards(); updateClock(); resetWords(); themeButton(); motionButtons();
+    translate(doc); $$("[data-cv]").forEach(function (link) { link.href = cvURL(); }); updateCards(); updatePrintProjects(); updateClock(); resetWords(); themeButton(); motionButtons();
     var currentCard = $("#identity-card");
     var languageButton = $("#language-toggle");
     if (languageButton) {

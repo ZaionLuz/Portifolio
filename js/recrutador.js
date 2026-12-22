@@ -22,7 +22,7 @@
       '<h3>STACK</h3><div class="fx-rec-pills" style="margin-top:0">' + ["Python", "Django", "FastAPI", "Java", "TypeScript", "React", "Node.js", "PostgreSQL", "MySQL", "Prisma", "Git", "Playwright", "GitHub Actions"].map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + '</div>' +
       '<h3>' + esc(L("PROJETOS PARA OLHAR PRIMEIRO", "PROJECTS TO SEE FIRST")) + '</h3><div class="fx-rec-proj">' + picks().map(function (k) {
         var p = proj(k.id), site = p.links && p.links.site, demo = window.__fxDemo && k.id !== "marta";
-        return '<article><img src="' + k.img + '" alt="" loading="lazy" width="96" height="64"><div><strong>' + esc(p.title || k.id) + '</strong><small>' + esc(k.line) + ' — ' + esc(k.stack) + '</small>' +
+        return '<article><img src="' + k.img + '" alt="" loading="lazy" width="96" height="64"><div><strong>' + esc(L(p.title, p.titleEn || p.title) || k.id) + '</strong><small>' + esc(k.line) + ' — ' + esc(k.stack) + '</small>' +
           (demo ? '<button type="button" data-rec-demo="' + k.id + '">' + esc(L("Testar ao vivo", "Try it live")) + '</button>' : site ? '<a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">' + esc(L("Ver site", "View site")) + ' ↗</a>' : '') +
           '<button type="button" data-rec-case="' + k.id + '">' + esc(L("Estudo de caso", "Case study")) + '</button>' +
           (p.links && p.links.repo ? '<a href="' + esc(p.links.repo) + '" target="_blank" rel="noopener noreferrer">' + esc(L("Código", "Code")) + ' ↗</a>' : '') + '</div></article>';

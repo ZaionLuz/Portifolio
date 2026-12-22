@@ -302,6 +302,9 @@ test('the portfolio is about a job: no freelance section, no start-a-project ban
   await expect(page.locator('#contact-service option')).toHaveText(['Select a subject', 'Internship or job opportunity', 'Something else']);
   await expect(page.locator('[data-t="about.freelas"]')).toHaveText('Freelance');
   await expect(page.locator('#print-cv')).not.toContainText(/freelance|visual identity/i);
+  await expect(page.locator('#print-cv')).not.toContainText(/Sistema completo|Site publicado|Demo interativa|garçom|barbearia premium|consultório/);
+  await expect(page.locator('[data-cv-project="rota304"] [data-cv-project-summary]')).toContainText('A table and order system');
+  for (const where of ['main', '#print-cv']) await expect(page.locator(where)).not.toContainText(/Sistema de Mesas|Agenda para Barbearias/);
 });
 test('invalid form does not navigate; valid form creates one intercepted WhatsApp draft', async ({ page }) => {
   const urls = [];
