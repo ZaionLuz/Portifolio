@@ -238,6 +238,16 @@ test('circular portrait reveals tools by keyboard with reduced motion', async ({
   await expect(card).not.toHaveClass(/is-flipped/);
   await noOverflow(page);
 });
+test('project pages load a light photo with the right proportions', async ({ page }) => {
+  for (const slug of ['rota304', 'barbermanager', 'fantasy', 'helly', 'marta', 'corte-navalha']) {
+    await page.goto(`${BASE}projetos/${slug}/`);
+    const img = page.locator('.project-stage img');
+    await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+    const got = await img.evaluate((el) => ({ file: el.currentSrc, declared: el.getAttribute('width') / el.getAttribute('height'), shown: el.clientWidth / el.clientHeight }));
+    expect(got.file).toMatch(/\.webp$/);
+    expect(Math.abs(got.shown - got.declared)).toBeLessThan(0.02);
+  }
+});
 test('project card opens its own page and the page links back', async ({ page }) => {
   await ready(page);
   await page.locator('[data-project-open="marta"]').first().click();
@@ -286,10 +296,12 @@ test('the portfolio is about a job: no freelance section, no start-a-project ban
   await page.locator('#focus-tabs [data-focus="dev"]').click();
   await expect(page.locator('#mobile-menu .nav-index')).toHaveText(['01', '02', '03', '04', '05', '06']);
   await expect(page.locator('#contact [data-section-number]')).toHaveText('05');
+  await expect(page.locator('#print-cv')).not.toContainText(/freela|identidade visual/i);
   await page.locator('#language-toggle').click();
   await expect(page.locator('main')).not.toContainText(/Let’s build something|Custom projects/);
   await expect(page.locator('#contact-service option')).toHaveText(['Select a subject', 'Internship or job opportunity', 'Something else']);
   await expect(page.locator('[data-t="about.freelas"]')).toHaveText('Freelance');
+  await expect(page.locator('#print-cv')).not.toContainText(/freelance|visual identity/i);
 });
 test('invalid form does not navigate; valid form creates one intercepted WhatsApp draft', async ({ page }) => {
   const urls = [];

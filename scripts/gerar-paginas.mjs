@@ -13,6 +13,7 @@ const C = window.ZaionContent;
 // id no content.js -> pasta pública
 export const SLUGS = { rota304: 'rota304', barbermanager: 'barbermanager', fantasy: 'fantasy', helly: 'helly', marta: 'marta', seudente: 'corte-navalha' };
 const SISTEMAS = new Set(['rota304', 'barbermanager', 'fantasy']);
+const TAMANHOS = { rota304: [1600, 1000], barbermanager: [1600, 1000], fantasy: [1600, 1000], helly: [909, 909], marta: [2160, 1110], seudente: [2160, 1500] };
 const CORES = {
   rota304: ['#2A1608', '#8A4A12'], barbermanager: ['#17123A', '#4A3AA8'], fantasy: ['#0D1730', '#B4561C'],
   helly: ['#14110A', '#7A5C1E'], marta: ['#4A1826', '#A8505E'], seudente: ['#1C090D', '#8E1B30']
@@ -94,7 +95,9 @@ function pagina(p, lang) {
   const comparar = p.compare ? `<figure class="case-ba" style="--cut:50%"><div class="case-ba-box"><img src="${rel}${p.compare.now}" alt="${esc(u.imgNow)}" width="${p.compare.width}" height="${p.compare.height}" loading="lazy"><img class="case-ba-old" src="${rel}${p.compare.before}" alt="${esc(u.imgPrev)}" width="${p.compare.width}" height="${p.compare.height}" loading="lazy"><span class="case-ba-tag l">${esc(u.before)}</span><span class="case-ba-tag r">${esc(u.after)}</span></div><figcaption>${esc(u.compare)}</figcaption></figure>` : '';
   const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: desc, url: canonica, image: og, inLanguage: u.lang, author: { '@type': 'Person', name: 'Zaion Araújo', url: BASE }, keywords: p.tags[lang].join(', ') };
   if (links.repo) ld.codeRepository = links.repo;
-  const imgW = 1000, imgH = 700;
+  // Tamanho real de cada foto principal. As versões -480w e -800w em .webp ficam ao lado dela.
+  const [imgW, imgH] = TAMANHOS[p.id];
+  const img = `${rel}${p.image.replace(/\.(jpg|png|webp)$/, '')}`;
   return `<!DOCTYPE html>
 <html lang="${u.lang}" data-theme="dark">
 <head>
@@ -157,7 +160,7 @@ function pagina(p, lang) {
      <ul class="project-tags" aria-label="Tags">${p.tags[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
      <div class="case-links project-links">${botoes}</div>${guia}
     </div>
-    <figure class="project-stage"><img src="${rel}${p.image}" alt="${esc(p.imageAlt[lang])}" width="${imgW}" height="${imgH}" style="view-transition-name:proj-${slug}" fetchpriority="high"></figure>
+    <figure class="project-stage"><img src="${img}.webp" srcset="${img}-480w.webp 480w, ${img}-800w.webp 800w, ${img}.webp ${imgW}w" sizes="(max-width: 900px) 92vw, (max-width: 1290px) 46vw, 570px" alt="${esc(p.imageAlt[lang])}" width="${imgW}" height="${imgH}" style="view-transition-name:proj-${slug}" fetchpriority="high"></figure>
    </header>
    <div class="case-study project-study">
     ${metricas}
