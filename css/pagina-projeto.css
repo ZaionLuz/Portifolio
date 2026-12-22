@@ -19,15 +19,38 @@
 .project-stage{margin:0;border-radius:20px;padding:clamp(14px,2.4vw,30px);background:radial-gradient(90% 80% at 50% 108%,var(--pl),transparent 70%),var(--pc);box-shadow:0 34px 70px -38px var(--pl)}
 .project-stage img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 26px 50px -22px rgba(0,0,0,.7)}
 .project-study{max-width:980px;margin-inline:auto}
-.case-flow-list{list-style:none;margin:0;padding:0;display:grid;gap:22px}
-.case-flow-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
-.case-flow-list figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1b1512}
-.case-flow-list img{display:block;width:100%;height:auto}
-.case-flow-list strong{display:block;color:var(--heading);margin-bottom:4px}
-.case-flow-list p{margin:0;color:var(--muted)}
+/* Passo a passo: sem JavaScript é uma lista com telas; com ele a tela fica parada ao lado e troca conforme a rolagem. */
+.case-block--wide{grid-template-columns:1fr;margin-inline:calc((100% - min(1180px,var(--page-width),100vw - 64px))/2)}
+.case-block--wide .case-flow{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px}
+.case-flow-steps figure{margin:0 0 14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#1b1512}
+.case-flow-steps figure img{display:block;width:100%;height:auto}
+.case-flow-steps strong{font:600 14px/1.45 var(--mono)}
+.case-flow-steps p{line-height:1.6}
+.project-page .case-metrics strong{font-variant-numeric:tabular-nums}
+html:not(.js) .case-flow{display:block}
+html:not(.js) .case-flow-screen{display:none}
+html:not(.js) .case-flow-steps{border:0;padding:0;display:grid;gap:30px}
+html:not(.js) .case-flow-steps li{min-height:0;padding:0;opacity:1}
+html:not(.js) .case-flow-steps li::before{display:none}
+html.js .case-flow-steps{position:relative;padding-bottom:14vh}
+html.js .case-flow-steps::after{content:"";position:absolute;left:-2px;top:0;bottom:14vh;width:2px;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0));transition:transform .6s cubic-bezier(.16,1,.3,1)}
+html.js .case-flow-steps figure{display:none}
+html.js .case-flow-steps li{opacity:1;min-height:42vh}
+html.js .case-flow-steps li strong,html.js .case-flow-steps li p{color:var(--muted);transition:color .4s}
+html.js .case-flow-steps li.on strong{color:var(--accent)}
+html.js .case-flow-steps li.on p{color:var(--ink)}
+html.js .case-flow-steps li.on::before{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+html.js .case-flow-screen{top:max(84px,calc(50vh - 232px));box-shadow:0 26px 50px -30px rgba(0,0,0,.6)}
+@media (max-width:760px){
+.case-block--wide{margin-inline:0}
+.case-block--wide .case-flow{grid-template-columns:1fr;gap:28px}
+html.js .case-flow-screen{top:64px;box-shadow:0 0 0 8px var(--bg),0 26px 22px 6px var(--bg)}
+html.js .case-flow-steps li{min-height:36vh}
+}
+@media (prefers-reduced-motion:reduce){html.js .case-flow-steps::after{transition:none}}
 .project-footer{width:min(var(--page-width),calc(100% - 48px));margin-inline:auto;padding:28px 0 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;color:var(--muted);font-size:13px}
 .project-footer p{margin:0}.project-footer .wordmark{font-size:24px;margin-right:auto}
 .project-page :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (max-width:900px){.project-head{grid-template-columns:1fr}.project-stage{order:-1}.case-flow-list li{grid-template-columns:1fr}.case-metrics{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.project-head{grid-template-columns:1fr}.project-stage{order:-1}.case-metrics{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.project-bar-inner{gap:10px;width:calc(100% - 32px)}.project-main,.project-footer{width:calc(100% - 32px)}.project-back{font-size:12px}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

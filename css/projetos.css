@@ -280,7 +280,8 @@ html[data-theme="light"] #project-grid .project-card{background:var(--surface);b
 .case-ba-tag.r{right:10px}
 .case-ba figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
 .project-media{position:relative}
-.fx-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#000;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+/* mostra a tela inteira, como a imagem (contain), sobre o mesmo fundo do cartão */
+.fx-vid{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:3%;object-fit:contain;border-radius:inherit;background:inherit;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
 .fx-vid-on .fx-vid{opacity:1}
 .fx-vid-on .project-media-action{z-index:2}
 .project-media:has(.fx-vid){cursor:pointer!important}

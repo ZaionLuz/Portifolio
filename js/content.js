@@ -46,7 +46,7 @@
     {
       "id": "rota304",
       "kind": "web",
-      "title": "Rota 304 · Sistema de Mesas",
+      "title": "Rota 304 · Sistema de Mesas",
       "image": "assets/rota304-sistema.jpg",
       "imageAlt": {
         "pt": "Captura real do sistema Rota 304 rodando: mapa de mesas no computador e no celular, com mesas livres e ocupadas",
@@ -63,8 +63,8 @@
         {
           "src": "assets/rota304-com.webp",
           "alt": {
-            "pt": "Comandas abertas",
-            "en": "Open orders"
+            "pt": "Comanda da mesa com itens e observações",
+            "en": "Table order with items and notes"
           }
         },
         {
@@ -77,8 +77,8 @@
         {
           "src": "assets/rota304-caixa.webp",
           "alt": {
-            "pt": "Caixa do dia",
-            "en": "Daily cash register"
+            "pt": "Fechamento da conta com divisão e PIX",
+            "en": "Bill closing with split and PIX"
           }
         },
         {
@@ -255,7 +255,7 @@
     {
       "id": "barbermanager",
       "kind": "web",
-      "title": "BarberManager · Agenda para Barbearias",
+      "title": "BarberManager · Agenda para Barbearias",
       "image": "assets/barbermanager.jpg",
       "imageAlt": {
         "pt": "Captura real do BarberManager: agenda do dia no painel do computador e página de agendamento no celular",
@@ -1736,9 +1736,17 @@
         ["assets/rota304-kds.webp", { pt: "19h04 · Cozinha recebe", en: "7:04 pm · Kitchen receives it" }, { pt: "No mesmo segundo o pedido aparece na tela da cozinha e do bar, em tempo real.", en: "In the same second the order shows up on the kitchen and bar screens, in real time." }],
         ["assets/rota304-caixa.webp", { pt: "20h10 · Conta fechada", en: "8:10 pm · Bill closed" }, { pt: "O caixa divide a conta, aplica a taxa de serviço e recebe no PIX.", en: "The cashier splits the bill, adds the service charge and takes payment by PIX." }],
         ["assets/rota304-rel.webp", { pt: "23h30 · Dia fechado", en: "11:30 pm · Day closed" }, { pt: "O dono vê faturamento, itens mais vendidos e horários de pico nos relatórios.", en: "The owner sees revenue, best sellers and peak hours in the reports." }]
-      ]
+      ],
+      flowTitle: { pt: "Uma noite no restaurante", en: "One night at the restaurant" }
     },
     barbermanager: {
+      flowTitle: { pt: "Um dia na barbearia", en: "A day at the barbershop" },
+      flow: [
+        ["assets/barbermanager-inicio.webp", { pt: "A barbearia cria a conta", en: "The shop signs up" }, { pt: "Pela página do produto, a barbearia se cadastra e ganha um link de agendamento só dela.", en: "From the product page, the shop signs up and gets its own booking link." }, 1280, 804],
+        ["assets/barbermanager-celular.webp", { pt: "O cliente marca pelo celular", en: "The client books on their phone" }, { pt: "Escolhe o serviço, o barbeiro e o horário e confirma com nome e WhatsApp, sem criar conta.", en: "They pick the service, barber and time and confirm with name and WhatsApp, no account needed." }, 1210, 764],
+        ["assets/barbermanager-agenda.webp", { pt: "O barbeiro vê o dia", en: "The barber sees the day" }, { pt: "Cada atendimento com serviço, valor e WhatsApp do cliente, quem marcou online e o total previsto.", en: "Each appointment with service, price and the client's WhatsApp, who booked online and the expected total." }, 1280, 804],
+        ["assets/barbermanager-relatorio.webp", { pt: "O dono vê quanto entrou", en: "The owner sees what came in" }, { pt: "Faturamento e ticket médio do período, com o total por barbeiro e por serviço.", en: "Revenue and average ticket for the period, with totals by barber and by service." }, 1280, 804]
+      ],
       metrics: [
         ["53", { pt: "testes automatizados", en: "automated tests" }],
         ["36", { pt: "rotas no sistema", en: "app routes" }],
@@ -1752,6 +1760,13 @@
         ["140", { pt: "jogadores simulados", en: "simulated players" }],
         ["16", { pt: "rodadas na demo", en: "rounds in the demo" }],
         ["3", { pt: "interfaces: celular, desktop e terminal", en: "interfaces: mobile, desktop and terminal" }]
+      ],
+      flowTitle: { pt: "Uma rodada do começo ao fim", en: "A round from start to finish" },
+      flow: [
+        ["assets/fantasy-mercado.webp", { pt: "Contrata no mercado", en: "Sign players on the market" }, { pt: "Cada jogador mostra preço, média e última atuação, e o preço sobe ou cai conforme o desempenho.", en: "Each player shows price, average and last game, and the price goes up or down with performance." }, 1280, 819],
+        ["assets/fantasy-quadra.webp", { pt: "Escala na quadra", en: "Set the lineup on the court" }, { pt: "Cinco titulares com orçamento de C$ 100. A barra mostra quanto já foi gasto e o capitão ganha a coroa.", en: "Five starters on a C$ 100 budget. The bar shows what has been spent and the captain gets the crown." }, 1280, 819],
+        ["assets/fantasy-rodada.webp", { pt: "A rodada é simulada", en: "The round is simulated" }, { pt: "O simulador joga as partidas e cada um pontua pelo que fez em quadra. O capitão vale 1,5 vez.", en: "The simulator plays the games and everyone scores for what they did on the court. The captain counts 1.5 times." }, 1280, 819],
+        ["assets/fantasy-ranking.webp", { pt: "Disputa o ranking", en: "Climb the ranking" }, { pt: "O time aparece entre os melhores da rodada, e dá para criar ligas privadas com os amigos.", en: "The team shows up among the best of the round, and you can create private leagues with friends." }, 1280, 819]
       ]
     },
     marta: {

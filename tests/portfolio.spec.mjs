@@ -329,7 +329,9 @@ test('GitHub outage keeps a marked verified snapshot instead of fake live data',
   await expect(page.locator('#github-dashboard')).toHaveAttribute('aria-busy', 'false');
   await expect(page.locator('.gh-source')).toHaveAttribute('data-source', 'snapshot');
   await expect(page.locator('.gh-status')).toContainText(/indisponível|limite/i);
-  await expect(page.locator('.gh-table [data-gh-repo]')).toHaveCount(2);
+  const snapshotRepos = await page.evaluate(() => window.ZaionGitHubSnapshot.repositories.length);
+  expect(snapshotRepos).toBeGreaterThan(0);
+  await expect(page.locator('.gh-table [data-gh-repo]')).toHaveCount(snapshotRepos);
   await expect(page.locator('.gh-chart')).toContainText(/linguagem principal/i);
 });
 test('a genuinely empty GitHub account is shown as empty, with no invented projects', async ({ page }) => {

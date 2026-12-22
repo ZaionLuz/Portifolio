@@ -21,7 +21,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const ui = {
   pt: {
     lang: 'pt-BR', og: 'pt_BR', home: 'Início', back: 'Voltar aos projetos', skip: 'Ir para o conteúdo', switchTo: 'EN', switchLabel: 'EN, read this page in English', theme: 'Alternar tema claro e escuro',
-    nav: 'Navegação principal', study: 'Estudo de caso', tech: 'Tecnologias utilizadas', numbers: 'Números do projeto, contados no código', night: 'Uma noite no restaurante',
+    nav: 'Navegação principal', study: 'Estudo de caso', tech: 'Tecnologias utilizadas', numbers: 'Números do projeto, contados no código',
     before: 'Antes', after: 'Depois', compare: 'Versão anterior e atual do site, lado a lado.', site: 'Visitar o site', demo: 'Explorar a demo', repo: 'Ver o código', talk: 'Conversar sobre este projeto',
     footer: 'Ideias em soluções reais.', madeBy: 'Criado por Zaion Araújo', imgPrev: 'Versão anterior do site', imgNow: 'Versão atual do site',
     sec: { overview: 'Visão geral', context: 'Contexto e objetivo', visual: 'Conceito e direção visual', build: 'Desenvolvimento e implementação', features: 'Funcionalidades', challenges: 'Desafios e soluções', result: 'Resultado e status' },
@@ -29,7 +29,7 @@ const ui = {
   },
   en: {
     lang: 'en', og: 'en_US', home: 'Home', back: 'Back to projects', skip: 'Skip to content', switchTo: 'PT', switchLabel: 'PT, ler esta página em português', theme: 'Toggle light and dark theme',
-    nav: 'Main navigation', study: 'Case study', tech: 'Technologies used', numbers: 'Project numbers, counted in the code', night: 'One night at the restaurant',
+    nav: 'Main navigation', study: 'Case study', tech: 'Technologies used', numbers: 'Project numbers, counted in the code',
     before: 'Before', after: 'After', compare: 'Previous and current version of the site, side by side.', site: 'Visit the site', demo: 'Explore the demo', repo: 'View the code', talk: 'Talk about this project',
     footer: 'Ideas into real solutions.', madeBy: 'Made by Zaion Araújo', imgPrev: 'Previous version of the site', imgNow: 'Current version of the site',
     sec: { overview: 'Overview', context: 'Context and goal', visual: 'Concept and visual direction', build: 'Development and implementation', features: 'Features', challenges: 'Challenges and solutions', result: 'Result and status' },
@@ -49,8 +49,11 @@ function secoes(p, lang, u) {
     add(u.sys.problem, S.context && paragrafos(S.context));
     add(u.sys.built, (S.overview ? paragrafos(S.overview) : '') + (S.build ? paragrafos(S.build) : '') + (S.features ? lista(S.features) : ''));
     if (p.flow) {
-      const passos = p.flow.map((f) => `<li><figure><img src="${rel}${f[0]}" alt="" loading="lazy" width="1000" height="640"></figure><div><strong>${esc(f[1][lang])}</strong><p>${esc(f[2][lang])}</p></div></li>`).join('');
-      blocos.push([u.night, `<ol class="case-flow-list">${passos}</ol>`]);
+      // f = [imagem, {pt,en} título, {pt,en} texto, largura, altura]; sem JavaScript vale a lista, com ele a tela fica fixa ao lado
+      const img = (f, extra) => `<img src="${rel}${f[0]}" alt="" loading="lazy" width="${f[3] || 1200}" height="${f[4] || 750}"${extra || ''}>`;
+      const telas = p.flow.map((f, i) => img(f, i ? '' : ' class="on"')).join('');
+      const passos = p.flow.map((f, i) => `<li${i ? '' : ' class="on"'}><figure>${img(f)}</figure><strong>${esc(f[1][lang])}</strong><p>${esc(f[2][lang])}</p></li>`).join('');
+      blocos.push([p.flowTitle[lang], `<div class="case-flow"><div class="case-flow-screen" aria-hidden="true">${telas}</div><ol class="case-flow-steps">${passos}</ol></div>`, ' case-block--wide']);
     }
     add(u.sys.challenge, S.challenges && desafios(S.challenges));
     add(u.sys.visual, S.visual && paragrafos(S.visual));
@@ -64,7 +67,7 @@ function secoes(p, lang, u) {
   if (p.tech && p.tech.length) {
     blocos.push([u.tech, `<ul class="case-tech">${p.tech.map((x) => `<li><strong>${esc(x.n)}</strong><span>${esc(x.r[lang])}</span></li>`).join('')}</ul>`]);
   }
-  return blocos.map(([t, c], i) => `<section class="case-block"><h2><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</h2><div>${c}</div></section>`).join('\n');
+  return blocos.map(([t, c, extra = ''], i) => `<section class="case-block${extra}"><h2><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</h2><div>${c}</div></section>`).join('\n');
 }
 
 let rel = '';
