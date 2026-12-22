@@ -120,20 +120,22 @@
 
 })();
 (function () {
-  var V = { rota304: "assets/video/rota304.webm", barbermanager: "assets/video/barbermanager.webm", fantasy: "assets/video/fantasy.webm" };
+  var V = { rota304: "assets/video/rota304.webm", barbermanager: "assets/video/barbermanager.webm", fantasy: "assets/video/fantasy.webm", marta: "assets/video/marta.webm", seudente: "assets/video/corte-navalha.webm" };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var touch = matchMedia("(hover: none)").matches;
   Object.keys(V).forEach(function (id) {
     var card = document.querySelector('[data-project-card="' + id + '"]'); if (!card) return;
     var media = card.querySelector(".project-media"); if (!media) return;
-    var v;
+    var v, quer = false;
     function play() {
+      quer = true;
       if (!v) { v = document.createElement("video"); v.className = "fx-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true"); v.src = V[id]; media.appendChild(v); }
-      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-      media.classList.add("fx-vid-on");
+      // a foto só sai quando o vídeo começa de verdade: sem rede ou sem suporte ao formato, ela continua lá
+      var mostra = function () { if (quer) media.classList.add("fx-vid-on"); }, pr = v.play();
+      if (pr && pr.then) pr.then(mostra, function () {}); else mostra();
     }
-    function stop() { if (v) v.pause(); media.classList.remove("fx-vid-on"); }
+    function stop() { quer = false; if (v) v.pause(); media.classList.remove("fx-vid-on"); }
     if (touch) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? play() : stop(); }); }, { rootMargin: "-35% 0px -35% 0px" }).observe(card);
     } else {

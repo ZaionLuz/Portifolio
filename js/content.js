@@ -741,8 +741,8 @@
       "title": "Dra. Maria Marta Andrade",
       "image": "assets/marta-andrade-site.webp",
       "imageAlt": {
-        "pt": "Captura do site do consultório da Dra. Maria Marta Andrade, com apresentação e agendamento",
-        "en": "Website screenshot of Dr. Maria Marta Andrade's dental practice, showing its introduction and appointment links"
+        "pt": "Site da Dra. Maria Marta Andrade: abertura em vinho, com a logo em um medalhão dourado e fitas rosadas na base",
+        "en": "Dr. Maria Marta Andrade's website: a wine-colored opening with the logo in a gold medallion and rose ribbons along the bottom"
       },
       "statusCode": "website",
       "status": {
@@ -754,8 +754,8 @@
         "en": "A website introducing the dental practice, treatments and ways to get in touch."
       },
       "detail": {
-        "pt": "Site do consultório odontológico da Dra. Maria Marta Andrade, em Aracati–CE. A página reúne apresentação, tratamentos, localização e acesso ao WhatsApp para conversar sobre agendamentos. A imagem mostra o próprio site, com sua identidade em tons vinho rosado.",
-        "en": "Website for Dr. Maria Marta Andrade's dental practice in Aracati, Ceará. The page brings together an introduction, treatments, location and a WhatsApp link for appointment enquiries. The image shows the website itself and its rose and burgundy visual identity."
+        "pt": "Site do consultório odontológico da Dra. Maria Marta Andrade, em Aracati–CE. A página reúne apresentação, tratamentos, localização e acesso ao WhatsApp para conversar sobre agendamentos. A imagem mostra o próprio site, com o vinho, o dourado e as fitas da logo.",
+        "en": "Website for Dr. Maria Marta Andrade's dental practice in Aracati, Ceará. The page brings together an introduction, treatments, location and a WhatsApp link for appointment enquiries. The image shows the website itself, with the wine, gold and ribbons of the logo."
       },
       "tags": {
         "pt": [
@@ -785,8 +785,8 @@
       },
       "url": "https://consultorio-odontologico-marta-andrade.pages.dev/",
       "card": {
-        "pt": "Site institucional de uma cirurgiã-dentista, construído em React e TypeScript. Reúne apresentação do consultório, seis tratamentos descritos sem promessas, perguntas frequentes, endereço com rota e contato por WhatsApp, em uma identidade de vinho e champagne derivada da logo da clínica.",
-        "en": "Institutional website for a dentist, built with React and TypeScript. It presents the practice, six treatments described without promises, an FAQ, the address with directions and WhatsApp contact, in a wine-and-champagne identity drawn from the clinic’s logo."
+        "pt": "Site de uma cirurgiã-dentista, cliente real, feito em React e TypeScript. Apresenta o consultório, seis tratamentos descritos sem promessas, dúvidas frequentes, endereço com rota e WhatsApp. As fitas e o dourado da logo viraram o visual da página e se desenham quando aparecem na tela.",
+        "en": "Website for a dentist, a real client, built with React and TypeScript. It presents the practice, six treatments described without promises, an FAQ, the address with directions and WhatsApp. The ribbons and gold of the logo became the look of the page and draw themselves as they come into view."
       },
       "category": {
         "pt": "Site institucional",
@@ -800,8 +800,8 @@
         {
           "n": "React 19",
           "r": {
-            "pt": "Interface em componentes, com estado para o menu, a janela de telefones e o cabeçalho ao rolar a página.",
-            "en": "Component-based interface, with state for the menu, the phone dialog and the header on scroll."
+            "pt": "Interface em componentes, com estado para o menu, a janela de telefones, o cabeçalho e o início de cada animação.",
+            "en": "Component-based interface, with state for the menu, the phone dialog, the header and the start of each animation."
           }
         },
         {
@@ -826,6 +826,13 @@
           }
         },
         {
+          "n": "SVG",
+          "r": {
+            "pt": "Fitas, linha das etapas e um desenho para cada tratamento, escritos no código.",
+            "en": "Ribbons, the line joining the steps and one drawing per treatment, written in the code."
+          }
+        },
+        {
           "n": "Lucide",
           "r": {
             "pt": "Ícones da interface.",
@@ -835,7 +842,7 @@
       ],
       "study": {
         "pt": {
-          "intro": "Site de uma página desenvolvido para o consultório da Dra. Maria Marta Andrade, em Aracati (CE), como trabalho para uma cliente real. Está publicado em pages.dev e o repositório registra evolução entre 27 de outubro e 5 de dezembro de 2026.",
+          "intro": "Site de uma página desenvolvido para o consultório da Dra. Maria Marta Andrade, em Aracati (CE), como trabalho para uma cliente real. Está publicado em pages.dev e o repositório registra evolução entre 27 de outubro e 22 de dezembro de 2026.",
           "overview": [
             "É uma aplicação estática, sem backend, formulário, analytics ou cookies de rastreamento. O visitante encontra o consultório, os tratamentos, o endereço, os horários e dois telefones, e pode chamar o consultório pelo WhatsApp com uma mensagem já preenchida."
           ],
@@ -843,18 +850,19 @@
             "O objetivo é apresentar o consultório e levar o visitante ao contato, usando só informações que podem ser comprovadas. Os tratamentos são descritos sem promessas, com a indicação sempre condicionada à avaliação individual, e a página não usa depoimentos, fotos de pacientes, números de atendimentos nem apelos de urgência. O público é quem procura atendimento odontológico em Aracati e quer saber o que é oferecido, onde fica e como marcar."
           ],
           "visual": [
-            "A paleta (vinho #69313e, rosé #85414f e champagne #e8b9a7) parte da logo do consultório, e a composição do primeiro bloco coloca a logo dentro de um arco, forma que retoma as curvas da marca. Os títulos usam a serifa Cormorant Garamond e o texto corrido usa Inter, ambas embutidas no próprio site, sem carregar fontes de servidores externos. A hierarquia é direta: uma ação principal (agendar pelo WhatsApp), uma secundária (ligar) e seções sem numeração decorativa; só a sequência de atendimento é numerada, porque é uma sequência de fato. Cada tratamento e cada etapa têm um ícone de traço fino no tom da marca."
+            "O visual sai inteiro da logo do consultório: o vinho (#4b1c29 e #69313e), o rosé (#8d4350), o dourado (#ce8e6b) e as fitas que passam por ela. Na abertura, a logo aparece em um medalhão e as fitas se desenrolam na base da tela; elas voltam no cartão do consultório e na chamada final. Os títulos usam a serifa Cormorant Garamond e o texto corrido usa Inter, ambas embutidas no próprio site, sem carregar fontes de servidores externos. A hierarquia é direta: uma ação principal (agendar pelo WhatsApp), uma secundária (ligar) e seções sem numeração decorativa; só a sequência de atendimento é numerada, porque é uma sequência de fato, e uma linha dourada liga as três etapas. Cada tratamento tem um desenho próprio em linha dourada."
           ],
           "build": [
-            "Construído com React 19, TypeScript e Vite, com estilos em CSS próprio, ícones da biblioteca Lucide e as fontes Cormorant Garamond e Inter embutidas no site. Os dados do consultório (nome, endereço, horários, telefones, logo e WhatsApp) ficam em um único arquivo, clinic.ts, e os seis tratamentos em uma lista. Assim, atualizar uma informação não exige mexer nos componentes."
+            "Construído com React 19, TypeScript e Vite, com estilos em CSS próprio, ícones da biblioteca Lucide e as fontes Cormorant Garamond e Inter embutidas no site. Os dados do consultório (nome, endereço, horários, telefones, logo e WhatsApp) ficam em um único arquivo, clinic.ts, e os seis tratamentos em uma lista. Assim, atualizar uma informação não exige mexer nos componentes. As animações são feitas em CSS e iniciadas por um hook próprio, sem biblioteca de animação."
           ],
           "features": [
             "Menu responsivo com link para pular ao conteúdo, fechamento por Escape e atributos ARIA.",
             "Botão de agendamento que abre o WhatsApp com mensagem pré-preenchida; se o canal não estiver confirmado, abre uma janela com o telefone.",
-            "Seis tratamentos em lista, cada um com ícone e um link que abre o WhatsApp já perguntando sobre aquele tratamento, e um FAQ de cinco perguntas com o elemento nativo details.",
+            "Seis tratamentos em lista, cada um com um desenho que se traça ao aparecer na tela e um link que abre o WhatsApp já perguntando sobre aquele tratamento, e um FAQ de cinco perguntas com o elemento nativo details.",
             "Seção de localização com endereço, horários, dois telefones e link para o Google Maps, aberto apenas quando o visitante clica.",
-            "Seção “Como é o atendimento” em três etapas (contato, avaliação individual e plano de cuidado) e uma única animação de abertura, no arco do topo, desativada com prefers-reduced-motion.",
-            "Layout ajustado em dois pontos de quebra, 1020 px e 820 px, com o menu em gaveta no celular."
+            "Seção “Como é o atendimento” em três etapas: contato, avaliação individual e plano de cuidado.",
+            "Animações que rodam uma única vez, quando o trecho aparece na tela. Com prefers-reduced-motion, a página já nasce pronta.",
+            "Layout ajustado em três pontos de quebra (1020, 820 e 680 px), com o menu recolhido em um botão no celular."
           ],
           "challenges": [
             {
@@ -863,7 +871,11 @@
             },
             {
               "t": "Persuadir sem exagerar",
-              "d": "Uma revisão estrutural registrada no repositório (CONVERSION-REVIEW.md) orientou as decisões de contato: uma ação principal, contato repetido depois das informações e nenhuma prova social, número ou urgência inventados."
+              "d": "A página tem uma ação principal, repete o contato depois das informações e não usa prova social, número ou urgência inventados."
+            },
+            {
+              "t": "Ganhar movimento e ficar mais leve",
+              "d": "A logo original, de 1,3 MB, era baixada inteira. Com versões no tamanho em que ela aparece, a primeira visita no celular caiu de 1.476 KB para 224 KB, já com as animações novas."
             }
           ],
           "result": [
@@ -871,7 +883,7 @@
           ]
         },
         "en": {
-          "intro": "A one-page website built for Dr. Maria Marta Andrade’s dental practice in Aracati, Ceará, as work for a real client. It is published on pages.dev, and the repository shows work between 27 October and 5 December 2026.",
+          "intro": "A one-page website built for Dr. Maria Marta Andrade’s dental practice in Aracati, Ceará, as work for a real client. It is published on pages.dev, and the repository shows work between 27 October and 22 December 2026.",
           "overview": [
             "It is a static application with no backend, form, analytics or tracking cookies. Visitors find the practice, its treatments, address, opening hours and two phone numbers, and can message the practice on WhatsApp with a pre-filled text."
           ],
@@ -879,18 +891,19 @@
             "The goal is to introduce the practice and lead visitors to get in touch, using only information that can be verified. Treatments are described without promises and always subject to an individual assessment, and the page uses no testimonials, patient photos, appointment numbers or urgency tactics. The audience is anyone in Aracati looking for dental care who wants to know what is offered, where the practice is and how to book."
           ],
           "visual": [
-            "The palette (wine #69313e, rosé #85414f and champagne #e8b9a7) starts from the practice’s logo, and the opening composition places the logo inside an arch, a shape that echoes the brand’s curves. Headings use the Cormorant Garamond serif and body text uses Inter, both bundled with the site itself, so no fonts load from external servers. The hierarchy is plain: one main action (book on WhatsApp), a secondary one (call) and sections without decorative numbering; only the care sequence is numbered, because it really is a sequence. Each treatment and each step has a thin-line icon in the brand tone."
+            "The whole look comes from the practice’s logo: the wine (#4b1c29 and #69313e), the rosé (#8d4350), the gold (#ce8e6b) and the ribbons that run through it. The opening shows the logo as a medallion while the ribbons unroll along the bottom of the screen; they return on the practice card and in the closing call. Headings use the Cormorant Garamond serif and body text uses Inter, both bundled with the site itself, so no fonts load from external servers. The hierarchy is plain: one main action (book on WhatsApp), a secondary one (call) and sections without decorative numbering; only the care sequence is numbered, because it really is a sequence, and a gold line joins the three steps. Each treatment has its own gold line drawing."
           ],
           "build": [
-            "Built with React 19, TypeScript and Vite, with custom CSS, icons from the Lucide library and the Cormorant Garamond and Inter fonts bundled with the site. The practice data (name, address, hours, phones, logo and WhatsApp) lives in a single file, clinic.ts, and the six treatments in one list, so updating information does not require touching the components."
+            "Built with React 19, TypeScript and Vite, with custom CSS, icons from the Lucide library and the Cormorant Garamond and Inter fonts bundled with the site. The practice data (name, address, hours, phones, logo and WhatsApp) lives in a single file, clinic.ts, and the six treatments in one list, so updating information does not require touching the components. The animations are written in CSS and started by a small custom hook, with no animation library."
           ],
           "features": [
             "Responsive menu with a skip-to-content link, Escape to close and ARIA attributes.",
             "A booking button that opens WhatsApp with a pre-filled message; if the channel is not confirmed it opens a dialog with the phone number.",
-            "Six treatments in a list, each with an icon and a link that opens WhatsApp already asking about that treatment, and a five-question FAQ built on the native details element.",
+            "Six treatments in a list, each with a drawing that traces itself as it comes into view and a link that opens WhatsApp already asking about that treatment, and a five-question FAQ built on the native details element.",
             "A location section with address, hours, two phone numbers and a Google Maps link that only opens when the visitor clicks.",
-            "A “How care works” section in three steps (contact, individual assessment and care plan) and a single opening animation, on the top arch, switched off under prefers-reduced-motion.",
-            "Layout adjusted at two breakpoints, 1020 px and 820 px, with a drawer menu on mobile."
+            "A “How care works” section in three steps: contact, individual assessment and care plan.",
+            "Animations that run only once, when their part of the page comes into view. Under prefers-reduced-motion the page loads already finished.",
+            "Layout adjusted at three breakpoints (1020, 820 and 680 px), with the menu behind a button on mobile."
           ],
           "challenges": [
             {
@@ -899,7 +912,11 @@
             },
             {
               "t": "Persuading without overselling",
-              "d": "A structural review kept in the repository (CONVERSION-REVIEW.md) guided the contact decisions: one main action, contact repeated after the information, and no invented social proof, numbers or urgency."
+              "d": "The page has one main action, repeats the contact options after the information and uses no invented social proof, numbers or urgency."
+            },
+            {
+              "t": "More motion, less weight",
+              "d": "The original 1.3 MB logo was downloaded in full. With versions sized for where it appears, the first visit on a phone dropped from 1,476 KB to 224 KB, new animations included."
             }
           ],
           "result": [
@@ -914,8 +931,8 @@
       "title": "Corte & Navalha",
       "image": "assets/corte-navalha-demo.jpg",
       "imageAlt": {
-        "pt": "Captura real da landing page Corte & Navalha, com fundo escuro, detalhes dourados e poste de barbearia",
-        "en": "Actual screenshot of the Corte & Navalha landing page, with a dark background, gold accents and a barber pole"
+        "pt": "Landing page Corte & Navalha no tema escuro: azul-marinho de um lado, vermelho do outro e um poste de barbearia dourado na emenda",
+        "en": "The Corte & Navalha landing page in its dark theme: navy on one side, red on the other and a brass barber pole at the seam"
       },
       "statusCode": "demo",
       "status": {
@@ -923,12 +940,12 @@
         "en": "Interactive demo"
       },
       "summary": {
-        "pt": "Uma landing page de barbearia premium com tipografia editorial, temas escuro e claro e reserva demonstrativa.",
-        "en": "A premium barbershop landing page with editorial typography, dark and light themes and a demo booking flow."
+        "pt": "Landing page de uma barbearia fictícia, com as cores do poste de barbeiro, temas escuro e claro e uma comanda que se preenche na hora.",
+        "en": "Landing page for a fictional barbershop, with the colors of the barber pole, dark and light themes and a ticket that fills in as you choose."
       },
       "detail": {
-        "pt": "Projeto demonstrativo para a marca conceitual Corte & Navalha. Reúne ilustração SVG original, menu de serviços, barbeiros fictícios e simulação de reserva sem coleta de dados. O modo escuro combina preto quente com dourado e vinho; o claro usa creme com vinho. Sem vínculo com uma barbearia real.",
-        "en": "A demonstration project for the conceptual Corte & Navalha brand. Includes original SVG artwork, a service menu, fictional barbers and a booking simulation without data collection. Dark mode pairs warm black with gold and burgundy; light mode uses cream with burgundy. Not affiliated with a real barbershop."
+        "pt": "Projeto demonstrativo para a marca conceitual Corte & Navalha. Reúne ilustrações SVG originais, menu de serviços, barbeiros fictícios e simulação de reserva sem coleta de dados. As cores saem do poste de barbearia: azul-marinho, vermelho, creme e latão. Sem vínculo com uma barbearia real.",
+        "en": "A demonstration project for the conceptual Corte & Navalha brand. Includes original SVG artwork, a service menu, fictional barbers and a booking simulation without data collection. The colors come from the barber pole: navy, red, cream and brass. Not affiliated with a real barbershop."
       },
       "tags": {
         "pt": [
@@ -946,20 +963,20 @@
       },
       "deliverables": {
         "pt": [
-          "Layout responsivo e ilustração SVG original",
+          "Layout responsivo e ilustrações SVG originais",
           "Temas persistentes e acessibilidade",
           "Serviços, barbeiros e fluxo de reserva demo"
         ],
         "en": [
-          "Responsive layout and original SVG illustration",
+          "Responsive layout and original SVG illustrations",
           "Persistent themes and accessibility",
           "Services, barbers and demo booking flow"
         ]
       },
       "url": "https://zaionluz.github.io/Landing_Demo/",
       "card": {
-        "pt": "Demonstração de landing page para a Corte & Navalha, uma barbearia premium fictícia. Tem temas escuro e claro com troca persistente, menu de serviços com preços demonstrativos, equipe de barbeiros fictícios e reserva simulada que não envia dados. Feita em HTML, CSS e JavaScript puros, com testes automatizados no navegador.",
-        "en": "Landing page demo for Corte & Navalha, a fictional premium barbershop. It has dark and light themes with a persistent switch, a service menu with demo prices, a team of fictional barbers and a simulated booking that sends no data. Built in plain HTML, CSS and JavaScript, with automated browser tests."
+        "pt": "Landing page de uma barbearia fictícia, com as cores do poste de barbeiro e temas escuro e claro. O poste gira, cada barbeiro tem a sua ferramenta animada e a reserva simulada preenche uma comanda na hora, sem enviar dados. HTML, CSS e JavaScript puros, com 19 testes no navegador.",
+        "en": "Landing page for a fictional barbershop, with the colors of the barber pole and dark and light themes. The pole turns, each barber has an animated tool and the simulated booking fills in a ticket as you choose, sending no data. Plain HTML, CSS and JavaScript, with 19 browser tests."
       },
       "category": {
         "pt": "Landing page",
@@ -980,15 +997,15 @@
         {
           "n": "SVG",
           "r": {
-            "pt": "Ilustração original do poste de barbearia e favicon.",
-            "en": "Original barber pole illustration and favicon."
+            "pt": "Poste de barbearia, ferramentas dos barbeiros, ícones e favicon, desenhados para o projeto.",
+            "en": "Barber pole, barbers' tools, icons and favicon, drawn for the project."
           }
         },
         {
           "n": "Playwright",
           "r": {
-            "pt": "Testes automatizados em navegador real.",
-            "en": "Automated tests in a real browser."
+            "pt": "19 testes automatizados em navegador real.",
+            "en": "19 automated tests in a real browser."
           }
         },
         {
@@ -1008,30 +1025,31 @@
       ],
       "study": {
         "pt": {
-          "intro": "Landing page demonstrativa para uma barbearia fictícia, criada para exercitar direção de arte, acessibilidade e testes em um site sem framework. Marca, serviços, preços e barbeiros são fictícios.",
+          "intro": "Landing page demonstrativa para uma barbearia fictícia, criada para exercitar direção de arte, movimento, acessibilidade e testes em um site sem framework. Marca, serviços, preços e barbeiros são fictícios.",
           "overview": [
-            "A Corte & Navalha é uma página única com abertura, menu de serviços com preços, apresentação dos barbeiros, um trecho sobre a experiência e um formulário de reserva simulado, publicada como demonstração no GitHub Pages."
+            "A Corte & Navalha é uma página única com abertura, menu de serviços com preços, apresentação dos barbeiros, um trecho sobre a experiência e uma reserva simulada que preenche uma comanda, publicada como demonstração no GitHub Pages."
           ],
           "context": [
             "O projeto mostra como estruturar a presença digital de uma barbearia: transmitir estilo e confiança e levar o visitante até a reserva. Os preços e profissionais são claramente identificados como fictícios."
           ],
           "visual": [
-            "Estética premium e ousada: no escuro, preto quente (#0f0d0b) com dourado latão (#c9a14a) e vinho (#b3263c); no claro, creme (#f4ede1) com vinho (#8e1b2e). Os títulos usam Bodoni Moda, com palavras em itálico dourado, e o texto usa Archivo. O poste de barbearia é um SVG original."
+            "As cores saem do poste de barbearia: azul-marinho (#0d1628), vermelho (#b51f33), creme (#f4ede1) e latão (#e5b662). O poste fica na emenda entre dois campos de cor e gira enquanto está na tela. O cardápio lembra um menu impresso, com linha pontilhada até o preço, e cada barbeiro aparece com sua ferramenta: navalha, máquina, tesoura ou espelho. Os títulos usam Bodoni Moda e o texto usa Archivo."
           ],
           "build": [
-            "HTML, CSS e JavaScript sem framework e sem build. O config.js reúne nome, WhatsApp e mensagem, além de um indicador de demonstração que mantém a reserva simulada. O JavaScript cuida de tema, menu, janelas de detalhe, formulário e animações de entrada."
+            "HTML, CSS e JavaScript sem framework e sem build. O config.js reúne nome, WhatsApp e mensagem, além de um indicador de demonstração que mantém a reserva simulada. O JavaScript cuida de tema, menu, janela de detalhes, comanda e início das animações. A comanda lê preço e tempo do próprio cardápio, então existe um só lugar para atualizar."
           ],
           "features": [
-            "Alternância de tema com preferência salva no navegador e transição pela View Transitions API quando disponível.",
+            "Alternância de tema com preferência salva no navegador e um corte diagonal na troca, pela View Transitions API quando disponível.",
             "Menu móvel que fecha com Escape.",
-            "Serviços que abrem uma janela de detalhes (dialog) e já selecionam o serviço na reserva.",
-            "Reserva simulada com escolha de serviço e barbeiro: não envia dados. Com a demo desativada e um número válido, abre um rascunho no WhatsApp.",
-            "Aparição das seções por IntersectionObserver, desligada para quem prefere menos movimento."
+            "Serviços que abrem uma janela de detalhes (dialog) e já selecionam o serviço na reserva; o link de cada barbeiro já o deixa escolhido.",
+            "Comanda que mostra serviço, barbeiro, tempo e valor a cada escolha e recebe um carimbo na reserva simulada.",
+            "Reserva simulada, que não envia dados. Com a demo desativada e um número válido, abre um rascunho no WhatsApp.",
+            "Animações iniciadas por IntersectionObserver e desligadas para quem prefere menos movimento."
           ],
           "challenges": [
             {
               "t": "Paleta ousada nos dois temas",
-              "d": "Dourado e vinho trocam de papel entre escuro e claro para manter contraste e personalidade."
+              "d": "No escuro, o vermelho preenche os blocos e o latão destaca. No claro, os blocos passam a azul-marinho e o vermelho fica para os destaques, o que mantém o contraste e a personalidade."
             },
             {
               "t": "Parecer real sem coletar nada",
@@ -1039,38 +1057,43 @@
             },
             {
               "t": "Layout estável em várias larguras",
-              "d": "Os testes verificam a ausência de rolagem horizontal entre 360 e 1440 px nos dois temas."
+              "d": "Os testes verificam a ausência de rolagem horizontal entre 320 e 1440 px nos dois temas."
+            },
+            {
+              "t": "Um poste que gira sem pesar",
+              "d": "As faixas são um SVG que desliza só com transform, sem redesenhar a página a cada quadro, e param quando o poste sai da tela."
             }
           ],
           "result": [
-            "Demonstração publicada e funcional em zaionluz.github.io/Landing_Demo, com testes de navegador executados a cada push. Marca, barbeiros e preços são fictícios."
+            "Demonstração publicada e funcional em zaionluz.github.io/Landing_Demo, com 19 testes de navegador executados a cada push. Marca, barbeiros e preços são fictícios."
           ]
         },
         "en": {
-          "intro": "A demonstration landing page for a fictional barbershop, made to practice art direction, accessibility and testing on a site with no framework. Brand, services, prices and barbers are fictional.",
+          "intro": "A demonstration landing page for a fictional barbershop, made to practice art direction, motion, accessibility and testing on a site with no framework. Brand, services, prices and barbers are fictional.",
           "overview": [
-            "Corte & Navalha is a single page with an opening section, a priced service menu, the barbers, a short experience section and a simulated booking form, published as a demo on GitHub Pages."
+            "Corte & Navalha is a single page with an opening section, a priced service menu, the barbers, a short experience section and a simulated booking that fills in a ticket, published as a demo on GitHub Pages."
           ],
           "context": [
             "The project shows how to structure a barbershop's digital presence: conveying style and trust and leading visitors to a booking. Prices and staff are clearly labelled as fictional."
           ],
           "visual": [
-            "A bold premium look: dark mode uses warm black (#0f0d0b) with brass gold (#c9a14a) and burgundy (#b3263c); light mode uses cream (#f4ede1) with burgundy (#8e1b2e). Headings use Bodoni Moda with gold italic words, and body text uses Archivo. The barber pole is an original SVG."
+            "The colors come from the barber pole: navy (#0d1628), red (#b51f33), cream (#f4ede1) and brass (#e5b662). The pole stands at the seam between two fields of color and turns while it is on screen. The service list reads like a printed menu, with a dotted line leading to each price, and each barber appears with a tool: razor, clipper, scissors or mirror. Headings use Bodoni Moda and body text uses Archivo."
           ],
           "build": [
-            "Plain HTML, CSS and JavaScript with no framework or build. A config.js file holds the name, WhatsApp and message, plus a demo flag that keeps booking simulated. JavaScript handles the theme, menu, detail dialogs, form and entrance animations."
+            "Plain HTML, CSS and JavaScript with no framework or build. A config.js file holds the name, WhatsApp and message, plus a demo flag that keeps booking simulated. JavaScript handles the theme, menu, detail dialog, ticket and the start of each animation. The ticket reads price and duration from the menu itself, so there is only one place to update."
           ],
           "features": [
-            "Theme switch saved in the browser with a View Transitions API transition when available.",
+            "Theme switch saved in the browser, with a diagonal cut between themes through the View Transitions API when available.",
             "Mobile menu that closes with Escape.",
-            "Services open a detail dialog and preselect the service in the booking form.",
-            "Simulated booking with service and barber choice: it sends no data. With the demo flag off and a valid number, it opens a WhatsApp draft.",
-            "Section reveal through IntersectionObserver, turned off for reduced motion."
+            "Services open a detail dialog and preselect the service in the booking form; each barber's link does the same for the barber.",
+            "A ticket that shows service, barber, duration and price with every choice and gets a stamp on the simulated booking.",
+            "Simulated booking that sends no data. With the demo flag off and a valid number, it opens a WhatsApp draft.",
+            "Animations started by IntersectionObserver and turned off for reduced motion."
           ],
           "challenges": [
             {
               "t": "A bold palette in both themes",
-              "d": "Gold and burgundy swap roles between dark and light to keep contrast and personality."
+              "d": "In dark mode red fills the blocks and brass highlights. In light mode the blocks turn navy and red moves to the highlights, which keeps contrast and personality."
             },
             {
               "t": "Feeling real without collecting anything",
@@ -1078,11 +1101,15 @@
             },
             {
               "t": "A stable layout across widths",
-              "d": "Tests check there is no horizontal scrolling between 360 and 1440 px in both themes."
+              "d": "Tests check there is no horizontal scrolling between 320 and 1440 px in both themes."
+            },
+            {
+              "t": "A pole that turns without the weight",
+              "d": "The stripes are an SVG that slides with transform alone, without repainting the page on every frame, and they stop when the pole leaves the screen."
             }
           ],
           "result": [
-            "A published, working demo at zaionluz.github.io/Landing_Demo, with browser tests run on every push. The brand, barbers and prices are fictional."
+            "A published, working demo at zaionluz.github.io/Landing_Demo, with 19 browser tests run on every push. The brand, barbers and prices are fictional."
           ]
         }
       }
@@ -1563,7 +1590,7 @@
 };
 })(window);
 
-/* Dados extras dos estudos de caso: números contados no código, passo a passo do Rota 304 e antes/depois da Marta. */
+/* Dados extras dos estudos de caso: números contados no código, passo a passo dos sistemas e antes/depois dos dois sites. */
 (function (global) {
   'use strict';
   var extras = {
@@ -1617,8 +1644,16 @@
       compare: {
         now: "assets/marta-andrade-site.webp",
         before: "assets/marta-antes.webp",
-        width: 1833,
-        height: 943
+        width: 2160,
+        height: 1350
+      }
+    },
+    seudente: {
+      compare: {
+        now: "assets/corte-navalha-demo.webp",
+        before: "assets/corte-navalha-antes.webp",
+        width: 2160,
+        height: 1350
       }
     }
   };

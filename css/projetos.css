@@ -269,7 +269,7 @@ html[data-theme="light"] #project-grid .project-card{background:var(--surface);b
 .case-flow-screen img{transition:none}
 }
 .case-ba{margin:24px 0}
-.case-ba-box{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1833/943;border:1px solid rgba(var(--accent-rgb),.25)}
+.case-ba-box{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;border:1px solid rgba(var(--accent-rgb),.25)}
 .case-ba-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .case-ba-old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
 .case-ba-box::after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
@@ -306,8 +306,8 @@ html[data-theme="light"] #project-grid .project-card{background:var(--surface);b
 #project-grid [data-project-card="barbermanager"]{--pc:#17123A;--pl:#4A3AA8}
 #project-grid [data-project-card="fantasy"]{--pc:#0D1730;--pl:#B4561C}
 #project-grid [data-project-card="helly"]{--pc:#14110A;--pl:#7A5C1E}
-#project-grid [data-project-card="marta"]{--pc:#4A1826;--pl:#A8505E}
-#project-grid [data-project-card="seudente"]{--pc:#1C090D;--pl:#8E1B30}
+#project-grid [data-project-card="marta"]{--pc:#7A3B48;--pl:#E0A98A}
+#project-grid [data-project-card="seudente"]{--pc:#1B2D52;--pl:#B51F33}
 #project-grid .project-card .project-media{border-color:transparent;background:radial-gradient(90% 80% at 50% 108%,var(--pl),transparent 70%),var(--pc)}
 #project-grid .project-card:hover .project-media{border-color:transparent;box-shadow:0 34px 70px -38px var(--pl)}
 #project-grid .project-card .project-media--web img{box-shadow:0 26px 50px -22px rgba(0,0,0,.7)}

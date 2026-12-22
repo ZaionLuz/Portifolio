@@ -93,9 +93,71 @@ test('BarberManager demo: pick service, barber and time, then see it on the day 
   await expect(page.locator(`[data-hora="${await page.evaluate((t) => { const [h, m] = t.split(':'); return +h * 60 + +m; }, texto)}"]`)).toHaveCount(0);
 });
 
-test('BarberManager demo video is small enough and linked from the card', async () => {
-  expect(fs.statSync('assets/video/barbermanager.webm').size).toBeLessThanOrEqual(200 * 1024);
-  expect(fs.readFileSync('js/projetos-fx.js', 'utf8')).toContain('assets/video/barbermanager.webm');
+test('card videos are small enough and linked from their cards', async () => {
+  for (const nome of ['barbermanager', 'marta', 'corte-navalha']) {
+    expect(fs.statSync(`assets/video/${nome}.webm`).size, nome).toBeLessThanOrEqual(200 * 1024);
+    expect(fs.readFileSync('js/projetos-fx.js', 'utf8')).toContain(`assets/video/${nome}.webm`);
+  }
+});
+
+test.describe('card video', () => {
+  test.use({ reducedMotion: 'no-preference', contextOptions: { reducedMotion: 'no-preference' } });
+
+  test('plays on hover for both websites and goes back to the photo', async ({ page }) => {
+    await page.goto(BASE + 'index.html');
+    for (const id of ['marta', 'seudente']) {
+      const card = page.locator(`[data-project-card="${id}"]`), media = card.locator('.project-media');
+      await card.scrollIntoViewIfNeeded();
+      await card.dispatchEvent('pointerenter');
+      await expect(media).toHaveClass(/fx-vid-on/);
+      await expect.poll(() => media.locator('video').evaluate((v) => v.currentTime)).toBeGreaterThan(0);
+      await card.dispatchEvent('pointerleave');
+      await expect(media).not.toHaveClass(/fx-vid-on/);
+    }
+  });
+
+  test('the photo stays when the video cannot load', async ({ page }) => {
+    await page.route('**/js/projetos-fx.js*', async (route) => {
+      const resposta = await route.fetch();
+      await route.fulfill({ response: resposta, body: (await resposta.text()).replace('assets/video/marta.webm', 'assets/video/nao-existe.webm') });
+    });
+    await page.goto(BASE + 'index.html');
+    const card = page.locator('[data-project-card="marta"]'), media = card.locator('.project-media');
+    await card.scrollIntoViewIfNeeded();
+    await card.dispatchEvent('pointerenter');
+    await expect(media.locator('video')).toHaveCount(1);
+    await expect.poll(() => media.locator('video').evaluate((v) => v.error !== null)).toBe(true);
+    await expect(media).not.toHaveClass(/fx-vid-on/);
+  });
+});
+
+test('both websites compare the previous and the current version', async ({ page }) => {
+  for (const [slug, antes, agora] of [['marta', 'marta-antes', 'marta-andrade-site'], ['corte-navalha', 'corte-navalha-antes', 'corte-navalha-demo']]) {
+    await page.goto(`${BASE}projetos/${slug}/index.html`);
+    const box = page.locator('.case-ba-box');
+    await box.scrollIntoViewIfNeeded();
+    await expect(box.locator('img').nth(0)).toHaveAttribute('src', new RegExp(`/${agora}\\.webp$`));
+    await expect(box.locator('img').nth(1)).toHaveAttribute('src', new RegExp(`/${antes}\\.webp$`));
+    for (const img of await box.locator('img').all()) await expect.poll(() => img.evaluate((i) => Math.round((i.naturalWidth / i.naturalHeight) * 100))).toBe(160);
+    await box.locator('input').fill('80');
+    await expect(page.locator('.case-ba')).toHaveCSS('--cut', '80%');
+  }
+});
+
+test('home cards repeat the text, photo description and real photo size of the content file', async ({ page }) => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  const janela = {};
+  new Function('window', fs.readFileSync('js/content.js', 'utf8'))(janela);
+  await page.goto(BASE + 'index.html');
+  for (const id of ['marta', 'seudente']) {
+    const p = janela.ZaionContent.projects.find((x) => x.id === id);
+    const bloco = html.slice(html.indexOf(`data-project-card="${id}"`)).split('</article>')[0];
+    expect(bloco).toContain(`<p data-project-summary>${p.card.pt}</p>`);
+    expect(bloco).toContain(`alt="${p.imageAlt.pt}"`);
+    const [w, h] = await page.evaluate(async (src) => { const i = new Image(); i.src = src; await i.decode(); return [i.naturalWidth, i.naturalHeight]; }, p.image);
+    expect(bloco).toContain(`width="${w}" height="${h}"`);
+    expect(bloco).toContain(`.webp ${w}w"`);
+  }
 });
 
 test('only the code portrait opens the page: no intro screen or curtain, and name and projects button show at once', async ({ page }) => {

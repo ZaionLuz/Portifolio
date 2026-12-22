@@ -13,10 +13,10 @@ const C = window.ZaionContent;
 // id no content.js -> pasta pública
 export const SLUGS = { rota304: 'rota304', barbermanager: 'barbermanager', fantasy: 'fantasy', helly: 'helly', marta: 'marta', seudente: 'corte-navalha' };
 const SISTEMAS = new Set(['rota304', 'barbermanager', 'fantasy']);
-const TAMANHOS = { rota304: [1600, 1000], barbermanager: [1600, 1000], fantasy: [1600, 1000], helly: [909, 909], marta: [2160, 1110], seudente: [2160, 1500] };
+const TAMANHOS = { rota304: [1600, 1000], barbermanager: [1600, 1000], fantasy: [1600, 1000], helly: [909, 909], marta: [2160, 1350], seudente: [2160, 1350] };
 const CORES = {
   rota304: ['#2A1608', '#8A4A12'], barbermanager: ['#17123A', '#4A3AA8'], fantasy: ['#0D1730', '#B4561C'],
-  helly: ['#14110A', '#7A5C1E'], marta: ['#4A1826', '#A8505E'], seudente: ['#1C090D', '#8E1B30']
+  helly: ['#14110A', '#7A5C1E'], marta: ['#7A3B48', '#E0A98A'], seudente: ['#1B2D52', '#B51F33']
 };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ui = {

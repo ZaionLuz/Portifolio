@@ -8,7 +8,7 @@ const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const window = {};
 new Function('window', fs.readFileSync(path.join(raiz, 'js/content.js'), 'utf8'))(window);
 const SLUGS = { rota304: 'rota304', barbermanager: 'barbermanager', fantasy: 'fantasy', helly: 'helly', marta: 'marta', seudente: 'corte-navalha' };
-const CORES = { rota304: ['#2A1608', '#8A4A12'], barbermanager: ['#17123A', '#4A3AA8'], fantasy: ['#0D1730', '#B4561C'], helly: ['#14110A', '#7A5C1E'], marta: ['#4A1826', '#A8505E'], seudente: ['#1C090D', '#8E1B30'] };
+const CORES = { rota304: ['#2A1608', '#8A4A12'], barbermanager: ['#17123A', '#4A3AA8'], fantasy: ['#0D1730', '#B4561C'], helly: ['#14110A', '#7A5C1E'], marta: ['#7A3B48', '#E0A98A'], seudente: ['#1B2D52', '#B51F33'] };
 // Os arquivos do repositório são entregues neste endereço falso: uma página sem endereço não pode ler file://
 const ORIGEM = 'http://og.local/';
 const url = (f) => ORIGEM + f;
