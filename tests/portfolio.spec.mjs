@@ -309,7 +309,8 @@ test('the portfolio is about a job: no freelance section, no start-a-project ban
   await expect(page.locator('main')).not.toContainText(/Vamos criar algo juntos|sob encomenda/);
   await expect(page.locator('#contact-service option')).toHaveText(['Selecione o assunto', 'Vaga de estágio ou oportunidade', 'Outro assunto']);
   await expect(page.locator('#desktop-nav [data-nav]')).toHaveText(['Início', 'Projetos', 'Sobre', 'Stack', 'GitHub', 'Contato']);
-  await expect(page.locator('[data-t="about.freelas"]')).toHaveText('Freelas');
+  // O antigo contador "08" somava os serviços oferecidos, não trabalhos feitos: só o de projetos fica.
+  await expect(page.locator('.fact-grid span')).toHaveText(['Projetos']);
   await page.locator('#focus-tabs [data-focus="dev"]').click();
   await expect(page.locator('#mobile-menu .nav-index')).toHaveText(['01', '02', '03', '04', '05', '06']);
   await expect(page.locator('#contact [data-section-number]')).toHaveText('05');
@@ -317,7 +318,7 @@ test('the portfolio is about a job: no freelance section, no start-a-project ban
   await page.locator('#language-toggle').click();
   await expect(page.locator('main')).not.toContainText(/Let’s build something|Custom projects/);
   await expect(page.locator('#contact-service option')).toHaveText(['Select a subject', 'Internship or job opportunity', 'Something else']);
-  await expect(page.locator('[data-t="about.freelas"]')).toHaveText('Freelance');
+  await expect(page.locator('.fact-grid span')).toHaveText(['Projects']);
   await expect(page.locator('#print-cv')).not.toContainText(/freelance|visual identity/i);
   await expect(page.locator('#print-cv')).not.toContainText(/Sistema completo|Site publicado|Demo interativa|garçom|barbearia premium|consultório/);
   await expect(page.locator('[data-cv-project="rota304"] [data-cv-project-summary]')).toContainText('A table and order system');
