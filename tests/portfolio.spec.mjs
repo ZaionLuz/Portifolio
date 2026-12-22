@@ -185,7 +185,7 @@ test('theme and language persist through reload and keep the nested base path', 
   const next = await page.locator('html').getAttribute('data-theme');
   await page.locator('#language-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect.poll(() => new URL(page.url()).searchParams.get('lang')).toBe('en');
+  await expect.poll(() => new URL(page.url()).search).toBe('');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveClass(/app-ready/);
   await expect(page.locator('html')).toHaveAttribute('data-theme', next);
@@ -225,7 +225,8 @@ test('mobile menu has Escape dismissal, restored focus and working navigation', 
   await page.locator('#menu-open').click();
   await page.locator('#mobile-menu [data-nav][href="#projects"]').click();
   await expect(page.locator('#mobile-menu')).not.toBeVisible();
-  await expect.poll(() => new URL(page.url()).hash).toBe('#projects');
+  await expect(page.locator('#projects')).toBeInViewport();
+  expect(new URL(page.url()).hash).toBe('');
   await noOverflow(page);
 });
 test('circular portrait reveals tools by keyboard with reduced motion', async ({ page }) => {
@@ -246,7 +247,8 @@ test('project card opens its own page and the page links back', async ({ page })
   await expect(page.locator('.status-badge')).toHaveText('Site publicado');
   await expect(page.locator('.project-stage img')).toHaveAttribute('src', /marta-andrade-site\.webp$/);
   await page.locator('.project-back').click();
-  await expect(page).toHaveURL(/#projects$/);
+  await expect(page).toHaveURL(/\/Portifolio\/$/);
+  await expect(page.locator('#projects')).toBeInViewport();
 });
 test('command palette supports shortcuts, selection and ignores slash in an editor', async ({ page }) => {
   await ready(page);
@@ -279,8 +281,8 @@ test('service call to action selects the actual service before contact', async (
   await ready(page);
   await page.locator('[data-service-select="brand"]').first().click();
   await expect(page.locator('#contact-service')).toHaveValue('brand');
-  await expect.poll(() => new URL(page.url()).hash).toBe('#contact');
   await expect(page.locator('#contact-name')).toBeFocused();
+  expect(new URL(page.url()).hash).toBe('');
 });
 test('invalid form does not navigate; valid form creates one intercepted WhatsApp draft', async ({ page }) => {
   const urls = [];
@@ -448,7 +450,8 @@ test('English destination button translates the page and returns to Portuguese',
   await expect(button).toHaveAccessibleName(/portuguese/i);
   await expect(page.locator('#contact-form label[for="contact-name"]')).toHaveText('Your name');
   await expect(page.locator('#contact-form button[type="submit"]')).toContainText(/WhatsApp/i);
-  await expect.poll(() => new URL(page.url()).searchParams.get('lang')).toBe('en');
+  expect(new URL(page.url()).search).toBe('');
+  expect(await page.evaluate(() => localStorage.getItem('zaion.lang'))).toBe('en');
   await page.locator('#command-open').click();
   await expect(page.locator('#command-dialog')).toContainText(/where|search|navigate/i);
   await page.keyboard.press('Escape');
@@ -456,7 +459,22 @@ test('English destination button translates the page and returns to Portuguese',
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(label).toHaveText('EN');
   await expect(page.locator('#contact-form label[for="contact-name"]')).toHaveText('Seu nome');
-  await expect.poll(() => new URL(page.url()).searchParams.get('lang')).toBe('pt');
+  expect(await page.evaluate(() => localStorage.getItem('zaion.lang'))).toBe('pt');
+  expect(new URL(page.url()).search).toBe('');
+});
+test('the address stays clean: links with ?lang, ?focus or #section work and then leave the bar', async ({ page }) => {
+  await page.goto(BASE + '?lang=en&focus=dev#projects', { waitUntil: 'load' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#projects')).toBeInViewport();
+  await expect.poll(() => new URL(page.url()).search + new URL(page.url()).hash).toBe('');
+  await page.reload({ waitUntil: 'load' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  for (const link of ['#recrutador', '?recrutador']) {
+    await page.goto('about:blank');
+    await page.goto(BASE + link, { waitUntil: 'load' });
+    await expect(page.locator('dialog.fx-rec')).toBeVisible();
+    expect(new URL(page.url()).search + new URL(page.url()).hash).toBe('');
+  }
 });
 test('brand is only Z, profile button points to the account and footer omits portfolio source', async ({ page }) => {
   await ready(page);

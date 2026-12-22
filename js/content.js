@@ -792,7 +792,7 @@
       },
       "links": {
         "site": "https://consultorio-odontologico-marta-andrade.pages.dev/",
-        "repo": "https://github.com/ZaionLuz/-PROJETO-LANDING-PAGE-PREMIUM-"
+        "repo": "https://github.com/ZaionLuz/landing-marta-andrade"
       },
       "tech": [
         {

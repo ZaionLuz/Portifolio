@@ -43,12 +43,20 @@
   function read(key) { try { return global.localStorage.getItem(key); } catch (_) { return null; } }
   function save(key, value) { try { global.localStorage.setItem(key, value); } catch (_) { /* Preferences are optional. */ } }
   function setText(element, text) { if (element) element.textContent = String(text == null ? "" : text); }
+  // O endereço fica limpo (…/Portifolio/): idioma e foco ficam salvos no navegador.
+  // Links com ?lang=, ?focus= ou #seção continuam valendo para quem chega por eles.
   function updateURL() {
     try {
       var url = new global.URL(global.location.href);
-      url.searchParams.set("lang", state.lang);
-      url.searchParams.set("focus", state.focus);
+      url.searchParams.delete("lang");
+      url.searchParams.delete("focus");
       global.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (_) { /* Local previews with limited history still work. */ }
+  }
+  function dropSectionHash() {
+    try {
+      var url = new global.URL(global.location.href), id = url.hash.slice(1);
+      if (id && doc.getElementById(id)) global.history.replaceState(null, "", url.pathname + url.search);
     } catch (_) { /* Local previews with limited history still work. */ }
   }
   function translate(root) {
@@ -290,7 +298,7 @@
   function navigateTo(id) {
     var section = doc.getElementById(id); if (!section) return;
     if (state.dialog) closeDialog(state.dialog, false);
-    try { if (global.location.hash !== "#" + id) global.history.pushState(null, "", "#" + id); } catch (_) {}
+    dropSectionHash();
     section.scrollIntoView({ behavior: state.reduced ? "auto" : "smooth", block: "start" });
     var heading = $("h1,h2", section);
     if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
@@ -543,6 +551,9 @@
     var params;try { params=new global.URLSearchParams(global.location.search); } catch (_) { params={get:function(){return null;}}; }
     state.lang=resolvePreference(params.get("lang"),read(keys.lang),["pt","en"],data.site.defaultLanguage);
     state.focus=resolvePreference(params.get("focus"),read(keys.focus),["all","dev","design"],"all");
+    // quem chega por ?lang= ou ?focus= mantém a escolha depois que o endereço é limpo
+    if(params.get("lang")===state.lang)save(keys.lang,state.lang);
+    if(params.get("focus")===state.focus)save(keys.focus,state.focus);
     reduceMedia=typeof global.matchMedia==="function" ? global.matchMedia("(prefers-reduced-motion: reduce)") : null;
     themeMedia=typeof global.matchMedia==="function" ? global.matchMedia("(prefers-color-scheme: light)") : null;
     state.paused=read(keys.motion)==="reduce"; state.osReduced=!!(reduceMedia&&reduceMedia.matches); state.reduced=state.paused||state.osReduced;
@@ -573,7 +584,10 @@
     if(dashboard&&global.ZaionGitHub) { try { global.ZaionGitHub.init({root:dashboard,lang:state.lang});state.dashboardReady=true; } catch (_) { /* Static repository links remain usable. */ } }
     doc.documentElement.classList.add("app-ready");doc.documentElement.setAttribute("data-motion",state.reduced?"reduce":"full");
     setText($("#year"),new Date().getFullYear());updateURL();onScroll();raf(updatePill);
-    if(global.location.hash) {var section=doc.getElementById(global.location.hash.slice(1));if(section)raf(function(){section.scrollIntoView({behavior:"auto"});});}
+    var entry=doc.getElementById(global.location.hash.slice(1));
+    if(entry)raf(function(){entry.scrollIntoView({behavior:"auto"});});
+    // o #seção só sai depois do carregamento, quando a rolagem até ele já aconteceu
+    if(doc.readyState==="complete")raf(dropSectionHash);else global.addEventListener("load",function(){raf(dropSectionHash);},{once:true});
   }
   global.ZaionApp=Object.freeze({setLanguage:setLanguage,setFocus:setFocus,setProjectFilter:setProjectFilter,openProject:openProject,openCommands:openCommands,closeDialog:closeDialog,toggleTheme:toggleTheme,toggleMotion:toggleMotion,copyEmail:copyEmail,downloadCV:downloadCV,getState:function(){return {lang:state.lang,theme:state.theme,focus:state.focus,filter:state.filter,reduced:state.reduced,active:state.active};}});
   if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",init,{once:true});else init();

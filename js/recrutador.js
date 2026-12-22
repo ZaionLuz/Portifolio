@@ -41,8 +41,6 @@
     }
     var other = document.querySelector("dialog[open]"); if (other && other !== dlg) other.close();
     render(); dlg.showModal(); dlg.querySelector(".fx-rec-close").focus();
-    try { history.replaceState(null, "", "#recrutador"); } catch (e) {}
-    dlg.addEventListener("close", function once() { dlg.removeEventListener("close", once); if (location.hash === "#recrutador") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
   }
   window.__fxRecruiter = open;
   var anchor = document.getElementById("command-open");
@@ -53,5 +51,12 @@
     new MutationObserver(lab).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     b.addEventListener("click", open); anchor.parentNode.insertBefore(b, anchor);
   }
-  if (/^#(recrutador|recruiter)$/.test(location.hash) || /[?&](recrutador|recruiter)\b/.test(location.search)) setTimeout(open, 400);
+  if (/^#(recrutador|recruiter)$/.test(location.hash) || /[?&](recrutador|recruiter)\b/.test(location.search)) {
+    // o link direto (#recrutador) abre o resumo e depois sai do endereço
+    try {
+      var u = new URL(location.href); u.searchParams.delete("recrutador"); u.searchParams.delete("recruiter");
+      history.replaceState(null, "", u.pathname + u.search + (/^#(recrutador|recruiter)$/.test(u.hash) ? "" : u.hash));
+    } catch (e) {}
+    setTimeout(open, 400);
+  }
 })();
