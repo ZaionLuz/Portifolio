@@ -144,7 +144,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
  transition-property:transform,opacity,translate,width,height,clip-path!important;
  transition-delay:0s!important
 }
-html[data-theme="light"] #about,html[data-theme="light"] #stack,html[data-theme="light"] #services{background:var(--section-alt);box-shadow:0 0 0 100vmax var(--section-alt);clip-path:inset(0 -100vmax)}
+html[data-theme="light"] #about,html[data-theme="light"] #stack{background:var(--section-alt);box-shadow:0 0 0 100vmax var(--section-alt);clip-path:inset(0 -100vmax)}
 .fx-progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:1000;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--fx-progress,0));background:var(--brand-gradient);box-shadow:0 0 12px rgba(var(--accent-rgb),.55)}
 .button{position:relative;overflow:hidden;isolation:isolate}
 .fx-ready .button-primary,.fx-ready .button-secondary{transform:translate3d(var(--fx-mx,0),var(--fx-my,0),0);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s,border-color .25s,color .25s}

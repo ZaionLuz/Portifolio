@@ -23,6 +23,5 @@ body>*:not(#print-cv){display:none!important}
 a[href]:after{content:none!important}
 .fx-progress,.fx-top{display:none!important}
 .fx-marquee{display:none!important}
-.fx-cta{display:none}
 .fx-dock{display:none}
 }

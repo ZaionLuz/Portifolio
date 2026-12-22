@@ -1086,144 +1086,6 @@
       }
     }
   ],
-  "services": [
-    {
-      "id": "web",
-      "kind": "dev",
-      "icon": "code",
-      "title": {
-        "pt": "Sites e landing pages",
-        "en": "Websites and landing pages"
-      },
-      "summary": {
-        "pt": "Páginas claras e responsivas para apresentar seus serviços e facilitar o contato.",
-        "en": "Clear, responsive pages that present your services and make it easy to get in touch."
-      },
-      "request": {
-        "pt": "Site ou landing page",
-        "en": "Website or landing page"
-      }
-    },
-    {
-      "id": "brand",
-      "kind": "design",
-      "icon": "sparkles",
-      "title": {
-        "pt": "Logos e identidade visual",
-        "en": "Logos and visual identity"
-      },
-      "summary": {
-        "pt": "Uma marca com personalidade, feita para conversar com o seu negócio.",
-        "en": "A distinctive brand identity designed around your business."
-      },
-      "request": {
-        "pt": "Logo ou identidade visual",
-        "en": "Logo or visual identity"
-      }
-    },
-    {
-      "id": "spreadsheets",
-      "kind": "dev",
-      "icon": "table",
-      "title": {
-        "pt": "Planilhas no Excel",
-        "en": "Excel spreadsheets"
-      },
-      "summary": {
-        "pt": "Planilhas personalizadas para organizar informações e simplificar tarefas.",
-        "en": "Custom spreadsheets to organize information and simplify everyday tasks."
-      },
-      "request": {
-        "pt": "Planilha ou automação",
-        "en": "Spreadsheet or automation"
-      }
-    },
-    {
-      "id": "documents",
-      "kind": "design",
-      "icon": "file",
-      "title": {
-        "pt": "Currículos e documentos",
-        "en": "Résumés and documents"
-      },
-      "summary": {
-        "pt": "Materiais profissionais com conteúdo bem organizado e apresentação cuidadosa.",
-        "en": "Professional documents with well-organized content and a considered presentation."
-      },
-      "request": {
-        "pt": "Currículo ou documento",
-        "en": "Résumé or document"
-      }
-    },
-    {
-      "id": "design",
-      "kind": "design",
-      "icon": "pen",
-      "title": {
-        "pt": "Artes digitais e design",
-        "en": "Digital artwork and design"
-      },
-      "summary": {
-        "pt": "Peças visuais que comunicam sua ideia com clareza e consistência.",
-        "en": "Visual pieces that communicate your idea clearly and consistently."
-      },
-      "request": {
-        "pt": "Artes digitais e design",
-        "en": "Digital artwork and design"
-      }
-    },
-    {
-      "id": "catalogs",
-      "kind": "design",
-      "icon": "layout",
-      "title": {
-        "pt": "Catálogos e cardápios",
-        "en": "Catalogs and menus"
-      },
-      "summary": {
-        "pt": "Apresentações práticas para produtos, serviços e estabelecimentos.",
-        "en": "Practical presentations for products, services and businesses."
-      },
-      "request": {
-        "pt": "Catálogo ou cardápio digital",
-        "en": "Digital catalog or menu"
-      }
-    },
-    {
-      "id": "translation",
-      "kind": "general",
-      "icon": "language",
-      "title": {
-        "pt": "Tradução inglês / português",
-        "en": "English / Portuguese translation"
-      },
-      "summary": {
-        "pt": "Tradução e revisão de materiais com atenção ao contexto e à clareza.",
-        "en": "Translation and revision with attention to context and clarity."
-      },
-      "request": {
-        "pt": "Tradução inglês/português",
-        "en": "English / Portuguese translation"
-      }
-    },
-    {
-      "id": "systems",
-      "kind": "dev",
-      "icon": "terminal",
-      "title": {
-        "pt": "Sistemas e soluções personalizadas",
-        "en": "Custom systems and solutions"
-      },
-      "summary": {
-        "pt": "Vamos entender sua necessidade e pensar em uma solução digital sob medida.",
-        "en": "Let us understand your needs and work out a tailored digital solution."
-      },
-      "request": {
-        "pt": "Sistema ou solução personalizada",
-        "en": "Custom system or solution"
-      }
-    }
-  ],
   "copy": {
     "pt": {
       "nav.home": "Início",
@@ -1231,7 +1093,6 @@
       "nav.projects": "Projetos",
       "nav.stack": "Stack",
       "nav.github": "GitHub",
-      "nav.services": "Freelas",
       "nav.contact": "Contato",
       "nav.aria": "Navegação principal",
       "nav.openMenu": "Abrir menu",
@@ -1283,6 +1144,7 @@
       "about.roleLabel": "Atuação",
       "about.role": "Estudante e desenvolvedor",
       "about.cta": "Vamos conversar sobre uma vaga",
+      "about.freelas": "Freelas",
       "about.nowLabel": "Em construção",
       "about.now": "Em constante aprendizado e evolução.",
       "process.label": "COMO EU DESENVOLVO",
@@ -1353,12 +1215,6 @@
       "github.open": "Abrir GitHub",
       "github.openRepo": "Abrir repositório",
       "github.updatedAt": "Atualizado em",
-      "services.label": "TAMBÉM FAÇO FREELAS",
-      "services.title": "Projetos sob encomenda.",
-      "services.more": "Também faço",
-      "services.description": "Além de buscar estágio, faço sites, logos e outros materiais para pequenos negócios.",
-      "services.request": "Conversar sobre este serviço",
-      "services.all": "Conhecer os serviços",
       "contact.label": "CONTATO",
       "contact.title": "Vamos conversar?",
       "contact.description": "Procuro estágio em desenvolvimento. Se você tem uma vaga ou quer falar sobre os meus projetos, mande uma mensagem.",
@@ -1369,7 +1225,6 @@
       "contact.emailCopied": "E-mail copiado.",
       "contact.copyUnavailable": "Copie o endereço de e-mail abaixo.",
       "contact.location": "Brasil · Disponível para trabalho remoto",
-      "contact.direct": "Atendimento direto",
       "contact.formTitle": "Envie uma mensagem",
       "form.name.label": "Seu nome",
       "form.name.placeholder": "Como posso te chamar?",
@@ -1378,13 +1233,13 @@
       "form.service.other": "Outro assunto",
       "form.service.internship": "Vaga de estágio ou oportunidade",
       "form.message.label": "Escreva sua mensagem",
-      "form.message.placeholder": "Conte sobre a vaga ou o projeto.",
+      "form.message.placeholder": "Conte sobre a vaga.",
       "form.submit": "Preparar mensagem no WhatsApp",
       "form.privacy": "O formulário prepara uma mensagem para o WhatsApp. Nenhuma mensagem é enviada ou armazenada neste site.",
       "form.hint": "Você revisa e conclui o envio no WhatsApp.",
       "form.error.name": "Informe seu nome.",
       "form.error.service": "Escolha o assunto.",
-      "form.error.message": "Descreva sua ideia antes de continuar.",
+      "form.error.message": "Escreva uma mensagem com pelo menos 10 caracteres.",
       "form.error.required": "Confira os campos destacados.",
       "form.error.open": "Se o WhatsApp não abrir, use o link para continuar.",
       "form.ready": "Sua mensagem está pronta. Conclua o envio no WhatsApp.",
@@ -1476,7 +1331,6 @@
       "nav.projects": "Projects",
       "nav.stack": "Stack",
       "nav.github": "GitHub",
-      "nav.services": "Freelance",
       "nav.contact": "Contact",
       "nav.aria": "Main navigation",
       "nav.openMenu": "Open menu",
@@ -1528,6 +1382,7 @@
       "about.roleLabel": "Role",
       "about.role": "Student and developer",
       "about.cta": "Let us talk about an opening",
+      "about.freelas": "Freelance",
       "about.nowLabel": "In progress",
       "about.now": "Always learning and evolving.",
       "process.label": "HOW I BUILD",
@@ -1598,12 +1453,6 @@
       "github.open": "Open GitHub",
       "github.openRepo": "Open repository",
       "github.updatedAt": "Updated",
-      "services.label": "ALSO DOING FREELANCE",
-      "services.title": "Custom projects.",
-      "services.more": "Also available",
-      "services.description": "Besides looking for an internship, I build websites, logos and other materials for small businesses.",
-      "services.request": "Talk about this service",
-      "services.all": "Explore services",
       "contact.label": "CONTACT",
       "contact.title": "Let’s talk?",
       "contact.description": "I am looking for a development internship. If you have an opening or want to talk about my projects, send me a message.",
@@ -1614,7 +1463,6 @@
       "contact.emailCopied": "Email copied.",
       "contact.copyUnavailable": "Copy the email address below.",
       "contact.location": "Brazil · Open to remote work",
-      "contact.direct": "Direct contact",
       "contact.formTitle": "Send a message",
       "form.name.label": "Your name",
       "form.name.placeholder": "What should I call you?",
@@ -1623,13 +1471,13 @@
       "form.service.other": "Something else",
       "form.service.internship": "Internship or job opportunity",
       "form.message.label": "Write your message",
-      "form.message.placeholder": "Tell me about the role or the project.",
+      "form.message.placeholder": "Tell me about the role.",
       "form.submit": "Prepare a WhatsApp message",
       "form.privacy": "This form prepares a WhatsApp message. No message is sent or stored on this website.",
       "form.hint": "You review and complete the sending in WhatsApp.",
       "form.error.name": "Please enter your name.",
       "form.error.service": "Please choose a subject.",
-      "form.error.message": "Please describe your idea before continuing.",
+      "form.error.message": "Please write a message with at least 10 characters.",
       "form.error.required": "Check the highlighted fields.",
       "form.error.open": "If WhatsApp does not open, use the link to continue.",
       "form.ready": "Your message is ready. Complete the sending in WhatsApp.",

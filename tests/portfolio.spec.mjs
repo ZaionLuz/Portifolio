@@ -152,7 +152,6 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await ready(page);
     await expect(page.locator('[data-project-card]')).toHaveCount(6);
-    await expect(page.locator('[data-service-card]')).toHaveCount(8);
     await expect(page.locator('#header-github')).toBeVisible();
     await expect(page.locator('#language-toggle')).toBeVisible();
     await expect(page.locator('#theme-toggle')).toBeVisible();
@@ -207,7 +206,7 @@ test('focus selection changes actual section and project reading order', async (
   await expect.poll(() => page.locator('#project-grid [data-project-card]').first().getAttribute('data-kind')).toBe('web');
   await page.locator('#focus-tabs [data-focus="design"]').click();
   await expect.poll(firstSection).toBe('projects');
-  await expect(page.locator('#page-sections > section').nth(1)).toHaveAttribute('id', 'services');
+  await expect(page.locator('#page-sections > section').nth(1)).toHaveAttribute('id', 'about');
   await expect.poll(() => page.locator('#project-grid [data-project-card]').first().getAttribute('data-kind')).toBe('design');
   await page.locator('#focus-tabs [data-focus="all"]').click();
   await expect.poll(secondSection).toBe('about');
@@ -277,12 +276,20 @@ test('command palette supports shortcuts, selection and ignores slash in an edit
   await expect(page.locator('#command-dialog')).not.toBeVisible();
   await expect(editor).toHaveValue('SELECT name FROM repos/');
 });
-test('service call to action selects the actual service before contact', async ({ page }) => {
+test('the portfolio is about a job: no freelance section, no start-a-project banner, job subjects only', async ({ page }) => {
   await ready(page);
-  await page.locator('[data-service-select="brand"]').first().click();
-  await expect(page.locator('#contact-service')).toHaveValue('brand');
-  await expect(page.locator('#contact-name')).toBeFocused();
-  expect(new URL(page.url()).hash).toBe('');
+  await expect(page.locator('#services, [data-service-card], [data-service-select], .fx-cta, a[href="#services"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/Vamos criar algo juntos|sob encomenda/);
+  await expect(page.locator('#contact-service option')).toHaveText(['Selecione o assunto', 'Vaga de estágio ou oportunidade', 'Outro assunto']);
+  await expect(page.locator('#desktop-nav [data-nav]')).toHaveText(['Início', 'Projetos', 'Sobre', 'Stack', 'GitHub', 'Contato']);
+  await expect(page.locator('[data-t="about.freelas"]')).toHaveText('Freelas');
+  await page.locator('#focus-tabs [data-focus="dev"]').click();
+  await expect(page.locator('#mobile-menu .nav-index')).toHaveText(['01', '02', '03', '04', '05', '06']);
+  await expect(page.locator('#contact [data-section-number]')).toHaveText('05');
+  await page.locator('#language-toggle').click();
+  await expect(page.locator('main')).not.toContainText(/Let’s build something|Custom projects/);
+  await expect(page.locator('#contact-service option')).toHaveText(['Select a subject', 'Internship or job opportunity', 'Something else']);
+  await expect(page.locator('[data-t="about.freelas"]')).toHaveText('Freelance');
 });
 test('invalid form does not navigate; valid form creates one intercepted WhatsApp draft', async ({ page }) => {
   const urls = [];
@@ -295,7 +302,7 @@ test('invalid form does not navigate; valid form creates one intercepted WhatsAp
   await page.waitForTimeout(250);
   expect(urls).toHaveLength(0);
   await page.locator('#contact-name').fill('Teste de interface');
-  await page.locator('#contact-service').selectOption('web');
+  await page.locator('#contact-service').selectOption('internship');
   await page.locator('#contact-message').fill('Quero organizar uma página de teste, sem envio real.');
   await page.locator('#contact-form button[type="submit"]').click();
   await expect.poll(() => urls.length).toBe(1);
@@ -305,6 +312,7 @@ test('invalid form does not navigate; valid form creates one intercepted WhatsAp
   expect(u.pathname).toBe('/5588997173005');
   expect(u.searchParams.get('text')).toContain('Teste de interface');
   expect(u.searchParams.get('text')).toContain('sem envio real');
+  expect(u.searchParams.get('text')).toContain('Assunto: Vaga de estágio ou oportunidade');
 });
 test('GitHub queries filter real-shaped metadata, reject unsafe input and cache honestly', async ({ page }) => {
   const observed = await installGitHub(page);
@@ -345,13 +353,13 @@ test('a genuinely empty GitHub account is shown as empty, with no invented proje
   await expect(page.locator('.gh-table .gh-empty')).toBeVisible();
   await expect(page.locator('.gh-chart .gh-empty')).toBeVisible();
 });
-test('no-JavaScript HTML remains readable and keeps projects, services and contact links', async ({ browser }) => {
+test('no-JavaScript HTML remains readable and keeps projects and contact links', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto(BASE);
   await expect(page.locator('#home h1')).toBeVisible();
   await expect(page.locator('[data-project-card]')).toHaveCount(6);
-  await expect(page.locator('[data-service-card]')).toHaveCount(8);
+  await expect(page.locator('#services, [data-service-card]')).toHaveCount(0);
   await expect(page.locator('a[href*="wa.me/5588997173005"]:visible').first()).toBeVisible();
   await expect(page.locator('#intro')).not.toBeVisible();
   await expect(page.locator('[data-project-open="helly"]')).toHaveAttribute('href', 'projetos/helly/');

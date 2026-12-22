@@ -19,7 +19,7 @@
     var service = String(values.service || "");
     var message = String(values.message || "").trim();
     if (name.length < 2 || name.length > 80) return { valid: false, field: "name", key: "form.error.name" };
-    if (service !== "other" && service !== "internship" && !data.services.some(function (s) { return s.id === service; })) return { valid: false, field: "service", key: "form.error.service" };
+    if (service !== "other" && service !== "internship") return { valid: false, field: "service", key: "form.error.service" };
     if (message.length < 10 || message.length > 900) return { valid: false, field: "message", key: "form.error.message" };
     return { valid: true, name: name, service: service, message: message };
   }
@@ -27,8 +27,7 @@
     var checked = validForm(values);
     if (!checked.valid) throw new Error(checked.key);
     var dictionary = data.copy[lang === "en" ? "en" : "pt"];
-    var service = data.services.find(function (s) { return s.id === checked.service; });
-    var vars = { name: checked.name, service: service ? service.request[lang === "en" ? "en" : "pt"] : dictionary[checked.service === "internship" ? "form.service.internship" : "form.service.other"], message: checked.message };
+    var vars = { name: checked.name, service: dictionary[checked.service === "internship" ? "form.service.internship" : "form.service.other"], message: checked.message };
     var text = dictionary["form.whatsapp.template"].replace(/\{(name|service|message)\}/g, function (_, key) { return vars[key]; });
     if (!/^\d{10,15}$/.test(data.site.phone)) throw new Error("Invalid contact configuration.");
     return "https://wa.me/" + data.site.phone + "?text=" + encodeURIComponent(text);
@@ -283,7 +282,7 @@
   }
   function chooseActiveSection() {
     var section = $("#home"), target = global.innerHeight * 0.27;
-    $$("main section[id]").filter(function (node) { return ["home","about","projects","stack","github","services","contact"].indexOf(node.id) >= 0; }).forEach(function (node) { if (node.getBoundingClientRect().top <= target) section = node; });
+    $$("main section[id]").filter(function (node) { return ["home","about","projects","stack","github","contact"].indexOf(node.id) >= 0; }).forEach(function (node) { if (node.getBoundingClientRect().top <= target) section = node; });
     if (global.innerHeight + global.scrollY >= doc.documentElement.scrollHeight - 6) section = $("#contact") || section;
     if (section && section.id !== state.active) setActive(section.id);
   }
@@ -307,11 +306,11 @@
   function reorderNavigation(order) {
     var groups = new Map();
     $$("[data-nav]").forEach(function (a) { var item = a.closest("li") || a; var parent = item.parentElement; if (!parent) return; if (!groups.has(parent)) groups.set(parent, []); groups.get(parent).push({ item: item, id: a.getAttribute("href").slice(1) }); });
-    groups.forEach(function (entries, parent) { entries.sort(function (a,b) { return order.indexOf(a.id) - order.indexOf(b.id); }).forEach(function (row) { parent.appendChild(row.item); }); });
+    groups.forEach(function (entries, parent) { entries.sort(function (a,b) { return order.indexOf(a.id) - order.indexOf(b.id); }).forEach(function (row, index) { parent.appendChild(row.item); setText($(".nav-index", row.item), String(index + 1).padStart(2, "0")); }); });
   }
   function setFocus(focus, persist) {
     state.focus = choose(focus, ["all", "dev", "design"], "all");
-    var orders = { all: ["projects","about","stack","github","services","contact"], dev: ["projects","github","stack","about","services","contact"], design: ["projects","services","about","stack","github","contact"] };
+    var orders = { all: ["projects","about","stack","github","contact"], dev: ["projects","github","stack","about","contact"], design: ["projects","about","stack","github","contact"] };
     var wrapper = $("#page-sections"), order = orders[state.focus];
     if (wrapper) order.forEach(function (id, index) { var section = doc.getElementById(id); if (section && section.parentElement === wrapper) { wrapper.appendChild(section); $$("[data-section-number]", section).forEach(function (span) { setText(span, String(index + 1).padStart(2, "0")); }); } });
     reorderNavigation(["home"].concat(order));
@@ -347,9 +346,8 @@
       var image = $("img",card); if (image) image.alt = p.imageAlt[state.lang];
       $$("[data-project-open]", card).forEach(function (a) { a.setAttribute("aria-label", t("projects.open") + ": " + p.title); a.setAttribute("href", projectURL(p.id)); });
     });
-    $$("[data-service-card]").forEach(function (card) { var service = data.services.find(function (s) { return s.id === card.getAttribute("data-service-card"); }); if (!service) return; setText($("[data-service-title]", card), service.title[state.lang]); setText($("[data-service-summary]", card), service.summary[state.lang]); });
     var select = $("#contact-service");
-    if (select) Array.from(select.options).forEach(function (option) { var s = data.services.find(function (item) { return item.id === option.value; }); if (s) option.textContent = s.request[state.lang]; else option.textContent = t(option.value === "other" ? "form.service.other" : option.value === "internship" ? "form.service.internship" : "form.service.placeholder"); });
+    if (select) Array.from(select.options).forEach(function (option) { option.textContent = t(option.value === "other" ? "form.service.other" : option.value === "internship" ? "form.service.internship" : "form.service.placeholder"); });
   }
 
   var projectSlugs = { rota304: "rota304", barbermanager: "barbermanager", fantasy: "fantasy", helly: "helly", marta: "marta", seudente: "corte-navalha" };
@@ -362,14 +360,6 @@
   }
   function projectURL(id) { return projectSlugs[id] ? "projetos/" + projectSlugs[id] + "/" + (state.lang === "en" ? "en/" : "") : null; }
   function openProject(id) { var url = projectURL(id); if (url) global.location.assign(url); }
-  function selectService(id, fromProject) {
-    var service = data.services.find(function (s) { return s.id === id; }); if (!service) return;
-    var select = $("#contact-service"); if (select) { select.value = service.id; select.setCustomValidity(""); select.removeAttribute("aria-invalid"); }
-    var message = $("#contact-message");
-    if (fromProject && message && !message.value.trim()) message.value = L("Gostaria de conversar sobre um projeto parecido com ", "I would like to discuss a project similar to ") + fromProject + ".";
-    if (state.dialog) closeDialog(state.dialog, false);
-    navigateTo("contact"); var name = $("#contact-name"); if (name) name.focus({ preventScroll: true }); updateMessageCounter();
-  }
   async function copyEmail() {
     var ok = false;
     try { if (global.navigator.clipboard && global.isSecureContext) { await global.navigator.clipboard.writeText(data.site.email); ok = true; } } catch (_) {}
@@ -385,7 +375,7 @@
   function cvURL() { return state.lang === "en" ? "assets/resume-zaion-araujo.pdf" : "assets/curriculo-zaion-araujo.pdf"; }
   function downloadCV() { if (state.dialog) closeDialog(state.dialog, false); var link = doc.createElement("a"); link.href = cvURL(); link.download = ""; doc.body.appendChild(link); link.click(); link.remove(); }
   function commands() {
-    var list = ["home","about","projects","stack","github","services","contact"].map(function (id) { return { id: "nav-" + id, title: t("nav." + id), group: t("palette.navigation"), keywords: id + " navegar section", run: function () { navigateTo(id); } }; });
+    var list = ["home","about","projects","stack","github","contact"].map(function (id) { return { id: "nav-" + id, title: t("nav." + id), group: t("palette.navigation"), keywords: id + " navegar section", run: function () { navigateTo(id); } }; });
     list.push({ id: "recruiter", title: L("Resumo em 30 segundos (modo recrutador)", "30-second summary (recruiter mode)"), group: t("palette.actions"), keywords: "recrutador recruiter resumo summary cv vaga job", run: function () { if (global.__fxRecruiter) global.__fxRecruiter(); } });
     data.projects.forEach(function (p) { if (p.links && p.links.site) list.push({ id: "live-" + p.id, title: L("Abrir ao vivo: ", "Open live: ") + p.title, group: L("Demos ao vivo", "Live demos"), keywords: "demo ao vivo live site " + p.id, run: function () { if (global.__fxDemo && global.__fxDemo(p.id)) return; global.open(p.links.site, "_blank", "noopener,noreferrer"); } }); });
     data.projects.forEach(function (p) { list.push({ id: "project-" + p.id, title: p.title, group: t("palette.projects"), keywords: p.kind + " projeto marca site " + p.tags[state.lang].join(" "), run: function (origin) { openProject(p.id, origin); } }); });
@@ -520,7 +510,6 @@
     if ((button=target.closest("[data-command-index]"))) { event.preventDefault(); executeCommand(Number(button.getAttribute("data-command-index"))); return; }
     if ((button=target.closest("[data-focus]"))) { event.preventDefault(); setFocus(button.getAttribute("data-focus")); return; }
     if ((button=target.closest("[data-project-filter]"))) { event.preventDefault(); setProjectFilter(button.getAttribute("data-project-filter")); return; }
-    if ((button=target.closest("[data-service-select]"))) { event.preventDefault(); selectService(button.getAttribute("data-service-select")); return; }
     if (target.closest("[data-copy-email]")) { event.preventDefault(); copyEmail(); return; }
     if (target.closest("[data-flip]")) { event.preventDefault(); flipCard(); return; }
     if (target.closest("[data-motion-toggle]")) { event.preventDefault(); toggleMotion(); return; }
@@ -571,7 +560,7 @@
       heroObserver=new global.IntersectionObserver(function(entries){entries.forEach(function(entry){state.heroVisible=entry.isIntersecting;if(state.heroVisible)resetWords();else stopWords();});},{threshold:0.05});
       var hero=$("#home");if(hero)heroObserver.observe(hero);
       sectionObserver=new global.IntersectionObserver(chooseActiveSection,{rootMargin:"-20% 0px -55% 0px",threshold:0});
-      ["home","about","projects","stack","github","services","contact"].forEach(function(id){var node=doc.getElementById(id);if(node)sectionObserver.observe(node);});
+      ["home","about","projects","stack","github","contact"].forEach(function(id){var node=doc.getElementById(id);if(node)sectionObserver.observe(node);});
     }
     global.addEventListener("scroll",onScroll,{passive:true});
     global.addEventListener("resize",function(){onScroll();raf(updatePill);if(state.dialog&&state.dialog.id==="mobile-menu"&&global.innerWidth>960)closeDialog(state.dialog);},{passive:true});

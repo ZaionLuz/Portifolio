@@ -1,10 +1,9 @@
 /* Zaion portfolio: títulos: nome interativo, palavras, h2 e identidade 3D */
 (function () {
   "use strict";
-  var doc = document, root = doc.documentElement;
+  var doc = document;
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia && matchMedia("(pointer: fine)").matches;
-  var en = function () { return (root.lang || "").indexOf("en") === 0; };
 
   function init() {
     /* Primeiro projeto visível vira destaque; imagens revelam ao rolar */
@@ -63,19 +62,6 @@
         h1.addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; active = true; if (!raf) raf = requestAnimationFrame(apply); });
         h1.addEventListener("pointerleave", function () { active = false; if (!raf) raf = requestAnimationFrame(apply); });
       }
-    }
-
-    /* CTA final antes do rodapé */
-    var footer = doc.querySelector(".site-footer");
-    if (footer && !doc.querySelector(".fx-cta")) {
-      var cta = doc.createElement("section"); cta.className = "fx-cta section-shell";
-      var paint = function () {
-        cta.setAttribute("aria-label", en() ? "Start a project" : "Começar um projeto");
-        cta.innerHTML = "<small>" + (en() ? "Next step" : "Próximo passo") + '</small><a href="#contact">' +
-          (en() ? "Let’s build something" : "Vamos criar algo juntos") + ' <span class="fx-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
-      };
-      paint(); footer.parentNode.insertBefore(cta, footer);
-      new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["lang"] });
     }
   }
 

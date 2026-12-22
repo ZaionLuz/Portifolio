@@ -38,7 +38,7 @@
 .form-status a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
 .contact-nojs h3{font-size:21px;margin-bottom:15px}
 .contact-nojs p{font-size:13px;color:var(--muted);margin-bottom:22px}
-.site-footer{border-top:1px solid var(--line);padding-block:48px 25px}
+.site-footer{border-top:1px solid var(--line);padding-block:48px 84px}
 .footer-wordmark{letter-spacing:-.09em;display:inline-block}
 .site-footer>p{color:var(--muted);font-size:13px;margin-top:17px}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;border-top:1px solid var(--line);padding-top:22px;font:400 12px/1.7 var(--mono);color:var(--muted)}
@@ -80,7 +80,7 @@
 .form-submit .icon{width:14px;height:14px}
 .form-hint{font-size:12px;line-height:1.8}
 .form-privacy{font-size:12px}
-.site-footer{padding-block:37px 25px}
+.site-footer{padding-block:37px 84px}
 .footer-wordmark{font-size:64px}
 .site-footer>p{font-size:12px;margin-top:15px}
 .footer-bottom{font-size:12px;gap:10px 20px;margin-top:29px;padding-top:19px;line-height:1.8}
@@ -96,17 +96,9 @@
 .form-privacy{border-top:0;padding-top:0}
 html[data-theme="light"] #contact{background:var(--section-alt);box-shadow:0 0 0 100vmax var(--section-alt);clip-path:inset(0 -100vmax)}
 .footer-wordmark{font-size:clamp(80px,17vw,260px)!important;line-height:.85;background:var(--brand-gradient);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-sweep 8s ease-in-out infinite;padding-bottom:.06em}
-.fx-cta{display:block;padding:clamp(90px,14vw,190px) 0 clamp(70px,10vw,140px);text-align:left;border-top:1px solid var(--line)}
-.fx-cta small{display:block;font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
-.fx-cta a{display:inline;font-weight:700;font-size:clamp(46px,9vw,150px);line-height:.92;letter-spacing:-.07em;color:var(--heading);background:var(--brand-gradient) 0 100%/0 .08em no-repeat;transition:background-size .7s cubic-bezier(.16,1,.3,1),color .4s;padding-bottom:.08em}
-.fx-cta a:hover,.fx-cta a:focus-visible{background-size:100% .08em;color:var(--accent)}
-.fx-cta-arrow{display:inline-grid;place-items:center;width:.72em;height:.72em;margin-left:.12em;vertical-align:-.04em;border-radius:50%;border:.045em solid currentColor;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.fx-cta-arrow svg{width:46%;height:46%}
-.fx-cta a:hover .fx-cta-arrow{transform:rotate(-45deg)}
 @media (hover:none),(pointer:coarse){
 .footer-wordmark{animation:none}
 .contact-glow{filter:none}
-.fx-cta a{transition:none;background-size:0 0}
 }
 .fx-dock{position:fixed;left:22px;bottom:22px;z-index:900;display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 10px 30px -14px rgba(0,0,0,.45);opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .fx-dock.is-on{opacity:1;transform:none;pointer-events:auto}

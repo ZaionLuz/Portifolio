@@ -35,8 +35,8 @@
     onScroll();
 
     /* Revelação de títulos e listas em sequência */
-    var targets = doc.querySelectorAll(".content-section h2, .content-section .eyebrow, #services-grid, #project-filters, .hero-actions");
-    var staggers = ["services-grid", "project-filters"];
+    var targets = doc.querySelectorAll(".content-section h2, .content-section .eyebrow, #project-filters, .hero-actions");
+    var staggers = ["project-filters"];
     staggers.forEach(function (id) {
       var g = doc.getElementById(id); if (!g) return;
       g.classList.add("fx-stagger");
@@ -116,7 +116,7 @@
     if (reduced || !fine) return;
 
     /* Spotlight nos cards (inclui os gerados depois) */
-    var SPOT = ".service-card, .skill-card, .process-grid > li, .contact-form";
+    var SPOT = ".skill-card, .process-grid > li, .contact-form";
     function mark() {
       each(doc.querySelectorAll(SPOT), function (c) { c.classList.add("fx-spot"); if (c.parentElement) c.parentElement.classList.add("fx-spot-group"); });
     }
