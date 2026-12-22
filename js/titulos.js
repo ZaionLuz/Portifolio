@@ -71,20 +71,32 @@
   var t = document.getElementById("hero-title");
   if (t && "IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { t.classList.add("fx-seen"); io.disconnect(); } }, { threshold: .3 }); io.observe(t); } else if (t) t.classList.add("fx-seen");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var ps = document.querySelectorAll(".about-story p"), groups = [], busy = false;
+  /* "Sobre": as palavras acendem em sequência quando o parágrafo aparece e continuam acesas.
+     Presas à posição da rolagem, elas paravam pela metade e parte do texto ficava ilegível. */
+  var ps = document.querySelectorAll(".about-story p"), seen = [], busy = false;
   function split(p) {
     if (p.querySelector(".fx-w")) return;
     var txt = p.textContent; p.textContent = "";
     txt.split(/(\s+)/).forEach(function (w) { if (/^\s+$/.test(w)) p.appendChild(document.createTextNode(w)); else if (w) { var s = document.createElement("span"); s.className = "fx-w"; s.textContent = w; p.appendChild(s); } });
   }
-  function build() { busy = true; groups = []; Array.prototype.forEach.call(ps, function (p) { split(p); groups.push({ p: p, w: p.querySelectorAll(".fx-w") }); }); busy = false; tick(); }
-  var raf = 0, touchOnly = matchMedia("(hover: none), (pointer: coarse)").matches;
-  function tick() {
-    raf = 0; if (touchOnly) return; var vh = innerHeight;
-    groups.forEach(function (g) { var r = g.p.getBoundingClientRect(); var pr = (vh * .88 - r.top) / (r.height + vh * .35); pr = Math.max(0, Math.min(1, pr)); var n = Math.round(pr * g.w.length); for (var i = 0; i < g.w.length; i++) g.w[i].classList.toggle("on", i < n); });
+  function light(p, animate) {
+    var w = p.querySelectorAll(".fx-w");
+    for (var i = 0; i < w.length; i++) { w[i].style.transitionDelay = animate ? Math.round(i / w.length * 600) + "ms" : ""; w[i].classList.add("on"); }
   }
-  addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-  addEventListener("resize", function () { if (!raf) raf = requestAnimationFrame(tick); });
+  var readObserver = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (!e.isIntersecting) return; readObserver.unobserve(e.target); seen.push(e.target); light(e.target, true); });
+  }, { threshold: .1 }) : null;
+  function build() {
+    busy = true;
+    Array.prototype.forEach.call(ps, function (p) {
+      var fresh = !p.querySelector(".fx-w");
+      split(p);
+      if (!readObserver) light(p, false);
+      else if (seen.indexOf(p) < 0) readObserver.observe(p);
+      else if (fresh) light(p, false); // texto trocado (PT/EN) depois de já lido: entra aceso
+    });
+    busy = false;
+  }
   new MutationObserver(function () { if (!busy) build(); }).observe(document.querySelector(".about-story") || document.body, { childList: true, subtree: true, characterData: true });
   build();
 })();

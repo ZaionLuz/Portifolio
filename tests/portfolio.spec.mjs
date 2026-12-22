@@ -238,6 +238,23 @@ test('circular portrait reveals tools by keyboard with reduced motion', async ({
   await expect(card).not.toHaveClass(/is-flipped/);
   await noOverflow(page);
 });
+test('the About text ends up fully readable and stays so after a language change', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await ready(page);
+  // -1 enquanto as palavras não existem, para o teste não passar sem ter o que medir.
+  const faded = () => page.locator('.about-story').evaluate((box) => {
+    const words = [...box.querySelectorAll('.fx-w')];
+    return words.length ? words.filter((w) => +getComputedStyle(w).opacity < 1).length : -1;
+  });
+  await page.locator('#desktop-nav [data-nav]', { hasText: 'Sobre' }).click();
+  await expect.poll(faded).toBe(0);
+  await page.locator('#language-toggle').click();
+  await expect.poll(faded).toBe(0);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator('#desktop-nav [data-nav]', { hasText: 'About' }).click();
+  await expect.poll(faded).toBe(0);
+});
 test('project pages load a light photo with the right proportions', async ({ page }) => {
   for (const slug of ['rota304', 'barbermanager', 'fantasy', 'helly', 'marta', 'corte-navalha']) {
     await page.goto(`${BASE}projetos/${slug}/`);
