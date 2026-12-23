@@ -24,7 +24,7 @@ Meu portfólio, feito no Brasil para conseguir meu primeiro estágio em desenvol
 - A troca de tema e os vídeos dos projetos abrem em uma matriz de pontos, e os rótulos se decodificam na troca de idioma.
 - Retrato em código: a foto é redesenhada em WebGL com o texto do próprio script (`js/portrait.js`), sem biblioteca externa.
 - Respeita a preferência de movimento reduzido e funciona por teclado.
-- Com página 404 própria e uma página para quando falta internet, no mesmo estilo do site e com um jogo da cobrinha.
+- Com página 404 própria, em que o 0 é o sol se pondo no fim de uma pista, e uma página para quando falta internet, com um jogo da cobrinha.
 
 A paleta é a mesma da minha identidade: pôr do sol, com roxo escuro, laranja, coral e dourado; no tema claro o fundo é pêssego.
 
