@@ -145,7 +145,7 @@ html.theme-switching,html.theme-switching *,html.theme-switching *::before,html.
  transition-delay:0s!important
 }
 html[data-theme="light"] #about,html[data-theme="light"] #stack{background:var(--section-alt);box-shadow:0 0 0 100vmax var(--section-alt);clip-path:inset(0 -100vmax)}
-.fx-progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:1000;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--fx-progress,0));background:var(--brand-gradient);box-shadow:0 0 12px rgba(var(--accent-rgb),.55)}
+.fx-progress{position:fixed;inset:0 0 auto 0;height:2px;z-index:1000;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);background:var(--brand-gradient);box-shadow:0 0 12px rgba(var(--accent-rgb),.55)}
 .button{position:relative;overflow:hidden;isolation:isolate}
 .fx-ready .button-primary,.fx-ready .button-secondary{transform:translate3d(var(--fx-mx,0),var(--fx-my,0),0);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
 .button-primary:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -160,7 +160,7 @@ html[data-theme="light"] #about,html[data-theme="light"] #stack{background:var(-
 .fx-top:hover{border-color:var(--accent)}
 .fx-top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .fx-top svg:not(.fx-arrow){position:absolute;inset:-1px;width:46px;height:46px;transform:rotate(-90deg)}
-.fx-top circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:138.2;stroke-dashoffset:calc(138.2 - 138.2 * var(--fx-progress,0));stroke-linecap:round}
+.fx-top circle{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:138.2;stroke-dashoffset:138.2;stroke-linecap:round}
 .fx-top .fx-arrow{position:relative;width:18px;height:18px}
 ::selection{background:rgba(var(--accent-rgb),.35);color:var(--heading)}
 html{scrollbar-color:var(--line-strong) transparent}

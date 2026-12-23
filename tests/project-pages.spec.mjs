@@ -93,6 +93,14 @@ test('BarberManager demo: pick service, barber and time, then see it on the day 
   await expect(page.locator(`[data-hora="${await page.evaluate((t) => { const [h, m] = t.split(':'); return +h * 60 + +m; }, texto)}"]`)).toHaveCount(0);
 });
 
+test('the line beside the steps of a case fills as they are read', async ({ page }) => {
+  await page.goto(BASE + 'projetos/rota304/');
+  const list = page.locator('.case-flow-steps').first();
+  await list.scrollIntoViewIfNeeded();
+  await list.locator('li').last().evaluate((step) => step.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(() => list.evaluate((el) => new DOMMatrix(getComputedStyle(el, '::after').transform).d)).toBeGreaterThan(.9);
+});
+
 test('card videos are small enough and linked from their cards', async () => {
   for (const nome of ['barbermanager', 'marta', 'corte-navalha']) {
     expect(fs.statSync(`assets/video/${nome}.webm`).size, nome).toBeLessThanOrEqual(200 * 1024);

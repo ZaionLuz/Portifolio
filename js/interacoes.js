@@ -18,14 +18,15 @@
     top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
     doc.body.appendChild(bar); doc.body.appendChild(top);
 
-    var ticking = false, lastP = -1;
+    /* Direto nos dois elementos: uma variável na raiz recalcularia a página inteira a cada passo da rolagem */
+    var ticking = false, lastP = -1, arc = top.querySelector("circle");
     function onScroll() {
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
         var max = root.scrollHeight - innerHeight, y = scrollY;
         var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-        var pq = Math.round(p * 100); if (pq !== lastP) { lastP = pq; root.style.setProperty("--fx-progress", (pq / 100).toFixed(2)); }
+        var pq = Math.round(p * 100); if (pq !== lastP) { lastP = pq; bar.style.transform = "scaleX(" + pq / 100 + ")"; arc.style.strokeDashoffset = 138.2 * (1 - pq / 100); }
         root.classList.toggle("fx-scrolled", y > 24);
         top.classList.toggle("is-on", y > innerHeight * 0.8);
       });

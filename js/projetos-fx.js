@@ -37,13 +37,13 @@
         var h = c.offsetHeight || 1;
         return Math.max(0, Math.min(1, 1 - (next.top - rects[i].top) / h));
       });
-      cards.forEach(function (c, i) { c.style.setProperty("--p", ps[i].toFixed(2)); });
+      cards.forEach(function (c, i) { var p = ps[i].toFixed(2); if (c.__p !== p) { c.__p = p; c.style.setProperty("--p", p); } });
     };
     var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.__fxStack = req;
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
-    if (wide.addEventListener) wide.addEventListener("change", function () { grid.querySelectorAll("[data-project-card]").forEach(function (c) { c.style.removeProperty("--p"); }); req(); });
+    if (wide.addEventListener) wide.addEventListener("change", function () { grid.querySelectorAll("[data-project-card]").forEach(function (c) { c.__p = null; c.style.removeProperty("--p"); }); req(); });
     req();
   }
 
@@ -124,10 +124,15 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var touch = matchMedia("(hover: none)").matches;
+  /* No celular o vídeo só começa quando a rolagem para: abrir um vídeo no meio do gesto trava a tela */
+  var espera = 0, ultima = 0, fila = [];
+  function soltar() { espera = 0; var falta = 180 - (performance.now() - ultima); if (falta > 0) { espera = setTimeout(soltar, falta); return; } fila.splice(0).forEach(function (f) { f(); }); }
+  function quandoParar(f) { fila.push(f); if (!espera) espera = setTimeout(soltar, 180); }
+  if (touch) addEventListener("scroll", function () { ultima = performance.now(); }, { passive: true });
   Object.keys(V).forEach(function (id) {
     var card = document.querySelector('[data-project-card="' + id + '"]'); if (!card) return;
     var media = card.querySelector(".project-media"); if (!media) return;
-    var v, quer = false;
+    var v, quer = false, no = false;
     function play() {
       quer = true;
       if (!v) { v = document.createElement("video"); v.className = "fx-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true"); v.src = V[id]; media.appendChild(v); }
@@ -137,7 +142,7 @@
     }
     function stop() { quer = false; if (v) v.pause(); media.classList.remove("fx-vid-on"); }
     if (touch) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? play() : stop(); }); }, { rootMargin: "-35% 0px -35% 0px" }).observe(card);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) { no = false; stop(); } else if (!no) { no = true; quandoParar(function () { if (no) play(); }); } }); }, { rootMargin: "-35% 0px -35% 0px" }).observe(card);
     } else {
       card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", stop);
       card.addEventListener("focusin", play); card.addEventListener("focusout", stop);
