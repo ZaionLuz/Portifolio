@@ -38,5 +38,28 @@ test('card video waits for the scroll to stop on phones', async ({ page }) => {
     return document.querySelectorAll('.fx-vid').length;
   }, topo);
   expect(durante).toBe(0);
-  await expect(page.locator('[data-project-card="rota304"] .fx-vid')).toHaveCount(1);
+  const video = page.locator('[data-project-card="rota304"] .fx-vid');
+  await expect(video).toHaveCount(1);
+  await expect.poll(() => video.evaluate((v) => v.paused)).toBe(false);
+  const parado = await page.evaluate(async () => {
+    for (let i = 0; i < 6; i++) { scrollBy({ top: 3, behavior: 'instant' }); await new Promise((ok) => setTimeout(ok, 16)); }
+    return document.querySelector('.fx-vid').paused;
+  });
+  expect(parado).toBe(true);
+  await expect.poll(() => video.evaluate((v) => v.paused)).toBe(false);
+});
+
+test('only the card on top plays its video, never the covered ones', async ({ page }) => {
+  await page.goto('/Portifolio/');
+  await page.waitForSelector('html.fx-ready');
+  const irAte = (id) => page.evaluate(async (id) => {
+    const alvo = () => { const c = document.querySelector(`[data-project-card="${id}"]`), antes = c.style.position; c.style.position = 'relative'; const y = c.getBoundingClientRect().top + scrollY - 90; c.style.position = antes; return y; };
+    for (let y = scrollY, fim = alvo(); Math.abs(fim - y) > 1;) { y += Math.max(-180, Math.min(180, fim - y)); scrollTo({ top: y, behavior: 'instant' }); await new Promise((ok) => setTimeout(ok, 45)); }
+  }, id);
+  const tocando = () => page.evaluate(() => [...document.querySelectorAll('.fx-vid')].filter((v) => !v.paused).map((v) => v.closest('[data-project-card]').dataset.projectCard));
+  for (const [card, esperado] of [['rota304', ['rota304']], ['fantasy', ['fantasy']], ['libras', []], ['seudente', ['seudente']], ['fantasy', ['fantasy']]]) {
+    await irAte(card);
+    await page.waitForTimeout(700);
+    expect(await tocando(), card).toEqual(esperado);
+  }
 });

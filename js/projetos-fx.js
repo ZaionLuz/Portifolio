@@ -124,15 +124,11 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var touch = matchMedia("(hover: none)").matches;
-  /* No celular o vídeo só começa quando a rolagem para: abrir um vídeo no meio do gesto trava a tela */
-  var espera = 0, ultima = 0, fila = [];
-  function soltar() { espera = 0; var falta = 180 - (performance.now() - ultima); if (falta > 0) { espera = setTimeout(soltar, falta); return; } fila.splice(0).forEach(function (f) { f(); }); }
-  function quandoParar(f) { fila.push(f); if (!espera) espera = setTimeout(soltar, 180); }
-  if (touch) addEventListener("scroll", function () { ultima = performance.now(); }, { passive: true });
+  var videos = {}; // por card: como tocar e como parar
   Object.keys(V).forEach(function (id) {
     var card = document.querySelector('[data-project-card="' + id + '"]'); if (!card) return;
     var media = card.querySelector(".project-media"); if (!media) return;
-    var v, quer = false, no = false;
+    var v, quer = false;
     function play() {
       quer = true;
       if (!v) { v = document.createElement("video"); v.className = "fx-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("aria-hidden", "true"); v.src = V[id]; media.appendChild(v); }
@@ -142,12 +138,37 @@
     }
     function stop() { quer = false; if (v) v.pause(); media.classList.remove("fx-vid-on"); }
     if (touch) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) { no = false; stop(); } else if (!no) { no = true; quandoParar(function () { if (no) play(); }); } }); }, { rootMargin: "-35% 0px -35% 0px" }).observe(card);
+      videos[id] = { play: play, stop: stop, freeze: function () { if (v) v.pause(); } };
     } else {
       card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", stop);
       card.addEventListener("focusin", play); card.addEventListener("focusout", stop);
     }
   });
+  if (!touch) return;
+
+  /* No celular os cards ficam empilhados, e os cobertos continuam na tela, embaixo: só o de cima toca.
+     Durante a rolagem ele fica congelado e volta quando ela para: abrir e tocar vídeo no meio do gesto trava a tela. */
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-project-card]")), naFaixa = [], doTopo = null, espera = 0, ultima = 0;
+  function tocar() {
+    espera = 0;
+    var falta = 180 - (performance.now() - ultima);
+    if (falta > 0) espera = setTimeout(tocar, falta); else if (videos[doTopo]) videos[doTopo].play();
+  }
+  addEventListener("scroll", function () {
+    ultima = performance.now();
+    if (espera || !videos[doTopo]) return;
+    videos[doTopo].freeze();
+    espera = setTimeout(tocar, 180);
+  }, { passive: true });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { naFaixa[cards.indexOf(e.target)] = e.isIntersecting; });
+    var i = naFaixa.lastIndexOf(true), novo = i < 0 ? null : cards[i].getAttribute("data-project-card");
+    if (novo === doTopo) return;
+    if (videos[doTopo]) videos[doTopo].stop();
+    doTopo = novo;
+    if (!espera) espera = setTimeout(tocar, 180);
+  }, { rootMargin: "-35% 0px -35% 0px" });
+  cards.forEach(function (c) { io.observe(c); });
 })();
 
 /* Demos no Render (Fantasy e BarberManager): a hospedagem gratuita dorme sem uso, então avisa antes de abrir */
