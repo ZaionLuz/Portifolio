@@ -6,7 +6,7 @@ const VELOCIDADE = 5.4; // quanto z diminui por segundo; a nota aparece uns 2 s 
 export const ANTECEDENCIA = (FUNDO - ALVO) / VELOCIDADE;
 const BRILHO = 0.18; // segundos que o alvo leva para apagar depois de um acerto
 const LETRAS = ['A', 'S', 'J', 'K', 'L'];
-const SO_TOQUE = matchMedia('(hover:none)');
+const SO_TOQUE = matchMedia('(hover:none),(pointer:coarse)'); // há celular que diz ter mouse: o segundo teste pega esses
 
 const centro = (pista) => -0.8 + pista * 0.4;
 const contorno = (n, raio) => Array.from({ length: n }, (_, i) => [Math.cos(i * 2 * Math.PI / n) * raio, Math.sin(i * 2 * Math.PI / n) * raio]);
@@ -97,6 +97,12 @@ export function criarPista(tela) {
       if (tecla === 5) chapa(0, 0.97, ALVO - 0.05, ALVO + 0.06, 0); else chapa(centro(tecla), 0.165, 1.1, 1.34, 0);
     }
   }
+  function faisca({ pista, x, y, forca, tamanho, giro }) {
+    const cx = px(pista === 5 ? x * 4 : centro(pista) + x, ALVO), cy = py(ALVO) - y * largura * 0.5, raio = largura * 0.017 * tamanho * (0.4 + 0.6 * forca), cos = Math.cos(giro) * raio, sen = Math.sin(giro) * raio;
+    pincel.globalAlpha = Math.min(1, forca * 1.6);
+    pincel.fillStyle = pista === 5 ? cores.aberta : cores.pistas[pista];
+    poligono(FORMAS[pista === 5 ? 2 : pista].map(([fx, fy]) => [cx + fx * cos - fy * sen, cy + fx * sen + fy * cos]));
+  }
   function letras() {
     pincel.globalAlpha = 0.9;
     pincel.fillStyle = cores.aberta;
@@ -111,7 +117,7 @@ export function criarPista(tela) {
   return {
     preparar(musica) { ({ notas, batidas } = musica); primeira = 0; },
     limpar,
-    desenhar(agora, luzes) {
+    desenhar(agora, luzes, faiscas) {
       medir();
       if (tema !== document.documentElement.dataset.theme) lerCores();
       limpar();
@@ -134,6 +140,7 @@ export function criarPista(tela) {
       let ultima = primeira;
       while (ultima < notas.length && notas[ultima].tempo < limite) ultima++;
       for (let i = ultima - 1; i >= primeira; i--) desenharNota(notas[i], agora); // do fundo para a frente
+      faiscas.ver(agora, faisca);
       pincel.globalAlpha = 1;
     }
   };

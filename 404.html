@@ -35,9 +35,9 @@
     <linearGradient id="sol-anel" x2="0" y2="1"><stop offset=".02"/><stop offset=".5"/><stop offset="1"/></linearGradient>
     <linearGradient id="sol-miolo" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>
    </defs>
-   <path class="quatro" transform="translate(-22)" d="M368 0V-123H20V-272L324-710H564V-280H644V-123H564V0ZM219-280H368V-486Z"/>
-   <g transform="translate(619 76) scale(1.07)"><g class="sol"><path class="sol-anel" d="M357 16Q259 16 188-28 116-73 78-156 40-239 40-354T78-552Q117-636 188-681 259-726 357-726T526-681Q596-636 634-552 673-469 673-354 673-240 635-157 597-74 526-29 455 16 357 16Z"/><path class="sol-miolo" d="M357-141Q413-141 442-193 472-245 472-354 472-427 459-474 446-522 420-546 395-569 357-569T293-546Q267-522 254-474 241-427 241-354 241-245 270-193 300-141 357-141Z"/></g></g>
-   <path class="quatro" transform="translate(1359)" d="M368 0V-123H20V-272L324-710H564V-280H644V-123H564V0ZM219-280H368V-486Z"/>
+   <g transform="translate(-22)"><g class="peca"><path class="quatro" d="M368 0V-123H20V-272L324-710H564V-280H644V-123H564V0ZM219-280H368V-486Z"/></g></g>
+   <g transform="translate(619 76) scale(1.07)"><g class="peca peca-sol"><g class="sol"><path class="sol-anel" d="M357 16Q259 16 188-28 116-73 78-156 40-239 40-354T78-552Q117-636 188-681 259-726 357-726T526-681Q596-636 634-552 673-469 673-354 673-240 635-157 597-74 526-29 455 16 357 16Z"/><path class="sol-miolo" d="M357-141Q413-141 442-193 472-245 472-354 472-427 459-474 446-522 420-546 395-569 357-569T293-546Q267-522 254-474 241-427 241-354 241-245 270-193 300-141 357-141Z"/></g></g></g>
+   <g transform="translate(1359)"><g class="peca peca-solta"><path class="quatro" d="M368 0V-123H20V-272L324-710H564V-280H644V-123H564V0ZM219-280H368V-486Z"/></g></g>
   </svg>
   <div class="chao"></div>
   <svg class="pista" viewBox="0 0 1000 1000" preserveAspectRatio="none">
@@ -113,6 +113,7 @@
    <div><p><b id="multiplicador">1x</b></p><p><span id="combo">0</span> <span data-texto="combo">combo</span></p></div>
   </div>
   <p class="julgamento" id="julgamento" aria-hidden="true" hidden></p>
+  <p class="achado" id="achado" role="status"></p>
   <p class="contagem" id="contagem" aria-live="assertive" hidden></p>
   <input type="file" id="pasta" multiple webkitdirectory hidden>
  </main>

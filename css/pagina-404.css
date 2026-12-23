@@ -2,14 +2,14 @@
 :root{
  --horizonte:46svh;--pista-largura:min(56vw,104svh);--numeros-altura:min(21vw,33svh);--margem:max(24px,7vw);
  --ceu:linear-gradient(#200B2B 12%,#3A1240 42%,#7A1F6B 66%,#C4325A 84%,#FF8A5C 96%,#FFC163);
- --chao-perto:#5A1C3C;--chao-longe:var(--bg);--serra:#4A1547;--quatro:#1B0925;--quatro-borda:#FF8A5C;
+ --chao-perto:#5A1C3C;--chao-longe:var(--bg);--serra:#4A1547;--quatro:#1B0925;--quatro-borda:#FF8A5C;--racha:#FF8A5C;
  --sol-1:#FFD98A;--sol-2:#FF8A5C;--sol-3:#FF4D7A;--miolo-1:#FFF0D2;--miolo-2:#FFC163;
  --asfalto-1:#C4400C;--asfalto-2:#4A1633;--asfalto-3:#180720;--linha:rgba(255,240,228,.2);--borda-pista:#FFB067;
  --faixa-1:#FFD07A;--faixa-2:#FF9A4D;--faixa-3:#FF6A5C;--faixa-4:#E8579A;--faixa-5:#B06AD9;--faixa-aberta:#FFF0E4;--sinal:#200B2B
 }
 html[data-theme="light"]{
  --ceu:linear-gradient(#FFCB92 12%,#FFC98F 45%,#FFB47C 70%,#FF9A6B 90%,#FFE1C0);
- --chao-perto:#F2B881;--serra:#C4623F;--quatro:#34102A;--quatro-borda:#8F2A06;
+ --chao-perto:#F2B881;--serra:#C4623F;--quatro:#34102A;--quatro-borda:#8F2A06;--racha:#FF9A6B;
  --sol-1:#E2521B;--sol-2:#C4325A;--sol-3:#981D4E;--miolo-1:#FFF0D2;--miolo-2:#FFD07A;
  --asfalto-1:#A83608;--asfalto-2:#5E1A3C;--asfalto-3:#34102A;--linha:rgba(255,240,228,.24);--borda-pista:#C4400C
 }
@@ -29,6 +29,17 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .serra{left:0;width:100%;height:calc(var(--numeros-altura)*.3);top:calc(var(--horizonte) - var(--numeros-altura)*.3);fill:var(--serra);overflow:visible}
 .numeros{left:50%;translate:-50%;top:calc(var(--horizonte) - var(--numeros-altura));height:var(--numeros-altura);aspect-ratio:2045/760}
 .quatro{fill:var(--quatro);stroke:var(--quatro-borda);stroke-width:5}
+.numeros{transform-origin:50% 100%}
+.jogando .numeros{will-change:transform}
+/* rachaduras: a luz do sol vazando pelos 4 e o escuro abrindo o sol */
+.racha{fill:none;stroke:var(--racha);stroke-width:11;stroke-linejoin:bevel;stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden}
+.peca-sol .racha{stroke:var(--quatro)}
+[data-rachas="1"] .racha-1,[data-rachas="2"] :is(.racha-1,.racha-2),[data-rachas="3"] .racha{visibility:visible;stroke-dashoffset:0}
+.peca-solta{transform-box:fill-box;transform-origin:100% 100%}
+[data-rachas="3"] .peca-solta{rotate:-4deg}
+/* combo escondido: os 4 acendem junto com o sol */
+.encontrada .quatro{fill:var(--sol-1);stroke:var(--miolo-1)}
+.encontrada .racha{stroke:var(--quatro)}
 .sol-anel{fill:url(#sol-anel)}
 .sol-miolo{fill:url(#sol-miolo)}
 #sol-anel stop{stop-color:var(--sol-2)}
@@ -107,12 +118,16 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .texto .julgamento{font-size:clamp(1.3rem,4.4svh,2.2rem);font-weight:800;letter-spacing:-.03em;color:#FFF0E4;text-shadow:0 0 12px #200B2B,0 1px 3px #200B2B}
 .texto .julgamento[data-valeu="perfeito"]{color:#FFD07A}
 .texto .julgamento[data-valeu="errou"],.texto .julgamento[data-valeu="fora"]{color:#FF8F7E}
+.achado{position:fixed;left:50%;translate:-50%;top:76px;width:max-content;max-width:calc(100vw - 2*var(--margem));pointer-events:none;text-align:center;text-wrap:balance;padding:8px 16px;border-radius:11px;background:var(--surface)}
+.texto .achado{font-size:15px;font-weight:600;line-height:1.35;color:var(--accent)}
+.achado:empty{padding:0} /* vazio continua na página: assim o leitor de tela percebe quando o texto chega */
+body:not(.jogando) .achado{display:none}
 /* toque: a camada pega os dedos na área toda da pista; a barra das notas abertas só aparece em tela de toque */
 .toques{position:fixed;inset:var(--horizonte) 0 0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .barra,.ajuda-toque{display:none}
 .barra{position:absolute;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));height:52px;align-items:center;justify-content:center;border-radius:12px;background:#FFF0E4;color:#34102A;font-size:15px;font-weight:700}
 .barra:active{background:#FFD07A}
-@media (hover:none){
+@media (hover:none),(pointer:coarse){
 .ajuda-teclado{display:none}
 .ajuda-toque{display:block}
 .em-jogo.com-barra{--pe:calc(68px + env(safe-area-inset-bottom))}
@@ -138,6 +153,8 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .em-jogo{--horizonte:34svh;--pista-largura:min(110vw,96svh);--numeros-altura:min(34vw,14svh)}
 .em-jogo .pista{-webkit-mask:none;mask:none}
 .jogando .texto{padding-top:0}
+.achado{top:122px;padding:6px 12px}
+.texto .achado{font-size:13px}
 .em-jogo .rastro{display:none}
 }
 @media (max-width:360px){
@@ -177,6 +194,8 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .em-jogo .rastro{display:none}
 .em-jogo{--horizonte:36svh;--numeros-altura:22svh}
 .em-jogo.com-barra{--pe:calc(54px + env(safe-area-inset-bottom))}
+.achado{left:var(--margem);translate:none;top:calc(var(--horizonte) + 5svh + 56px);max-width:min(230px,30vw);text-align:left}
+.texto .achado{font-size:14px}
 .barra{height:44px;bottom:calc(5px + env(safe-area-inset-bottom))}
 .texto .julgamento{font-size:20px;top:calc(var(--horizonte) + (100svh - var(--horizonte) - var(--pe,0px))*.38)}
 .placar{top:calc(var(--horizonte) + 5svh);gap:6px}
@@ -190,5 +209,8 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 /* uma única entrada: o sol sobe até o horizonte e para */
 @media (prefers-reduced-motion:no-preference){
 html:not(.motion-reduced) .sol{animation:nascer 1.1s cubic-bezier(.2,.7,.2,1) both}
+html:not(.motion-reduced) .racha{transition:stroke-dashoffset .35s ease-out}
+html:not(.motion-reduced) .peca{transition:rotate .5s cubic-bezier(.3,1.4,.6,1)}
+html:not(.motion-reduced) .quatro{transition:fill .8s,stroke .8s}
 @keyframes nascer{from{transform:translateY(560px)}}
 }

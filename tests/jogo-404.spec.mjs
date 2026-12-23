@@ -562,3 +562,96 @@ test('without internet the site song says so and can be tried again', async ({ p
   await page.unroute('**/*.mp3');
   await play(page);
 });
+
+const scale = (page) => page.evaluate(() => { const { a, d } = new DOMMatrix(getComputedStyle(document.querySelector('.numeros')).transform); return Math.max(a, d); });
+const at = (page, second) => page.evaluate(async (s) => { window.audioNow = window.starts.at(-1) + s; for (let i = 0; i < 2; i++) await new Promise((ok) => requestAnimationFrame(ok)); }, second);
+const cracks = (page) => page.evaluate(() => document.querySelector('.numeros').dataset.rachas || '0');
+const line = (from, count, step = 96) => Array.from({ length: count }, (_, i) => `${from + i * step} = N ${i % 5} 0`).join('\n');
+
+for (const calm of [false, true]) {
+  test(`the number ${calm ? 'stays still for who asks for less motion' : 'jumps on the beat and rests between beats'}`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: calm ? 'reduce' : 'no-preference' });
+    await holdClock(page);
+    await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n3840 = N 1 0')));
+    await play(page);
+    await at(page, 2.02);
+    if (calm) expect(await scale(page)).toBe(1); else expect(await scale(page)).toBeGreaterThan(1.01);
+    await at(page, 2.44);
+    expect(await scale(page)).toBe(1);
+    await at(page, 3.02);
+    await button(page, 'Sair').click();
+    expect(await scale(page)).toBe(1);
+  });
+}
+
+test('the number cracks when the player misses a lot, heals with hits and starts whole again', async ({ page }, testInfo) => {
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes(line(384, 10) + '\n' + line(1920, 30))));
+  await play(page);
+  await at(page, 1);
+  expect(await cracks(page)).toBe('0');
+  await at(page, 2.4); // cinco perdidas
+  expect(await cracks(page)).toBe('1');
+  await at(page, 4);
+  expect(await cracks(page)).toBe('3');
+  await expect(page.locator('.racha-3').first()).toBeVisible();
+  for (let i = 0; i < 25; i++) await press(page, 5 + i * 0.25, 'asjkl'[i % 5]);
+  expect(await cracks(page)).toBe('0');
+  await expect(page.locator('.racha-1').first()).toBeHidden();
+  await at(page, 19);
+  expect(Number(await cracks(page))).toBeGreaterThan(0);
+  await button(page, 'Sair').click();
+  expect(await cracks(page)).toBe('0');
+});
+
+for (const calm of [false, true]) {
+  test(`a hit ${calm ? 'throws no sparks for who asks for less motion' : 'throws sparks above the target'}`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: calm ? 'reduce' : 'no-preference' });
+    await holdClock(page);
+    await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 2 0\n3840 = N 1 0')));
+    await play(page);
+    await press(page, 1, 'j');
+    // conta o desenho acima do alvo do meio, longe das linhas da batida
+    const drawn = await page.evaluate(async () => {
+      window.audioNow += 0.24;
+      for (let i = 0; i < 2; i++) await new Promise((ok) => requestAnimationFrame(ok));
+      const canvas = document.querySelector('#pista-do-jogo'), { width, height } = canvas;
+      const { data } = canvas.getContext('2d').getImageData(Math.round(width * 0.4), Math.round(height * 0.55), Math.round(width * 0.2), Math.round(height * 0.18));
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 60 && data[i] > 200 && data[i + 1] < 160) count++; // coral, a cor da pista do meio
+      return count;
+    });
+    if (calm) expect(drawn).toBe(0); else expect(drawn).toBeGreaterThan(20);
+  });
+}
+
+test('a 40 combo at 4x finds the page, once per match', async ({ page }, testInfo) => {
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes(line(384, 42))));
+  await play(page);
+  const found = page.locator('#achado'), trace = page.locator('#trace');
+  const hit = (i) => press(page, 1 + i * 0.25, 'asjkl'[i % 5]);
+  for (let i = 0; i < 39; i++) await hit(i);
+  await expect(found).toBeEmpty();
+  await expect(trace).toContainText('404 Not Found');
+  await hit(39);
+  expect((await score(page)).slice(1)).toEqual(['40', '4x']);
+  await expect(found).toHaveText('Combo 40 com 4x dá 404. Página encontrada!');
+  await expect(trace).toContainText('200 OK');
+  await page.getByRole('button', { name: /inglês/ }).click();
+  await expect(found).toHaveText('A 40 combo at 4x makes 404. Page found!');
+  for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    const overlap = () => page.evaluate(() => {
+      const box = (name) => document.querySelector(name).getBoundingClientRect(), me = box('#achado');
+      return ['.topo .voltar', '#pausar', '#mudo', '#sair', '#placar b', '#multiplicador'].filter((name) => { const other = box(name); return me.left < other.right && other.left < me.right && me.top < other.bottom && other.top < me.bottom; }).concat(me.left < 0 || me.right > innerWidth || !me.width ? ['fora da tela'] : []);
+    });
+    await expect.poll(overlap).toEqual([]);
+  }
+  await at(page, 21);
+  await expect(page.locator('#resultado-titulo')).toHaveText(/^Page found! /);
+  await expect(trace).toContainText('200 OK');
+  await button(page, 'Play again').click();
+  await expect(found).toBeEmpty();
+  await expect(trace).toContainText('404 Not Found');
+});

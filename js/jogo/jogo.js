@@ -4,6 +4,8 @@ import { separarMusicas, escolherSons, lerArrastados } from './pasta.js';
 import { abrirSom, criarTocador } from './som.js';
 import { criarPista, ALVO, ANTECEDENCIA } from './pista.js';
 import { criarPartida, ESPACO } from './partida.js';
+import { criarCena, semMovimento } from './cena.js';
+import { criarFaiscas } from './faiscas.js';
 import { codigoDaMusica, guardarRecorde } from './recorde.js';
 import { mensagemDoErro } from './erros.js';
 import { abrirSng } from './sng.js';
@@ -11,17 +13,18 @@ import { criarSorteio } from './sorteio.js';
 import { ACERVO, abrirDoAcervo } from './acervo.js';
 
 const TEXTOS = {
-  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', licenca: 'Licença ', usarMinhas: 'Use sua música', usarDoSite: 'Músicas do site', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
-  en: { jogar: 'Play', abrindo: 'Opening the audio...', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', licenca: 'Licence: ', usarMinhas: 'Use your own song', usarDoSite: 'Songs from this site', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
+  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', licenca: 'Licença ', usarMinhas: 'Use sua música', usarDoSite: 'Músicas do site', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', achado: 'Combo 40 com 4x dá 404. Página encontrada!', achou: 'Página encontrada!', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
+  en: { jogar: 'Play', abrindo: 'Opening the audio...', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', licenca: 'Licence: ', usarMinhas: 'Use your own song', usarDoSite: 'Songs from this site', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', achado: 'A 40 combo at 4x makes 404. Page found!', achou: 'Page found!', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
 };
 const CHAVE_ATRASO = 'zaion.atraso';
 const CHAVE_ULTIMA = 'zaion.ultima'; // só das músicas do site: das pastas do jogador nada é guardado
 const PASSO_DA_CONTAGEM = 700;
+const COMBO_ESCONDIDO = 40; // com o 4x ao lado, o placar mostra 40 e 4
 const TECLAS = { a: 0, s: 1, j: 2, k: 3, l: 4, ' ': ESPACO };
 
 const $ = (id) => document.getElementById(id);
 const idioma = () => (document.documentElement.lang === 'en' ? 'en' : 'pt');
-const pista = criarPista($('pista-do-jogo'));
+const pista = criarPista($('pista-do-jogo')), cena = criarCena(document.querySelector('.numeros')), faiscas = criarFaiscas();
 
 let estado = 'inicio'; // inicio, pronta, abrindo, tocando, contagem, pausada ou fim
 let doSite = false, sortear = null, atual = -1, aberta = null; // aberta: os arquivos da música escolhida
@@ -30,6 +33,7 @@ let contexto = null, som = null, tocador = null;
 let vez = 0; // muda a cada escolha, pausa ou saída: o que estava em andamento percebe e desiste
 let pausadaPelaAba = false;
 let partida = null, resultado = null, ultimo = null; // ultimo: o que valeu a última tecla
+let achou = false; // o combo escondido desta partida
 const luzes = { apertadas: new Set(), acertos: [] };
 
 function mudar(novo) {
@@ -45,9 +49,25 @@ function mudar(novo) {
   $('campo-atraso').hidden = $('dica-atraso').hidden = estado === 'fim';
   for (const ajuda of document.querySelectorAll('.ajuda')) ajuda.hidden = estado === 'fim';
   for (const id of ['comandos', 'toques', 'placar', 'julgamento']) $(id).hidden = !aoVivo;
+  if (['inicio', 'pronta', 'abrindo'].includes(estado)) recomecarCena();
   luzes.apertadas.clear();
   $('contagem').hidden = estado !== 'contagem';
   traduzir();
+}
+
+/* O número inteiro, apagado e com a página ainda perdida. */
+function recomecarCena() {
+  cena.limpar();
+  faiscas.limpar();
+  achou = false;
+  document.body.classList.remove('encontrada');
+}
+
+function achar() {
+  achou = true;
+  document.body.classList.add('encontrada');
+  traduzir();
+  $('achado').animate([{ opacity: 0 }, { opacity: 1, offset: 0.08 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 5000, fill: 'forwards' });
 }
 
 export function traduzir() {
@@ -67,9 +87,11 @@ export function traduzir() {
     $('musica-licenca').textContent = t.licenca + musica.licenca.nome;
     $('musica-licenca').href = musica.licenca.endereco;
   }
+  $('achado').textContent = achou ? t.achado : '';
+  document.querySelector('#trace b').textContent = achou ? '→ 200 OK' : '→ 404 Not Found';
   if (ultimo) $('julgamento').textContent = t[ultimo];
   if (resultado) {
-    $('resultado-titulo').textContent = resultado.novo ? t.recordeNovo : t.fim;
+    $('resultado-titulo').textContent = (achou ? t.achou + ' ' : '') + (resultado.novo ? t.recordeNovo : t.fim);
     $('total').textContent = numero(resultado.pontos);
     $('precisao').textContent = resultado.precisao.toLocaleString(document.documentElement.lang, { style: 'percent', maximumFractionDigits: 1 });
     $('maior-combo').textContent = numero(resultado.maiorCombo);
@@ -93,7 +115,11 @@ function mostrarPlacar() {
 function aoJulgar(valeu, nota) {
   const acertou = valeu === 'perfeito' || valeu === 'bom';
   tocador.abafar(!acertou);
-  if (acertou) for (const tecla of nota.aberta ? [...nota.pistas, ESPACO] : nota.pistas) luzes.acertos[tecla] = tocador.posicao();
+  if (acertou) for (const tecla of nota.aberta ? [...nota.pistas, ESPACO] : nota.pistas) {
+    luzes.acertos[tecla] = tocador.posicao();
+    if (!semMovimento()) faiscas.soltar(tecla, luzes.acertos[tecla], valeu === 'perfeito');
+  }
+  if (!achou && partida.combo >= COMBO_ESCONDIDO) achar();
   ultimo = valeu;
   const aviso = $('julgamento');
   aviso.textContent = TEXTOS[idioma()][valeu];
@@ -217,6 +243,8 @@ async function jogar() {
   partida = criarPartida(notas, aoJulgar);
   resultado = ultimo = null;
   luzes.acertos = [];
+  recomecarCena();
+  cena.preparar(musica.batidas);
   $('julgamento').textContent = '';
   document.body.classList.toggle('com-barra', notas.some(({ aberta }) => aberta));
   mostrarPlacar();
@@ -244,7 +272,8 @@ function quadro() {
   partida.passar(agora);
   mostrarPlacar();
   if (agora > som.duracao + 0.5) { terminar(); return; }
-  pista.desenhar(agora, luzes);
+  pista.desenhar(agora, luzes, faiscas);
+  cena.quadro(agora, partida.energia);
   proximo = requestAnimationFrame(quadro);
 }
 
@@ -253,6 +282,7 @@ function terminar() {
   tocador.parar();
   contexto.suspend();
   pista.limpar();
+  cena.parar();
   const { pontos, precisao, maiorCombo, contagem } = partida;
   resultado = { pontos, precisao, maiorCombo, contagem, ...guardarRecorde(`${musica.codigo}-${dificuldade}`, pontos) };
   mudar('fim');
