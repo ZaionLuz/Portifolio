@@ -82,9 +82,22 @@
   <section class="painel" id="painel" aria-labelledby="musica-titulo" hidden>
    <div class="musica"><h2 id="musica-titulo"></h2><p id="musica-credito"></p></div>
    <div class="campo" id="campo-musica" hidden><label for="qual-musica" data-texto="musica">Música</label> <select id="qual-musica"></select></div>
+   <div class="resultado" id="resultado" hidden>
+    <h3 id="resultado-titulo" tabindex="-1"></h3>
+    <p class="resultado-pontos"><b id="total"></b> <span data-texto="pontos">pontos</span>, <span id="precisao"></span> <span data-texto="precisao">de precisão</span></p>
+    <dl>
+     <div><dt data-texto="maiorCombo">Maior combo</dt><dd id="maior-combo"></dd></div>
+     <div><dt data-texto="recorde">Recorde</dt><dd id="recorde"></dd></div>
+     <div><dt data-texto="perfeito">Perfeito</dt><dd id="conta-perfeito"></dd></div>
+     <div><dt data-texto="bom">Bom</dt><dd id="conta-bom"></dd></div>
+     <div><dt data-texto="errou">Errou</dt><dd id="conta-errou"></dd></div>
+    </dl>
+   </div>
    <fieldset class="dificuldades" id="dificuldades"><legend data-texto="dificuldade">Dificuldade</legend><div id="opcoes"></div></fieldset>
    <div class="acoes"><button class="button button-primary" type="button" id="jogar">Jogar</button><button class="button button-secondary" type="button" id="outra">Outra música</button></div>
-   <div class="campo"><label for="atraso" data-texto="atraso">Atraso do som, em ms</label> <input type="number" id="atraso" min="-300" max="500" step="10" value="0" inputmode="numeric" aria-describedby="dica-atraso"></div>
+   <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L. Quando vier uma barra, Espaço.</p>
+   <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas. Quando vier uma barra, use o botão de baixo.</p>
+   <div class="campo" id="campo-atraso"><label for="atraso" data-texto="atraso">Atraso do som, em ms</label> <input type="number" id="atraso" min="-300" max="500" step="10" value="0" inputmode="numeric" aria-describedby="dica-atraso"></div>
    <p class="dica" id="dica-atraso" data-texto="dicaAtraso">Com fone Bluetooth, aumente até as notas baterem com a música.</p>
   </section>
   <div class="comandos" id="comandos" tabindex="-1" hidden>
@@ -92,6 +105,12 @@
    <button type="button" id="mudo" aria-pressed="false" data-texto="mudo">Sem som</button>
    <button type="button" id="sair" data-texto="sair">Sair</button>
   </div>
+  <div class="toques" id="toques" aria-hidden="true" hidden><span class="barra" id="barra" data-texto="barra">Barra</span></div>
+  <div class="placar" id="placar" hidden>
+   <div><p><b id="pontos">0</b> <span data-texto="pontos">pontos</span></p><div class="energia" aria-hidden="true"><i id="energia"></i></div></div>
+   <div><p><b id="multiplicador">1x</b></p><p><span id="combo">0</span> <span data-texto="combo">combo</span></p></div>
+  </div>
+  <p class="julgamento" id="julgamento" aria-hidden="true" hidden></p>
   <p class="contagem" id="contagem" aria-live="assertive" hidden></p>
   <input type="file" id="pasta" multiple webkitdirectory hidden>
  </main>

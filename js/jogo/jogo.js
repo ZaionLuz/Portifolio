@@ -2,35 +2,45 @@
 import { lerMusica } from './musica.js';
 import { separarMusicas, escolherSons, lerArrastados } from './pasta.js';
 import { abrirSom, criarTocador } from './som.js';
-import { criarPista, ANTECEDENCIA } from './pista.js';
+import { criarPista, ALVO, ANTECEDENCIA } from './pista.js';
+import { criarPartida, ESPACO } from './partida.js';
+import { codigoDaMusica, guardarRecorde } from './recorde.js';
 import { mensagemDoErro } from './erros.js';
 
 const TEXTOS = {
-  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', semTitulo: 'Música sem título', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
-  en: { jogar: 'Play', abrindo: 'Opening the audio...', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', semTitulo: 'Untitled song', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
+  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
+  en: { jogar: 'Play', abrindo: 'Opening the audio...', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
 };
 const CHAVE_ATRASO = 'zaion.atraso';
 const PASSO_DA_CONTAGEM = 700;
+const TECLAS = { a: 0, s: 1, j: 2, k: 3, l: 4, ' ': ESPACO };
 
 const $ = (id) => document.getElementById(id);
 const idioma = () => (document.documentElement.lang === 'en' ? 'en' : 'pt');
 const pista = criarPista($('pista-do-jogo'));
 
-let estado = 'inicio'; // inicio, pronta, abrindo, tocando, contagem ou pausada
+let estado = 'inicio'; // inicio, pronta, abrindo, tocando, contagem, pausada ou fim
 let musicas = [], musica = null, dificuldade = null, erro = null;
 let contexto = null, som = null, tocador = null;
 let vez = 0; // muda a cada escolha, pausa ou saída: o que estava em andamento percebe e desiste
 let pausadaPelaAba = false;
+let partida = null, resultado = null, ultimo = null; // ultimo: o que valeu a última tecla
+const luzes = { apertadas: new Set(), acertos: [] };
 
 function mudar(novo) {
   estado = novo;
   const emJogo = ['tocando', 'contagem', 'pausada'].includes(estado);
   document.body.classList.toggle('em-jogo', emJogo);
   document.body.classList.toggle('jogando', emJogo && estado !== 'pausada');
-  document.body.classList.toggle('com-painel', ['pronta', 'abrindo', 'pausada'].includes(estado));
+  const comPainel = ['pronta', 'abrindo', 'pausada', 'fim'].includes(estado), aoVivo = ['tocando', 'contagem'].includes(estado);
+  document.body.classList.toggle('com-painel', comPainel);
   $('convite').hidden = estado !== 'inicio';
-  $('painel').hidden = !['pronta', 'abrindo', 'pausada'].includes(estado);
-  $('comandos').hidden = !['tocando', 'contagem'].includes(estado);
+  $('painel').hidden = !comPainel;
+  $('resultado').hidden = estado !== 'fim';
+  $('campo-atraso').hidden = $('dica-atraso').hidden = estado === 'fim';
+  for (const ajuda of document.querySelectorAll('.ajuda')) ajuda.hidden = estado === 'fim';
+  for (const id of ['comandos', 'toques', 'placar', 'julgamento']) $(id).hidden = !aoVivo;
+  luzes.apertadas.clear();
   $('contagem').hidden = estado !== 'contagem';
   traduzir();
 }
@@ -38,14 +48,46 @@ function mudar(novo) {
 export function traduzir() {
   const t = TEXTOS[idioma()];
   $('aviso').textContent = erro ? mensagemDoErro(erro, idioma()) : '';
-  $('jogar').textContent = estado === 'abrindo' ? t.abrindo : estado === 'pausada' ? t.continuar : t.jogar;
+  $('jogar').textContent = estado === 'abrindo' ? t.abrindo : estado === 'pausada' ? t.continuar : estado === 'fim' ? t.denovo : t.jogar;
   $('jogar').disabled = !musica || estado === 'abrindo';
   $('outra').textContent = estado === 'pausada' ? t.sair : t.outra;
   $('campo-musica').hidden = musicas.length < 2 || estado === 'pausada';
   $('dificuldades').hidden = !musica || estado === 'pausada';
   $('musica-titulo').textContent = musica ? musica.titulo || musica.pasta || t.semTitulo : $('qual-musica').value;
   $('musica-credito').textContent = musica ? [musica.artista, musica.autor && t.autor + musica.autor].filter(Boolean).join(', ') : '';
+  if (ultimo) $('julgamento').textContent = t[ultimo];
+  if (resultado) {
+    $('resultado-titulo').textContent = resultado.novo ? t.recordeNovo : t.fim;
+    $('total').textContent = numero(resultado.pontos);
+    $('precisao').textContent = resultado.precisao.toLocaleString(document.documentElement.lang, { style: 'percent', maximumFractionDigits: 1 });
+    $('maior-combo').textContent = numero(resultado.maiorCombo);
+    $('recorde').textContent = numero(resultado.recorde);
+    for (const [tipo, quantas] of Object.entries(resultado.contagem)) $('conta-' + tipo).textContent = numero(quantas);
+  }
   for (const nome of $('opcoes').querySelectorAll('[data-dificuldade]')) nome.textContent = t[nome.dataset.dificuldade];
+}
+
+const numero = (valor) => valor.toLocaleString(document.documentElement.lang);
+
+/* O placar só mexe no que mudou desde o último quadro. */
+function mostrarPlacar() {
+  const escrever = (id, texto) => { if ($(id).textContent !== texto) $(id).textContent = texto; };
+  escrever('pontos', numero(partida.pontos));
+  escrever('combo', numero(partida.combo));
+  escrever('multiplicador', partida.multiplicador + 'x');
+  $('energia').style.transform = `scaleX(${partida.energia})`;
+}
+
+function aoJulgar(valeu, nota) {
+  const acertou = valeu === 'perfeito' || valeu === 'bom';
+  tocador.abafar(!acertou);
+  if (acertou) for (const tecla of nota.aberta ? [...nota.pistas, ESPACO] : nota.pistas) luzes.acertos[tecla] = tocador.posicao();
+  ultimo = valeu;
+  const aviso = $('julgamento');
+  aviso.textContent = TEXTOS[idioma()][valeu];
+  aviso.dataset.valeu = valeu;
+  for (const animacao of aviso.getAnimations()) animacao.cancel();
+  aviso.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 600, fill: 'forwards' });
 }
 
 function mostrarDificuldades() {
@@ -75,7 +117,7 @@ async function escolher(escolhida) {
     const [chart, ini] = await Promise.all([escolhida.chart.arrayBuffer(), escolhida.ini && escolhida.ini.arrayBuffer()]);
     if (minha !== vez) return;
     const lida = lerMusica({ chart, ini });
-    musica = { ...lida, pasta: escolhida.nome, sons: escolherSons(escolhida, lida.audio) };
+    musica = { ...lida, pasta: escolhida.nome, sons: escolherSons(escolhida, lida.audio), codigo: codigoDaMusica(new Uint8Array(chart)) };
     mostrarDificuldades();
   } catch (falha) {
     if (minha !== vez) return;
@@ -121,12 +163,19 @@ async function jogar() {
       return;
     }
   }
-  const { notas } = musica.dificuldades.find(({ id }) => id === dificuldade);
-  pista.preparar({ notas, batidas: musica.batidas });
+  // nota depois do fim do áudio nunca chegaria ao alvo
+  const notas = musica.dificuldades.find(({ id }) => id === dificuldade).notas.filter(({ tempo }) => tempo <= som.duracao);
+  partida = criarPartida(notas, aoJulgar);
+  resultado = ultimo = null;
+  luzes.acertos = [];
+  $('julgamento').textContent = '';
+  document.body.classList.toggle('com-barra', notas.some(({ aberta }) => aberta));
+  mostrarPlacar();
+  pista.preparar({ notas: partida.notas, batidas: musica.batidas });
   tocador.ajustar(lerAtraso());
   tocador.silenciar($('mudo').getAttribute('aria-pressed') === 'true');
   mudar('tocando');
-  tocador.comecar(Math.max(1, ANTECEDENCIA + 0.3 - notas[0].tempo)); // tempo de ver a primeira nota chegando
+  tocador.comecar(Math.max(1, ANTECEDENCIA + 0.3 - (notas.length ? notas[0].tempo : 0))); // tempo de ver a primeira nota chegando
   $('comandos').focus();
   if (document.hidden) pausar(true); else quadro();
 }
@@ -143,9 +192,22 @@ function quadro() {
   cancelAnimationFrame(proximo);
   if (estado !== 'tocando' && estado !== 'contagem') return; // na contagem o tempo está parado, mas a tela pode girar
   const agora = tocador.posicao();
-  if (agora > som.duracao + 0.5) { sair(); return; }
-  pista.desenhar(agora);
+  partida.passar(agora);
+  mostrarPlacar();
+  if (agora > som.duracao + 0.5) { terminar(); return; }
+  pista.desenhar(agora, luzes);
   proximo = requestAnimationFrame(quadro);
+}
+
+function terminar() {
+  vez++;
+  tocador.parar();
+  contexto.suspend();
+  pista.limpar();
+  const { pontos, precisao, maiorCombo, contagem } = partida;
+  resultado = { pontos, precisao, maiorCombo, contagem, ...guardarRecorde(`${musica.codigo}-${dificuldade}`, pontos) };
+  mudar('fim');
+  $('resultado-titulo').focus(); // no botão, a última tecla da música poderia recomeçar tudo
 }
 
 function pausar(pelaAba = false) {
@@ -197,7 +259,7 @@ function guardarAtraso() {
 try { $('atraso').value = Number(localStorage.getItem(CHAVE_ATRASO)) || 0; } catch { /* idem */ }
 $('atraso').addEventListener('change', guardarAtraso);
 $('jogar').addEventListener('click', () => { if (estado === 'pausada') continuar(); else jogar(); });
-$('outra').addEventListener('click', () => { 
+$('outra').addEventListener('click', () => {
   if (estado === 'pausada') { sair(); return; }
   if (estado === 'abrindo') sair();
   $('pasta').click();
@@ -210,7 +272,49 @@ $('mudo').addEventListener('click', () => {
   $('mudo').setAttribute('aria-pressed', sim);
   if (tocador) tocador.silenciar(sim);
 });
-addEventListener('keydown', (evento) => { if (evento.key === 'Escape') pausar(); });
+
+function apertar(tecla, evento) {
+  if (estado !== 'tocando') return; // na contagem as teclas ainda não valem
+  partida.apertar(tecla, tocador.instante(evento.timeStamp));
+}
+/* Pela letra e, em teclado de outro alfabeto, pela posição da tecla. */
+function teclaDoJogo({ key, code, ctrlKey, metaKey, altKey }) {
+  if (!['tocando', 'contagem'].includes(estado) || ctrlKey || metaKey || altKey) return undefined;
+  return TECLAS[key.toLowerCase()] ?? (/^[\x20-\x7e]$/.test(key) ? undefined : TECLAS[(/^Key([A-Z])$/.exec(code) || [])[1]?.toLowerCase()]);
+}
+addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape') pausar();
+  const tecla = teclaDoJogo(evento);
+  if (tecla === undefined) return;
+  evento.preventDefault(); // Espaço também apertaria o botão usado por último
+  if (evento.repeat || luzes.apertadas.has(tecla)) return;
+  luzes.apertadas.add(tecla);
+  apertar(tecla, evento);
+});
+addEventListener('keyup', (evento) => {
+  const tecla = teclaDoJogo(evento);
+  if (tecla === undefined) return;
+  evento.preventDefault();
+  luzes.apertadas.delete(tecla);
+});
+addEventListener('blur', () => luzes.apertadas.clear());
+
+/* Toque: cada dedo que encosta vale uma tecla. A pista sai da posição do dedo, na largura dos alvos. */
+const dedos = new Map();
+$('toques').addEventListener('pointerdown', (evento) => {
+  const caixa = $('pista-do-jogo').getBoundingClientRect();
+  const X = (evento.clientX - caixa.left - caixa.width / 2) / (caixa.width / 2) * ALVO;
+  const tecla = evento.target === $('barra') ? ESPACO : Math.max(0, Math.min(4, Math.floor((X + 1) / 0.4)));
+  evento.preventDefault();
+  dedos.set(evento.pointerId, tecla);
+  luzes.apertadas.add(tecla);
+  apertar(tecla, evento);
+});
+for (const fim of ['pointerup', 'pointercancel']) addEventListener(fim, ({ pointerId }) => {
+  if (dedos.has(pointerId)) luzes.apertadas.delete(dedos.get(pointerId));
+  dedos.delete(pointerId);
+});
+$('toques').addEventListener('contextmenu', (evento) => evento.preventDefault());
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pausar(true);
   else if (estado === 'pausada' && pausadaPelaAba) continuar();

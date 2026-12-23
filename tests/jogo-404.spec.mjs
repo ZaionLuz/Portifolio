@@ -68,9 +68,9 @@ test('each note crosses its own target at its own time', async ({ page }, testIn
   expect(await painted(page, 0.7, [TARGET_1, TARGET_5])).toEqual([false, false]);
   // 0,3 s antes do alvo, em perspectiva, a nota da pista 1 está mais longe e mais perto do centro
   expect(await painted(page, 0.7, [[0.359, 0.338], [0.641, 0.338]])).toEqual([true, false]);
-  expect(await painted(page, 1.03, [TARGET_1, TARGET_5])).toEqual([true, false]);
+  expect(await painted(page, 0.99, [TARGET_1, TARGET_5])).toEqual([true, false]);
   expect(await painted(page, 1.5, [TARGET_1, TARGET_5])).toEqual([false, false]);
-  expect(await painted(page, 2.03, [TARGET_1, TARGET_5])).toEqual([false, true]);
+  expect(await painted(page, 1.99, [TARGET_1, TARGET_5])).toEqual([false, true]);
 });
 
 test('the chosen difficulty decides which notes come down', async ({ page }, testInfo) => {
@@ -78,8 +78,8 @@ test('the chosen difficulty decides which notes come down', async ({ page }, tes
   await open(page, await saveSong(testInfo.outputPath('Faixa')));
   await page.getByRole('radio', { name: 'Fácil' }).check();
   await play(page);
-  expect(await painted(page, 1.03, [TARGET_1])).toEqual([true]);
-  expect(await painted(page, 2.03, [TARGET_5])).toEqual([false]);
+  expect(await painted(page, 0.99, [TARGET_1])).toEqual([true]);
+  expect(await painted(page, 1.99, [TARGET_5])).toEqual([false]);
 });
 
 test('the delay chosen by the player shifts the notes and is remembered', async ({ page }, testInfo) => {
@@ -88,8 +88,8 @@ test('the delay chosen by the player shifts the notes and is remembered', async 
   await open(page, folder);
   await page.getByLabel(/Atraso do som/).fill('300');
   await play(page);
-  expect(await painted(page, 1.03, [TARGET_1])).toEqual([false]);
-  expect(await painted(page, 1.33, [TARGET_1])).toEqual([true]);
+  expect(await painted(page, 0.99, [TARGET_1])).toEqual([false]);
+  expect(await painted(page, 1.29, [TARGET_1])).toEqual([true]);
   await open(page, folder);
   await expect(page.getByLabel(/Atraso do som/)).toHaveValue('300');
   await page.getByLabel(/Atraso do som/).fill('99999');
@@ -156,7 +156,7 @@ test('turning the phone during the count redraws the road in its new size', asyn
   await expect(page.locator('#contagem')).toBeVisible();
 });
 
-test('the song can be muted, left and ends by itself', async ({ page }, testInfo) => {
+test('the song can be muted and left', async ({ page }, testInfo) => {
   await holdClock(page);
   await open(page, await saveSong(testInfo.outputPath('Faixa'), { 'song.wav': wav(3) }));
   await play(page);
@@ -167,9 +167,6 @@ test('the song can be muted, left and ends by itself', async ({ page }, testInfo
   await button(page, 'Sair').click();
   await expect(button(page, 'Jogar')).toBeVisible();
   expect(await painted(page, 1.03, [TARGET_1])).toEqual([false]);
-  await play(page);
-  await painted(page, 4, []);
-  await expect(button(page, 'Jogar')).toBeVisible();
 });
 
 test('a folder with several songs lets the player pick one, even after a broken one', async ({ page }, testInfo) => {
@@ -240,5 +237,193 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     expect(Math.max(...boxes.map(({ bottom }) => bottom))).toBeLessThanOrEqual(viewport.height);
     const covered = await page.evaluate(() => { const road = document.querySelector('.pista'); return getComputedStyle(road).maskImage || 'none'; });
     expect(covered).toBe('none');
+    const overlaps = await page.evaluate(() => {
+      const box = (item) => item.getBoundingClientRect(), road = box(document.querySelector('.pista')), centre = road.left + road.width / 2;
+      const pieces = [...document.querySelectorAll('.placar > *, .comandos button')].map(box);
+      const onRoad = pieces.filter(({ left, right, bottom }) => { const half = road.width / 2 * Math.max(0, bottom - road.top) / road.height; return bottom > road.top && left < centre + half && right > centre - half; });
+      const together = pieces.flatMap((a, i) => pieces.slice(i + 1).filter((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+      const outside = pieces.filter(({ left, right, top, bottom }) => left < 0 || right > innerWidth || top < 0 || bottom > innerHeight);
+      return [onRoad.length, together.length, outside.length];
+    });
+    expect(overlaps).toEqual([0, 0, 0]);
   });
 }
+
+/* Põe o áudio no segundo pedido e aperta as teclas no mesmo instante */
+const press = (page, second, ...keys) => page.evaluate(async ([s, list]) => {
+  window.audioNow = window.starts.at(-1) + s;
+  await new Promise((ok) => requestAnimationFrame(ok));
+  for (const type of ['keydown', 'keyup']) for (const key of list) document.activeElement.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true, cancelable: true }));
+  await new Promise((ok) => requestAnimationFrame(ok));
+}, [second, keys]);
+const score = (page) => page.evaluate(() => ['pontos', 'combo', 'multiplicador'].map((id) => document.getElementById(id).textContent));
+const withNotes = (body, seconds = 20) => ({ 'notes.chart': chart({ ExpertSingle: body }), 'song.wav': wav(seconds) });
+
+test('each key plays its own lane, in any case, and chords need all their keys', async ({ page }, testInfo) => {
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n768 = N 1 0\n1152 = N 2 0\n1536 = N 3 0\n1920 = N 4 0\n2304 = N 7 0\n2688 = N 0 0\n2688 = N 4 0')));
+  await play(page);
+  expect(await score(page)).toEqual(['0', '0', '1x']);
+  for (const [i, key] of ['a', 'S', 'j', 'K', 'l', ' '].entries()) {
+    await press(page, 1 + i, key);
+    expect(await score(page)).toEqual([String((i + 1) * 100), String(i + 1), '1x']);
+  }
+  await press(page, 7, 'a');
+  expect((await score(page))[1]).toBe('6');
+  await press(page, 7.02, 'l');
+  expect(await score(page)).toEqual(['800', '7', '1x']);
+  await expect(page.locator('#julgamento')).toHaveText('Perfeito');
+});
+
+test('a missed note and a key out of time drop the combo and say so', async ({ page }, testInfo) => {
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n768 = N 0 0\n1152 = N 0 0')));
+  await play(page);
+  const energy = () => page.locator('#energia').evaluate((bar) => new DOMMatrix(getComputedStyle(bar).transform).a);
+  await press(page, 1, 'a');
+  const before = await energy();
+  await press(page, 1.5, 'j');
+  await expect(page.locator('#julgamento')).toHaveText('Fora de hora');
+  expect((await score(page))[1]).toBe('0');
+  await press(page, 2, 'a');
+  await press(page, 3.2);
+  await expect(page.locator('#julgamento')).toHaveText('Errou');
+  expect(await score(page)).toEqual(['200', '0', '1x']);
+  await expect.poll(energy).toBeLessThan(before);
+});
+
+test('keys do nothing outside the song, and shortcuts of the browser are left alone', async ({ page }, testInfo) => {
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa')));
+  await page.getByLabel(/Atraso do som/).fill('');
+  await page.getByLabel(/Atraso do som/).pressSequentially('20');
+  await expect(page.getByLabel(/Atraso do som/)).toHaveValue('20');
+  await play(page);
+  const taken = (init) => page.evaluate((options) => !document.body.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...options })), init);
+  expect(await taken({ key: 'a' })).toBe(true);
+  expect(await taken({ key: 'a', ctrlKey: true })).toBe(false);
+  expect(await taken({ key: 's', metaKey: true })).toBe(false);
+  expect(await taken({ key: 'q' })).toBe(false);
+  expect(await taken({ key: 'Tab' })).toBe(false);
+  await page.keyboard.press('Escape');
+  expect(await taken({ key: 'a' })).toBe(false);
+});
+
+test('the space bar plays the open note even right after using a button', async ({ page }, testInfo) => {
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 7 0')));
+  await play(page);
+  await button(page, 'Sem som').click();
+  await press(page, 1); // só leva o áudio até a nota
+  await page.keyboard.press('Space');
+  await expect(page.locator('#combo')).toHaveText('1');
+  await expect(button(page, 'Sem som')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('several fingers play a chord and the open note has its own button', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 900, height: 700 }, reducedMotion: 'reduce' }), page = await context.newPage();
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n384 = N 2 0\n384 = N 4 0\n768 = N 7 0')));
+  await expect(button(page, 'Jogar')).toBeEnabled();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await play(page);
+  const fingers = await context.newCDPSession(page);
+  const touch = async (second, points) => {
+    await page.evaluate((s) => { window.audioNow = window.starts.at(-1) + s; }, second);
+    await fingers.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points.map(({ x, y }, id) => ({ x, y, id })) });
+    await fingers.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  const targets = await page.evaluate(() => [...document.querySelectorAll('.pista .alvo')].map((target) => { const box = target.getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; }));
+  await touch(1, [targets[0], targets[2], targets[4]]);
+  await expect(page.locator('#combo')).toHaveText('1');
+  const bar = await page.locator('#barra').boundingBox();
+  await touch(2, [{ x: bar.x + bar.width / 2, y: bar.y + bar.height / 2 }]);
+  await expect(page.locator('#combo')).toHaveText('2');
+  await expect(page.locator('#pontos')).toHaveText('400');
+  await context.close();
+});
+
+for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 740, height: 360 }]) {
+  test(`on a ${viewport.width}x${viewport.height} touch screen the bar, the targets, the judgement and the result have their own room`, async ({ browser }, testInfo) => {
+    const context = await browser.newContext({ hasTouch: true, viewport: { width: 900, height: 700 }, reducedMotion: 'reduce' }), page = await context.newPage();
+    await holdClock(page);
+    await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 7 0\n768 = N 0 0', 5)));
+    await expect(button(page, 'Jogar')).toBeEnabled();
+    await page.setViewportSize(viewport);
+    await play(page);
+    await press(page, 1.5, 'j');
+    const { targets, bar, words, road } = await page.evaluate(() => {
+      const box = (item) => { const { top, bottom } = item.getBoundingClientRect(); return { top, bottom }; }, all = [...document.querySelectorAll('.pista .alvo')].map(box);
+      return { targets: { top: Math.min(...all.map(({ top }) => top)), bottom: Math.max(...all.map(({ bottom }) => bottom)) }, bar: box(document.querySelector('#barra')), words: box(document.querySelector('#julgamento')), road: box(document.querySelector('.pista')) };
+    });
+    expect(targets.bottom).toBeLessThanOrEqual(bar.top);
+    expect(bar.bottom - bar.top).toBeGreaterThanOrEqual(44);
+    expect(bar.bottom).toBeLessThanOrEqual(viewport.height);
+    expect(words.bottom).toBeLessThanOrEqual(targets.top);
+    expect(road.bottom - road.top).toBeGreaterThan(viewport.height * 0.42);
+    await press(page, 5.6);
+    await expect(page.locator('#resultado')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    for (const name of ['Jogar de novo', 'Outra música']) { await button(page, name).scrollIntoViewIfNeeded(); await expect(button(page, name)).toBeInViewport({ ratio: 1 }); }
+    await context.close();
+  });
+}
+
+test('the end of the song shows the result, keeps the best score and lets the player go again', async ({ page }, testInfo) => {
+  await holdClock(page);
+  const folder = await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n768 = N 1 0\n1152 = N 2 0\n1536 = N 3 0', 5));
+  await open(page, folder);
+  await play(page);
+  await press(page, 1, 'a'); await press(page, 2, 's'); await press(page, 3, 'j'); await press(page, 5.6);
+  const result = page.locator('#resultado');
+  await expect(page.getByRole('heading', { name: 'Recorde novo!' })).toBeFocused();
+  await expect(result).toContainText('300');
+  await expect(result).toContainText('75%');
+  for (const [term, value] of [['Maior combo', '3'], ['Recorde', '300'], ['Perfeito', '3'], ['Bom', '0'], ['Errou', '1']]) await expect(result.locator('div', { has: page.getByText(term, { exact: true }) }).locator('dd')).toHaveText(value);
+  await page.keyboard.press('Space'); // a última tecla da música não pode recomeçar sozinha
+  await expect(result).toBeVisible();
+  await page.getByRole('button', { name: /inglês/ }).click();
+  await expect(result).toContainText('Best combo');
+  await expect(page.getByRole('heading', { name: 'New best score!' })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('zaion.recordes'))).not.toMatch(/Título|Fulana/);
+  await button(page, 'Play again').click();
+  await expect(button(page, 'Pause')).toBeVisible();
+  expect(await score(page)).toEqual(['0', '0', '1x']);
+  await press(page, 1, 'a'); await press(page, 5.6);
+  await expect(page.getByRole('heading', { name: 'End of the song' })).toBeVisible();
+  await expect(result.locator('div', { has: page.getByText('Best score', { exact: true }) }).locator('dd')).toHaveText('300');
+  await expect(button(page, 'Another song')).toBeVisible();
+});
+
+test('leaving in the middle keeps no score', async ({ page }, testInfo) => {
+  await holdClock(page);
+  await open(page, await saveSong(testInfo.outputPath('Faixa')));
+  await play(page);
+  await press(page, 1, 'a');
+  await button(page, 'Sair').click();
+  await expect(page.locator('#resultado')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('zaion.recordes'))).toBeNull();
+});
+
+test('a robot that plays in time with the real audio hits every note, and nobody playing misses them all', async ({ page }, testInfo) => {
+  const notes = Array.from({ length: 24 }, (_, i) => [384 + i * 36, i % 5]);
+  await page.addInitScript(() => {
+    const Original = window.AudioContext, start = AudioBufferSourceNode.prototype.start;
+    window.AudioContext = class extends Original { constructor(...args) { super(...args); window.audio = this; } };
+    AudioBufferSourceNode.prototype.start = function (when) { window.startedAt = when; return start.call(this, when); };
+  });
+  await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes(notes.map(([tick, lane]) => `${tick} = N ${lane} 0`).join('\n'), 4)));
+  await play(page);
+  await page.evaluate(async (list) => {
+    for (const [tick, lane] of list) {
+      while (audio.currentTime - audio.outputLatency - startedAt < tick / 384) await new Promise((ok) => setTimeout(ok, 1));
+      for (const type of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(type, { key: 'asjkl'[lane], bubbles: true, cancelable: true }));
+    }
+  }, notes);
+  const count = (term) => page.locator('#resultado div', { has: page.getByText(term, { exact: true }) }).locator('dd');
+  await expect(count('Errou')).toHaveText('0');
+  await expect(count('Maior combo')).toHaveText('24');
+  await button(page, 'Jogar de novo').click();
+  await expect(count('Errou')).toHaveText('24', { timeout: 15000 });
+  await expect(page.locator('#resultado')).toContainText('0%');
+});
