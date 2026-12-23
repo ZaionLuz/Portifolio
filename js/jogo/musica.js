@@ -1,5 +1,6 @@
 /* Junta os arquivos de uma música no que o jogo precisa para tocar. Recebe bytes e não mexe na página. */
 import { lerChart } from './chart.js';
+import { lerMidi } from './midi.js';
 import { lerSongIni } from './song-ini.js';
 
 /* Alguns arquivos anunciam a codificação nos primeiros bytes. Os outros são UTF-8 ou, se antigos, texto do Windows. */
@@ -16,11 +17,13 @@ function decodificar(arquivo) {
 const MARCAS = /<(?:#[0-9a-f]+|\/?(?:b|i|u|s|sup|sub|color|size|alpha|mark|gradient|font)(?:=[^>]*)?)>/gi;
 const limpar = (texto) => (texto || '').replace(MARCAS, '').trim();
 
-/* chart e ini são o conteúdo dos arquivos, em ArrayBuffer ou Uint8Array; o ini pode faltar.
+/* chart, midi e ini são o conteúdo dos arquivos, em ArrayBuffer ou Uint8Array. Basta um dos dois primeiros, e o ini pode faltar.
    Os tempos saem em segundos do áudio, já com o atraso da música, e podem ser negativos. */
-export function lerMusica({ chart, ini }) {
+export function lerMusica({ chart, midi, ini }) {
   const extra = ini ? lerSongIni(decodificar(ini)) : new Map();
-  const { campos, dificuldades, batidas } = lerChart(decodificar(chart), Number(extra.get('delay')) || 0);
+  const delay = Number(extra.get('delay')) || 0, corte = extra.get('sustain_cutoff_threshold');
+  const { campos, dificuldades, batidas } = chart ? lerChart(decodificar(chart), delay)
+    : lerMidi(new Uint8Array(midi), delay, corte ? Number(corte) || 0 : undefined);
   const primeiro = (...opcoes) => opcoes.map(limpar).find(Boolean) || null;
   return {
     titulo: primeiro(extra.get('name'), campos.get('Name')),

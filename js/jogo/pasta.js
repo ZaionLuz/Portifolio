@@ -6,18 +6,20 @@ const FORMATOS = ['ogg', 'opus', 'mp3', 'm4a', 'wav', 'flac']; // na ordem de pr
 const FAIXAS = ['song', 'rhythm', 'bass', 'keys', 'crowd', 'drums', 'drums_1', 'drums_2', 'drums_3', 'drums_4', 'vocals', 'vocals_1', 'vocals_2',
   'vocals_explicit', 'vocals_explicit_1', 'vocals_explicit_2'];
 
-/* Recebe [{ caminho, arquivo }]. Cada pasta com notes.chart é uma música. */
+/* Recebe [{ caminho, arquivo }]. Cada pasta com notes.chart ou notes.mid é uma música, e cada .sng também. */
 export function separarMusicas(arquivos) {
-  const pastas = new Map();
+  const pastas = new Map(), musicas = [];
   for (const { caminho, arquivo } of arquivos) {
-    const partes = caminho.split('/'), nome = partes.pop().toLowerCase(), pasta = partes.join('/');
+    const partes = caminho.split('/'), original = partes.pop(), nome = original.toLowerCase(), pasta = partes.join('/');
+    if (nome.endsWith('.sng')) { musicas.push({ nome: original.slice(0, -4), caminho: caminho.slice(0, -4), sng: arquivo }); continue; }
     if (!pastas.has(pasta)) pastas.set(pasta, new Map());
     pastas.get(pasta).set(nome, arquivo);
   }
-  const musicas = [...pastas].filter(([, nomes]) => nomes.has('notes.chart')).map(([pasta, nomes]) => ({
-    nome: pasta.split('/').pop(), chart: nomes.get('notes.chart'), ini: nomes.get('song.ini'), arquivos: nomes
-  }));
-  if (!musicas.length) throw new ErroDeMusica([...pastas.values()].some((nomes) => nomes.has('notes.mid')) ? 'so-midi' : 'sem-chart');
+  for (const [pasta, nomes] of pastas) {
+    const chart = nomes.get('notes.chart'), midi = nomes.get('notes.mid');
+    if (chart || midi) musicas.push({ nome: pasta.split('/').pop(), caminho: pasta, chart, midi, ini: nomes.get('song.ini'), arquivos: nomes });
+  }
+  if (!musicas.length) throw new ErroDeMusica('sem-chart');
   return musicas.sort((a, b) => a.nome.localeCompare(b.nome));
 }
 

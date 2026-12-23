@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { midi, named, note, sng } from './arquivos-de-musica.mjs';
 import { execFile } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -47,18 +48,19 @@ test('a song without a title, or that did not open, goes by the name of its own 
   await save(folder, { 'notes.chart': chart });
   expect((await run(folder)).stdout).toMatch(/^Pasta da música\n/);
   await save(folder, { 'notes.chart': 'nada aqui' });
-  expect((await run(folder)).stdout).toContain('\nPasta da música: Não consegui ler o notes.chart');
+  expect((await run(folder)).stdout).toContain('\nPasta da música: Não consegui ler as notas');
 });
 
 test('checking a whole library sums it up and says which songs did not open', async ({}, testInfo) => {
   const folder = testInfo.outputPath('biblioteca');
   await save(path.join(folder, 'Rock', 'Boa'), { 'Notes.chart': chart });
   await save(path.join(folder, 'Rock', 'Ruim'), { 'notes.chart': 'nada aqui' });
-  await save(path.join(folder, 'Só midi'), { 'notes.mid': 'MThd' });
+  await save(path.join(folder, 'Midi'), { 'notes.mid': midi([named('PART GUITAR', note(480, 96))]) });
+  await save(folder, { 'Inteira.sng': sng({ name: 'Em um só' }, { 'notes.mid': midi([named('PART GUITAR', note(480, 60))]) }) });
   const { code, stdout } = await run(folder);
   expect(stdout).toContain(path.join('Rock', 'Boa'));
-  expect(stdout).toMatch(/Ruim: Não consegui ler o notes\.chart/);
-  expect(stdout).toContain('1 música lida, 1 não abriu, 1 só com notes.mid');
+  expect(stdout).toMatch(/Ruim: Não consegui ler as notas/);
+  expect(stdout).toContain('3 músicas lidas, 1 não abriu.');
   expect(code).toBe(1);
 });
 

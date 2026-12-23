@@ -1,9 +1,12 @@
 /* Confere se o leitor do jogo entende uma música ou uma biblioteca inteira do Clone Hero no seu computador.
    Uso: node scripts/conferir-musica.mjs "pasta da música"
    Só lê os arquivos: nada é copiado, alterado nem enviado. */
-import { readdir, readFile } from 'node:fs/promises';
+import { openAsBlob } from 'node:fs';
+import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { lerMusica } from '../js/jogo/musica.js';
+import { separarMusicas } from '../js/jogo/pasta.js';
+import { abrirSng } from '../js/jogo/sng.js';
 import { mensagemDoErro } from '../js/jogo/erros.js';
 
 const USO = 'Uso: node scripts/conferir-musica.mjs "pasta da música"';
@@ -22,32 +25,30 @@ function resumir({ id, notas }) {
 }
 
 const raiz = process.argv[2];
-const arquivos = raiz ? await readdir(raiz, { recursive: true }).catch(() => []) : [];
-const pastas = new Map(); // pasta -> nome em minúsculas -> caminho completo
-for (const arquivo of arquivos) {
-  const pasta = path.dirname(arquivo);
-  if (!pastas.has(pasta)) pastas.set(pasta, new Map());
-  pastas.get(pasta).set(path.basename(arquivo).toLowerCase(), path.join(raiz, arquivo));
-}
+const nomes = raiz ? await readdir(raiz, { recursive: true, withFileTypes: true }).catch(() => []) : [];
+const arquivos = nomes.filter((item) => item.isFile()).map((item) => {
+  const completo = path.join(item.parentPath, item.name);
+  const caminho = path.join(path.basename(path.resolve(raiz)), path.relative(raiz, completo)).split(path.sep).join('/');
+  const abrir = () => openAsBlob(completo); // só abre do disco a música que está sendo conferida
+  return { caminho, arquivo: { abrir, arrayBuffer: async () => (await abrir()).arrayBuffer() } };
+});
+let musicas = [];
+try { musicas = separarMusicas(arquivos); } catch { /* nenhuma música: cai na explicação de uso */ }
 
-let lidas = 0, soMidi = 0;
+let lidas = 0;
 const recusadas = [];
-for (const [pasta, nomes] of pastas) {
-  if (!nomes.has('notes.chart')) { soMidi += nomes.has('notes.mid'); continue; }
-  const nome = pasta === '.' ? path.basename(path.resolve(raiz)) : pasta;
+for (const musica of musicas) {
   try {
-    const { titulo, artista, autor, dificuldades } = lerMusica({
-      chart: await readFile(nomes.get('notes.chart')),
-      ini: nomes.has('song.ini') ? await readFile(nomes.get('song.ini')) : undefined
-    });
-    console.log(`${artista && titulo ? `${artista} - ${titulo}` : titulo || nome}${autor ? ` (chart de ${autor})` : ''}`);
+    const { chart, midi, ini } = musica.sng ? await abrirSng(await musica.sng.abrir()) : musica;
+    const [notas, notasMidi, extra] = await Promise.all([chart, midi, ini].map((arquivo) => arquivo && arquivo.arrayBuffer()));
+    const { titulo, artista, autor, dificuldades } = lerMusica({ chart: notas, midi: notasMidi, ini: extra });
+    console.log(`${artista && titulo ? `${artista} - ${titulo}` : titulo || musica.caminho}${autor ? ` (chart de ${autor})` : ''}`);
     console.log(dificuldades.map(resumir).join('\n'));
     lidas++;
-  } catch (erro) { recusadas.push(`${nome}: ${mensagemDoErro(erro, 'pt')}`); }
+  } catch (erro) { recusadas.push(`${musica.caminho}: ${mensagemDoErro(erro, 'pt')}`); }
 }
 
 if (recusadas.length) console.log(`\nNão abriram:\n${recusadas.join('\n')}`);
-if (lidas + recusadas.length + soMidi) {
-  console.log(`\n${contar(lidas, 'música lida', 'músicas lidas')}, ${contar(recusadas.length, 'não abriu', 'não abriram')}, ${soMidi} só com notes.mid (esse formato fica para depois).`);
-} else console.log(`Nenhuma música encontrada.\n${USO}`);
+if (musicas.length) console.log(`\n${contar(lidas, 'música lida', 'músicas lidas')}, ${contar(recusadas.length, 'não abriu', 'não abriram')}.`);
+else console.log(`Nenhuma música encontrada.\n${USO}`);
 process.exitCode = lidas && !recusadas.length ? 0 : 1;

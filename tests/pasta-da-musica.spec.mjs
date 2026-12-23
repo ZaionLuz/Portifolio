@@ -31,8 +31,10 @@ test('loose files count as one song and song.ini may be missing', () => {
 });
 
 test('a library lists each song in name order without mixing their files', () => {
-  const songs = separarMusicas(files('Songs/B/notes.chart', 'Songs/B/song.ogg', 'Songs/A/song.mp3', 'Songs/A/notes.chart', 'Songs/C/notes.mid', 'Songs/leia.txt'));
-  expect(songs.map(({ nome }) => nome)).toEqual(['A', 'B']);
+  const songs = separarMusicas(files('Songs/B/notes.chart', 'Songs/B/song.ogg', 'Songs/A/song.mp3', 'Songs/A/notes.chart', 'Songs/C/notes.mid', 'Songs/C/song.ogg', 'Songs/D.sng', 'Songs/leia.txt'));
+  expect(songs.map(({ nome }) => nome)).toEqual(['A', 'B', 'C', 'D']);
+  expect(songs[2]).toMatchObject({ midi: 'Songs/C/notes.mid', chart: undefined });
+  expect(songs[3].sng).toBe('Songs/D.sng');
   expect(escolherSons(songs[0]).banda).toEqual(['Songs/A/song.mp3']);
   expect(escolherSons(songs[1]).banda).toEqual(['Songs/B/song.ogg']);
 });
@@ -40,7 +42,6 @@ test('a library lists each song in name order without mixing their files', () =>
 test('a folder without a readable song says why', () => {
   expect(refusal(() => separarMusicas([]))).toBe('sem-chart');
   expect(refusal(() => separarMusicas(files('Fotos/praia.jpg')))).toBe('sem-chart');
-  expect(refusal(() => separarMusicas(files('X/notes.mid', 'X/song.ogg')))).toBe('so-midi');
   expect(refusal(() => sounds(['capa.png']))).toBe('sem-audio');
   expect(refusal(() => sounds(['preview.ogg']))).toBe('sem-audio');
 });

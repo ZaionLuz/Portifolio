@@ -1,32 +1,36 @@
 /* Motivos para uma música não abrir. O código fica no erro; o texto muda com o idioma da página. */
 const MENSAGENS = {
   'arquivo-ilegivel': {
-    pt: 'Não consegui ler o notes.chart. Ele parece vazio, corrompido ou de outro formato.',
-    en: 'I couldn\'t read notes.chart. It looks empty, corrupted or in another format.'
+    pt: 'Não consegui ler as notas dessa música. O arquivo parece vazio, corrompido ou de outro formato.',
+    en: 'I couldn\'t read this song\'s notes. The file looks empty, corrupted or in another format.'
   },
   'sem-resolucao': {
-    pt: 'O notes.chart não diz a resolução das notas (Resolution), então não dá para saber o tempo delas.',
-    en: 'notes.chart doesn\'t state the note resolution (Resolution), so the timing can\'t be worked out.'
+    pt: 'O arquivo de notas não diz a resolução delas (Resolution), então não dá para saber o tempo de cada uma.',
+    en: 'The notes file doesn\'t state its resolution (Resolution), so the timing can\'t be worked out.'
   },
   'bpm-invalido': {
-    pt: 'O notes.chart tem um trecho com BPM zero, então não dá para saber o tempo das notas.',
-    en: 'notes.chart has a section with a BPM of zero, so the timing can\'t be worked out.'
+    pt: 'O arquivo de notas tem um trecho com BPM zero, então não dá para saber o tempo das notas.',
+    en: 'The notes file has a section with a BPM of zero, so the timing can\'t be worked out.'
   },
   'sem-guitarra': {
     pt: 'Essa música não tem notas de guitarra solo de 5 pistas. Tente outra.',
     en: 'This song has no 5-lane lead guitar notes. Try another one.'
   },
   'sem-chart': {
-    pt: 'Não achei um notes.chart aí. Escolha a pasta da música, com o notes.chart e o áudio dentro.',
-    en: 'I couldn\'t find a notes.chart there. Choose the song\'s folder, with notes.chart and the audio inside.'
+    pt: 'Não achei música aí. Escolha uma pasta com notes.chart ou notes.mid e o áudio dentro, ou com arquivos .sng.',
+    en: 'I couldn\'t find a song there. Choose a folder with notes.chart or notes.mid and the audio inside, or with .sng files.'
   },
-  'so-midi': {
-    pt: 'Essa música usa notes.mid, que o jogo ainda não lê. Tente uma que tenha notes.chart.',
-    en: 'This song uses notes.mid, which the game can\'t read yet. Try one that has notes.chart.'
+  'sng-invalido': {
+    pt: 'Esse arquivo .sng parece incompleto ou corrompido. Tente baixar de novo ou escolher outro.',
+    en: 'This .sng file looks incomplete or corrupted. Try downloading it again or choosing another one.'
+  },
+  'sem-rede': {
+    pt: 'Não consegui baixar essa música. Confira a internet e tente de novo.',
+    en: 'I couldn\'t download this song. Check your connection and try again.'
   },
   'sem-audio': {
-    pt: 'Achei as notas, mas não o áudio. Ele precisa estar junto do notes.chart, como song.ogg ou song.mp3.',
-    en: 'I found the notes but not the audio. It has to be next to notes.chart, as song.ogg or song.mp3.'
+    pt: 'Achei as notas, mas não o áudio. Ele precisa estar junto do arquivo de notas, como song.ogg ou song.mp3.',
+    en: 'I found the notes but not the audio. It has to be next to the notes file, as song.ogg or song.mp3.'
   },
   'audio-nao-suportado': {
     pt: 'Este navegador não conseguiu abrir o áudio dessa música. Tente em outro navegador ou com um arquivo .mp3.',

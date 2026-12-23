@@ -1,11 +1,11 @@
 /* Lê o texto de um notes.chart: o mapa de tempo e as notas da guitarra solo.
    Formato: https://github.com/TheNathannator/GuitarGame_ChartFormats */
 import { ErroDeMusica } from './erros.js';
+import { criarRelogio, lerBatidas } from './tempo.js';
 
 const DIFICULDADES = [['easy', 'EasySingle'], ['medium', 'MediumSingle'], ['hard', 'HardSingle'], ['expert', 'ExpertSingle']];
 const ULTIMA_PISTA = 4;
 const NOTA_ABERTA = 7;
-const MAXIMO_DE_BATIDAS = 20000; // mais de duas horas de música; segura arquivos com um tick absurdo
 
 /* "[Nome]" abre uma seção e "}" fecha; o que estiver fora delas é ignorado */
 function separarSecoes(texto) {
@@ -32,31 +32,13 @@ function lerCampos(linhas) {
   return campos;
 }
 
-/* Devolve a função que troca ticks por segundos do áudio. Cada trecho guarda quando começa e quanto dura um tick nele. */
-function criarRelogio(resolucao, atraso, linhas) {
-  const duracaoDoTick = (bpm) => 60 / (bpm * resolucao);
+function lerBpms(linhas) {
   const mudancas = [];
   for (const linha of linhas) {
     const mudanca = /^(\d{1,12})\s*=\s*B\s+(\d{1,12})/.exec(linha);
     if (mudanca) mudancas.push({ tick: Number(mudanca[1]), bpm: Number(mudanca[2]) / 1000 });
   }
-  mudancas.sort((a, b) => a.tick - b.tick);
-
-  const trechos = [{ tick: 0, inicio: atraso, porTick: duracaoDoTick(120) }]; // sem BPM escrito, o formato manda usar 120
-  const noTrecho = (trecho, tick) => trecho.inicio + (tick - trecho.tick) * trecho.porTick;
-  for (const { tick, bpm } of mudancas) {
-    if (!bpm) throw new ErroDeMusica('bpm-invalido');
-    trechos.push({ tick, inicio: noTrecho(trechos[trechos.length - 1], tick), porTick: duracaoDoTick(bpm) });
-  }
-
-  return (tick) => {
-    let de = 0, ate = trechos.length - 1; // busca binária pelo último trecho que já começou
-    while (de < ate) {
-      const meio = Math.ceil((de + ate) / 2);
-      if (trechos[meio].tick <= tick) de = meio; else ate = meio - 1;
-    }
-    return noTrecho(trechos[de], tick);
-  };
+  return mudancas;
 }
 
 /* Notas no mesmo tick são um acorde só. A duração do acorde é a da nota mais longa dele. */
@@ -83,17 +65,6 @@ function lerNotas(linhas, segundos) {
   });
 }
 
-/* O segundo de cada batida (um quarto de nota), do começo até a última nota. */
-function lerBatidas(resolucao, segundos, fim) {
-  const batidas = [];
-  while (batidas.length < MAXIMO_DE_BATIDAS) {
-    const tempo = segundos(batidas.length * resolucao);
-    if (tempo > fim) break;
-    batidas.push(tempo);
-  }
-  return batidas;
-}
-
 /* O atraso empurra as notas para depois no áudio. O delay do song.ini vem em milissegundos e, quando existe,
    vale no lugar do Offset do chart, que vem em segundos. Os dois não se somam: é a mesma regra do YARG. */
 export function lerChart(texto, delay = 0) {
@@ -103,11 +74,10 @@ export function lerChart(texto, delay = 0) {
   const resolucao = Number(campos.get('Resolution'));
   if (!(resolucao > 0)) throw new ErroDeMusica('sem-resolucao');
   const atraso = delay ? delay / 1000 : Number(campos.get('Offset')) || 0;
-  const segundos = criarRelogio(resolucao, atraso, secoes.get('SyncTrack') || []);
+  const segundos = criarRelogio(resolucao, atraso, lerBpms(secoes.get('SyncTrack') || []));
   const dificuldades = DIFICULDADES
     .map(([id, secao]) => ({ id, notas: lerNotas(secoes.get(secao) || [], segundos) }))
     .filter(({ notas }) => notas.length);
   if (!dificuldades.length) throw new ErroDeMusica('sem-guitarra');
-  const fim = Math.max(...dificuldades.map(({ notas }) => notas[notas.length - 1].tempo));
-  return { campos, dificuldades, batidas: lerBatidas(resolucao, segundos, fim) };
+  return { campos, dificuldades, batidas: lerBatidas(resolucao, segundos, dificuldades) };
 }
