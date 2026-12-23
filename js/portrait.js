@@ -1,5 +1,5 @@
 /* Retrato em código: a foto é redesenhada com o texto deste próprio arquivo.
-   Na chegada o código vira foto; o mouse abre uma lente; ao rolar, a foto volta a ser código.
+   Na chegada o código vira foto; ao rolar, a foto volta a ser código.
    Só desenha enquanto algo muda. Sem WebGL ou com movimento reduzido, fica a foto normal. */
 (function retrato() {
   "use strict";
@@ -14,14 +14,13 @@
   var VERT = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
   var FRAG = [
     "precision highp float;varying vec2 v;",
-    "uniform sampler2D foto,texto;uniform vec2 grade,ponto;uniform float codigo,lente,tempo;",
+    "uniform sampler2D foto,texto;uniform vec2 grade;uniform float codigo,tempo;",
     "float h(vec2 c){return fract(sin(dot(c,vec2(127.1,311.7)))*43758.5453);}",
     "void main(){",
     " vec2 c=floor(v*grade),m=(c+.5)/grade;float r=h(c);",
     /* varredura diagonal com borda irregular, célula por célula */
     " float s=codigo*1.5-.25-(m.y*.55+m.x*.15+r*.3);",
-    " float d=lente-distance(m,ponto)-(r-.5)*.07;",
-    " float a=max(s*8.,d*26.);float k=clamp(a,0.,1.);",
+    " float a=s*8.;float k=clamp(a,0.,1.);",
     " vec4 f=texture2D(foto,v);",
     " float l=dot(texture2D(foto,m).rgb,vec3(.3,.59,.11));l=pow(smoothstep(.04,.72,l),.8);",
     " float borda=(1.-smoothstep(0.,1.6,abs(a-.5)));",
@@ -40,7 +39,7 @@
   canvas.className = "portrait-code";
   canvas.setAttribute("aria-hidden", "true");
   var gl = null, U = {};
-  var state = { code: 1, scroll: 0, lens: 0, lensTo: 0, x: .5, y: .5, tx: .5, ty: .5 };
+  var state = { code: 1, scroll: 0 };
   var introAt = 0, frame = 0, visible = true, lost = false;
 
   function shader(type, source) {
@@ -83,7 +82,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, "p");
     gl.vertexAttribPointer(gl.getAttribLocation(prog, "p"), 2, gl.FLOAT, false, 0, 0);
-    ["foto", "texto", "grade", "ponto", "codigo", "lente", "tempo"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ["foto", "texto", "grade", "codigo", "tempo"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     texture(0, photo); texture(1, sourcePage());
     gl.uniform1i(U.foto, 0); gl.uniform1i(U.texto, 1); gl.uniform2f(U.grade, COLS, ROWS);
     return true;
@@ -102,13 +101,10 @@
     canvas.style.opacity = "1";
     var t = Math.max(0, Math.min(1, (now - introAt) / 2100));
     state.code = Math.max(1 - ease(t), state.scroll);
-    state.lens += (state.lensTo - state.lens) * .14;
-    state.x += (state.tx - state.x) * .2; state.y += (state.ty - state.y) * .2;
-    gl.uniform1f(U.codigo, state.code); gl.uniform1f(U.lente, state.lens);
-    gl.uniform2f(U.ponto, state.x, state.y); gl.uniform1f(U.tempo, now / 1000 % 100);
+    gl.uniform1f(U.codigo, state.code);
+    gl.uniform1f(U.tempo, now / 1000 % 100);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    var moving = t < 1 || state.lensTo > 0 || state.lens > .004;
-    if (moving) ask();
+    if (t < 1) ask();
   }
   function ask() { if (!frame) frame = requestAnimationFrame(draw); }
   function onScroll() {

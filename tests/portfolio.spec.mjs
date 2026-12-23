@@ -413,6 +413,23 @@ test('reduced motion keeps the portrait still while manual controls work', async
   await expect(page.locator('.orb-tools-list')).toContainText('JavaScript');
   await expect(page.locator('.orb-tools-list')).toContainText('Python');
 });
+test('settled portrait shows only the photo, with no letters left on the face', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/Portifolio/');
+  await page.waitForSelector('.portrait-code');
+  await page.waitForTimeout(3200);
+  const letras = await page.evaluate(async () => {
+    const tela = document.querySelector('.portrait-code'), foto = document.querySelector('.identity-photo'), n = 160;
+    const ler = (fonte) => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.drawImage(fonte, 0, 0, n, n); return x.getImageData(0, 0, n, n).data; };
+    dispatchEvent(new Event('resize'));
+    await new Promise((ok) => requestAnimationFrame(ok));
+    const a = ler(tela), b = ler(foto); let diferentes = 0;
+    for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 40) diferentes++;
+    return { diferentes, pintou: a.some((v, i) => i % 4 < 3 && v > 60) };
+  });
+  expect(letras).toEqual({ diferentes: 0, pintou: true });
+});
+
 test('portrait stays on the photo until the visitor turns it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion:'no-preference' });
   await ready(page);
