@@ -99,7 +99,7 @@ test.describe('real audio in the browser', () => {
     await page.goto('./');
     const heard = await page.evaluate(async (song) => {
       const { abrirSom, criarTocador } = await import('/Portifolio/js/jogo/som.js');
-      const context = new AudioContext(), ear = context.createAnalyser(), samples = new Float32Array(ear.fftSize = 8192);
+      const context = new AudioContext(), ear = context.createAnalyser(), samples = new Float32Array(ear.fftSize = 32768) /* 0,7 s: não perde o bipe com a máquina ocupada */;
       const connect = AudioNode.prototype.connect;
       AudioNode.prototype.connect = function (to, ...rest) { if (to === context.destination) connect.call(this, ear); return connect.call(this, to, ...rest); };
       const player = criarTocador(context, await abrirSom(context, { banda: [new Blob([new Uint8Array(song)])], guitarra: null }));
@@ -115,7 +115,7 @@ test.describe('real audio in the browser', () => {
             // quando o bipe saiu, no relógio do áudio, trazido para o relógio do jogo
             const ago = (samples.length - at) / context.sampleRate;
             beeps.push(clock - ago + (context.outputLatency || 0));
-            quietUntil = now + 0.5;
+            quietUntil = now + 0.8;
           }
           if (!paused && clock > 1.3) {
             paused = true;

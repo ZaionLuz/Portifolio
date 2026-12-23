@@ -24,12 +24,13 @@ const play = async (page) => {
 };
 /* Leva o áudio até um segundo da música e diz se há desenho em um ponto da pista (x e y de 0 a 1) */
 const painted = async (page, second, points) => {
-  await page.evaluate((s) => { window.audioNow = window.starts.at(-1) + s; }, second);
-  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
-  return page.evaluate((list) => {
+  // lê logo depois do quadro que recebeu o salto: nos seguintes o relógio da tela já andou sozinho um pouco
+  return page.evaluate(async ([s, list]) => {
+    window.audioNow = window.starts.at(-1) + s;
+    await new Promise((ok) => requestAnimationFrame(ok));
     const canvas = document.querySelector('#pista-do-jogo');
     return list.map(([x, y]) => canvas.getContext('2d').getImageData(Math.round(x * canvas.width), Math.round(y * canvas.height), 1, 1).data[3] > 60);
-  }, points);
+  }, [second, points]);
 };
 const TARGET_1 = [0.169, 0.80], TARGET_5 = [0.86, 0.80];
 
