@@ -136,11 +136,11 @@ export function criarPista(tela) {
       pincel.stroke();
       if (!SO_TOQUE.matches) letras();
       acender(luzes, agora);
+      faiscas.ver(agora, faisca); // atrás das notas, para não cobrir a próxima
       while (primeira < notas.length && notas[primeira].tempo + Math.max(BRILHO, notas[primeira].duracao) < agora) primeira++;
       let ultima = primeira;
       while (ultima < notas.length && notas[ultima].tempo < limite) ultima++;
       for (let i = ultima - 1; i >= primeira; i--) desenharNota(notas[i], agora); // do fundo para a frente
-      faiscas.ver(agora, faisca);
       pincel.globalAlpha = 1;
     }
   };
