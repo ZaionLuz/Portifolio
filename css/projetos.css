@@ -308,6 +308,7 @@ html[data-theme="light"] #project-grid .project-card{background:var(--surface);b
 #project-grid [data-project-card="barbermanager"]{--pc:#17123A;--pl:#4A3AA8}
 #project-grid [data-project-card="fantasy"]{--pc:#0D1730;--pl:#B4561C}
 #project-grid [data-project-card="libras"]{--pc:#2C061C;--pl:#A8701A}
+#project-grid [data-project-card="leitorlabial"]{--pc:#06222C;--pl:#1F7A6B}
 #project-grid [data-project-card="helly"]{--pc:#14110A;--pl:#7A5C1E}
 #project-grid [data-project-card="marta"]{--pc:#7A3B48;--pl:#E0A98A}
 #project-grid [data-project-card="seudente"]{--pc:#1B2D52;--pl:#B51F33}

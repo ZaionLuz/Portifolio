@@ -6,6 +6,20 @@ window.ZaionGitHubSnapshot = {
   "scope": "Public, non-fork repositories verified through GitHub metadata. Language byte breakdown is unavailable in this snapshot.",
   "repositories": [
     {
+      "name": "LeitorLabial",
+      "full_name": "ZaionLuz/LeitorLabial",
+      "description": "Protótipo de TCC: leitura labial pela webcam, do português articulado sem som para texto e voz.",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-23T19:47:41Z",
+      "pushed": "2026-12-23T19:47:41Z",
+      "url": "https://github.com/ZaionLuz/LeitorLabial",
+      "languages": null,
+      "fork": false,
+      "archived": false
+    },
+    {
       "name": "TradutordeLibras",
       "full_name": "ZaionLuz/TradutordeLibras",
       "description": "Reconhecedor do alfabeto manual de Libras e de 28 sinais no navegador: a webcam lê as mãos e o texto vira voz. MediaPipe, PyTorch, ONNX, React e TypeScript.",

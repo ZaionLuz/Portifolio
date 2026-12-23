@@ -44,6 +44,578 @@
   },
   "projects": [
     {
+      "id": "libras",
+      "kind": "web",
+      "title": "Alfabeto manual de Libras",
+      "titleEn": "Libras Fingerspelling",
+      "image": "assets/libras.jpg",
+      "imageAlt": {
+        "pt": "Captura real do site: no computador, seis mãos desenhadas soletram LIBRAS; no celular, o guia mostra como fazer cada letra",
+        "en": "Actual screenshot of the site: on desktop, six drawn hands spell LIBRAS; on the phone, the guide shows how to make each letter"
+      },
+      "statusCode": "website",
+      "status": {
+        "pt": "No ar",
+        "en": "Live"
+      },
+      "summary": {
+        "pt": "Site que lê o alfabeto manual de Libras e 28 sinais pela webcam, monta o texto e fala, tudo no navegador.",
+        "en": "A website that reads Libras (Brazilian Sign Language) fingerspelling and 28 signs through the webcam, builds the text and speaks it, all in the browser."
+      },
+      "detail": {
+        "pt": "Projeto pessoal de visão computacional e acessibilidade: a webcam lê a mão, o site reconhece a letra e o texto montado pode ser falado em voz alta. A imagem da câmera não sai do navegador. Ele lê as 27 letras, 13 com uma rede neural provisória e 14 com regras, e 28 sinais isolados, medidos em gravações e ainda não com a webcam.",
+        "en": "A personal project on computer vision and accessibility: the webcam reads the hand, the site recognizes the letter and the text can be spoken aloud. The camera image never leaves the browser. It reads all 27 letters, 13 with a provisional neural network and 14 with rules, and 28 isolated signs, measured on recordings and not yet with the webcam."
+      },
+      "tags": {
+        "pt": [
+          "React",
+          "TypeScript",
+          "PyTorch",
+          "Visão computacional"
+        ],
+        "en": [
+          "React",
+          "TypeScript",
+          "PyTorch",
+          "Computer vision"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Duas redes neurais treinadas em PyTorch: uma para letras, outra para sinais",
+          "Site que roda o modelo no navegador, sem servidor",
+          "Guia desenhado de cada letra e exemplo animado de cada sinal"
+        ],
+        "en": [
+          "Two neural networks trained in PyTorch: one for letters, one for signs",
+          "Website that runs the model in the browser, with no server",
+          "Drawn guide for each letter and an animated example of each sign"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/TradutordeLibras",
+      "card": {
+        "pt": "A webcam lê a mão, o site reconhece as 27 letras do alfabeto manual de Libras e 28 sinais isolados, e o texto pode ser falado em voz alta. Treinei as redes neurais em PyTorch sobre os pontos das mãos e as levei para o navegador, então a imagem da câmera não é enviada a ninguém. O site também mostra como fazer cada letra e cada sinal.",
+        "en": "The webcam reads the hand, the site recognizes the 27 letters of the Libras (Brazilian Sign Language) manual alphabet and 28 isolated signs, and the text can be spoken aloud. I trained the neural networks in PyTorch on hand points and took them to the browser, so the camera image is never sent anywhere. The site also shows how to make each letter and each sign."
+      },
+      "category": {
+        "pt": "Inteligência artificial",
+        "en": "Machine learning"
+      },
+      "links": {
+        "site": "https://zaionluz.github.io/TradutordeLibras/",
+        "repo": "https://github.com/ZaionLuz/TradutordeLibras"
+      },
+      "tech": [
+        {
+          "n": "React, TypeScript e Vite",
+          "r": {
+            "pt": "Interface, montagem das palavras e guia de letras desenhado em SVG.",
+            "en": "Interface, word building and the letter guide drawn in SVG."
+          }
+        },
+        {
+          "n": "MediaPipe Hand Landmarker",
+          "r": {
+            "pt": "Acha os 21 pontos da mão em cada quadro da webcam.",
+            "en": "Finds the 21 hand points in every webcam frame."
+          }
+        },
+        {
+          "n": "Python e PyTorch",
+          "r": {
+            "pt": "Treino das redes que transformam os pontos em letra ou sinal, com o acerto de cada um.",
+            "en": "Training of the networks that turn the points into a letter or a sign, with the accuracy of each one."
+          }
+        },
+        {
+          "n": "ONNX Runtime Web",
+          "r": {
+            "pt": "Roda os modelos treinados dentro do navegador.",
+            "en": "Runs the trained models inside the browser."
+          }
+        },
+        {
+          "n": "Web Speech API",
+          "r": {
+            "pt": "Fala o texto em português com a voz do próprio aparelho.",
+            "en": "Speaks the text in Portuguese with the device’s own voice."
+          }
+        },
+        {
+          "n": "Vitest e pytest",
+          "r": {
+            "pt": "388 testes. Um grupo garante que TypeScript e Python preparam os pontos do mesmo jeito.",
+            "en": "388 tests. One group ensures TypeScript and Python prepare the points the same way."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Projeto pessoal que junta visão computacional e acessibilidade: um site que lê o alfabeto manual de Libras e 28 sinais pela webcam e os transforma em texto e voz, sem enviar a imagem a ninguém.",
+          "overview": [
+            "A pessoa liga a câmera e faz a letra. Os pontos da mão aparecem sobre o vídeo, o site mostra a letra e a confiança e, depois de cerca de um segundo parada, ela entra no texto. Dá para pôr espaço, apagar, limpar e ouvir o que foi escrito. Com confiança baixa, o site diz que não reconheceu em vez de chutar."
+          ],
+          "context": [
+            "A Libras tem um alfabeto manual, usado para soletrar nomes e palavras. Eu queria entender de ponta a ponta como um computador aprende a ler uma mão, sem deixar a parte difícil para um serviço pronto.",
+            "O site não é um tradutor de Libras: a língua tem gramática própria e usa também o corpo e o rosto. Ele lê letras soltas e uma lista fechada de sinais, um de cada vez."
+          ],
+          "visual": [
+            "Roxo, vinho e amarelo, com mãos brancas grandes que soletram LIBRAS na abertura. Cada sinal é desenhado em código com os mesmos 21 pontos que o detector usa: o desenho que ensina a letra e os pontos que aparecem sobre a câmera falam a mesma língua."
+          ],
+          "build": [
+            "O MediaPipe acha 21 pontos na mão. Eles são normalizados (posição em relação ao pulso, tamanho da mão e mão esquerda espelhada), e uma rede pequena, treinada em PyTorch, escolhe a letra. O modelo é exportado em ONNX e roda no navegador, junto do detector. Não há servidor.",
+            "A rede lê as 13 letras que têm fotos públicas válidas. As outras 14 saem de regras: nove pela posição dos dedos e cinco (Ç, H, J, K e Z) pelo caminho que a mão faz.",
+            "Os sinais têm outra rede, que recebe o movimento inteiro das duas mãos. Ela aprendeu com 1.355 gravações do conjunto público LIBRAS-EQT-UECE e só responde quando tem confiança."
+          ],
+          "features": [
+            "Reconhecimento ao vivo com a letra, a confiança e os pontos da mão na tela.",
+            "Montagem de palavras: a letra entra quando fica estável e só se repete depois que a mão desfaz o sinal.",
+            "Voz em português do próprio navegador.",
+            "Modo Sinais: escreve o sinal quando as mãos param, e diz que não reconheceu quando não tem confiança.",
+            "Guia com o desenho de cada letra, para a mão direita e a esquerda, e um exemplo animado de cada sinal.",
+            "Tela de coleta que pede consentimento e guarda só os pontos, nunca foto ou vídeo.",
+            "Uso por teclado, textos para leitor de tela e contraste alto."
+          ],
+          "challenges": [
+            {
+              "t": "O mesmo cálculo em duas linguagens",
+              "d": "Se o Python do treino e o TypeScript do site prepararem os pontos de formas diferentes, o modelo erra sem avisar. Os dois leem os mesmos casos de teste e precisam chegar aos mesmos números."
+            },
+            {
+              "t": "Mão em pé, mão inclinada",
+              "d": "Nas fotos de treino, a mão quase sempre aparece inclinada para o mesmo lado. Girar cada mão ao acaso durante o treino levou o acerto com a mão em pé de 78% para 92%, e com a mão inclinada para o outro lado de 34% para 86%."
+            },
+            {
+              "t": "Medir sem se enganar",
+              "d": "As fotos do conjunto público são sequências quase iguais, e separar ao acaso daria um número bonito e falso. Cada bloco de fotos foi testado por um modelo que não o viu. Mesmo assim o número é otimista, e o site avisa que o modelo é provisório."
+            },
+            {
+              "t": "Letras que só existem com movimento",
+              "d": "O J começa com a mão do I, e o Z, com o indicador esticado. O site espera a mão parar, sair e parar de novo, e só então lê o caminho inteiro. Assim, abaixar a mão não vira letra."
+            },
+            {
+              "t": "Descobrir quem é quem",
+              "d": "No conjunto de sinais, a pasta \"Informante 1\" é uma pessoa diferente em cada dia de gravação. Separar por pasta poria a mesma pessoa no treino e no teste. Refiz a lista pelos números dos arquivos, conferi pelo formato do rosto e só então medi, sempre com alguém que a rede não viu."
+            }
+          ],
+          "result": [
+            "O site está no ar e lê as 27 letras e 28 sinais. Nas 13 da rede neural, a média por letra no conjunto público é de 95,4%, de 73,4% (O) a 100% (S). As outras 14 seguem regras, e o acerto delas com pessoas ainda não foi medido.",
+            "Nos sinais, em gravações de pessoas que a rede não viu, o site escreve o sinal certo em 77% das vezes e fica sem resposta em 23%. De cada 100 sinais fora da lista, aceita 9 por engano. Falta medir com a webcam e com pessoas que usam Libras."
+          ]
+        },
+        "en": {
+          "intro": "A personal project that brings together computer vision and accessibility: a website that reads Libras (Brazilian Sign Language) fingerspelling and 28 signs through the webcam and turns them into text and speech, without sending the image anywhere.",
+          "overview": [
+            "You turn on the camera and make a letter. The hand points appear over the video, the site shows the letter and its confidence, and after about one second held still it enters the text. You can add a space, erase, clear and listen to what was written. When confidence is low, the site says it did not recognize the letter instead of guessing."
+          ],
+          "context": [
+            "Libras has a manual alphabet, used to spell names and words. I wanted to understand from end to end how a computer learns to read a hand, without leaving the hard part to a ready-made service.",
+            "The site is not a Libras translator: the language has its own grammar and also uses the body and the face. It reads single letters and a closed list of signs, one at a time."
+          ],
+          "visual": [
+            "Purple, wine and yellow, with large white hands spelling LIBRAS in the opening. Every sign is drawn in code with the same 21 points the detector uses, so the drawing that teaches the letter and the points shown over the camera speak the same language."
+          ],
+          "build": [
+            "MediaPipe finds 21 points on the hand. They are normalized (position relative to the wrist, hand size, left hand mirrored), and a small network trained in PyTorch picks the letter. The model is exported to ONNX and runs in the browser next to the detector. There is no server.",
+            "The network reads the 13 letters that have valid public photos. The other 14 come from rules: nine from the position of the fingers and five (Ç, H, J, K and Z) from the path the hand takes.",
+            "Signs have another network, which receives the whole movement of both hands. It learned from 1,355 recordings in the public LIBRAS-EQT-UECE dataset and only answers when it is confident."
+          ],
+          "features": [
+            "Live recognition with the letter, its confidence and the hand points on screen.",
+            "Word building: a letter enters once it is stable and only repeats after the hand releases the sign.",
+            "Portuguese speech from the browser itself.",
+            "Signs mode: it writes the sign when the hands stop, and says it did not recognize it when confidence is low.",
+            "A guide with a drawing of each letter, for the right and the left hand, and an animated example of each sign.",
+            "A collection screen that asks for consent and stores only the points, never photos or video.",
+            "Keyboard use, screen reader text and high contrast."
+          ],
+          "challenges": [
+            {
+              "t": "The same math in two languages",
+              "d": "If the training Python and the site’s TypeScript prepare the points differently, the model fails without warning. Both read the same test cases and must reach the same numbers."
+            },
+            {
+              "t": "Upright hand, tilted hand",
+              "d": "In the training photos the hand almost always tilts to the same side. Rotating each hand at random during training took accuracy with an upright hand from 78% to 92%, and with a hand tilted the other way from 34% to 86%."
+            },
+            {
+              "t": "Measuring without fooling myself",
+              "d": "The public photos are near-identical sequences, and a random split would give a pretty but false number. Each block of photos was tested by a model that had not seen it. The number is still optimistic, and the site says the model is provisional."
+            },
+            {
+              "t": "Letters that only exist in motion",
+              "d": "J starts with the hand of I, and Z with the index finger up. The site waits for the hand to stop, move and stop again, and only then reads the whole path. That way, lowering the hand is not read as a letter."
+            },
+            {
+              "t": "Finding out who is who",
+              "d": "In the signs dataset, the folder \"Informant 1\" is a different person in each recording session. Splitting by folder would put the same person in training and testing. I rebuilt the list from the file numbers, checked it against face shape and only then measured, always with someone the network had not seen."
+            }
+          ],
+          "result": [
+            "The site is live and reads all 27 letters and 28 signs. For the 13 read by the neural network, the per-letter average on the public dataset is 95.4%, from 73.4% (O) to 100% (S). The other 14 follow rules, and their accuracy with real people has not been measured yet.",
+            "For signs, on recordings of people the network had not seen, the site writes the right sign 77% of the time and gives no answer 23% of the time. Out of 100 signs outside the list, it wrongly accepts 9. It still has to be measured with the webcam and with people who use Libras."
+          ]
+        }
+      }
+    },
+    {
+      "id": "leitorlabial",
+      "kind": "web",
+      "title": "LeitorLabial",
+      "titleEn": "LeitorLabial",
+      "image": "assets/leitorlabial.jpg",
+      "imageAlt": {
+        "pt": "Captura do site com a câmera ligada: 40 pontos marcam os lábios e a boca aparece desenhada ao lado; um rosto desenhado está no lugar da câmera",
+        "en": "Screenshot of the site with the camera on: 40 points mark the lips and the mouth is drawn beside it; a drawn face stands in for the camera"
+      },
+      "statusCode": "demo",
+      "status": {
+        "pt": "Protótipo de TCC",
+        "en": "Thesis prototype"
+      },
+      "summary": {
+        "pt": "Protótipo de TCC para ler o movimento da boca pela webcam e transformar palavras ditas sem som em texto e voz.",
+        "en": "Thesis prototype that aims to read mouth movement through the webcam and turn silently spoken words into text and speech."
+      },
+      "detail": {
+        "pt": "Meu TCC em Ciência da Computação, pensado para quem perdeu a voz mas ainda articula. Hoje o site acompanha os lábios ao vivo e grava exemplos, e o código de treino está pronto. Ainda não reconhece palavras: faltam as gravações.",
+        "en": "My Computer Science thesis, aimed at people who lost their voice but can still mouth words. Today the site tracks the lips live and records examples, and the training code is ready. It does not recognize words yet: the recordings are still missing."
+      },
+      "tags": {
+        "pt": [
+          "React",
+          "TypeScript",
+          "Python",
+          "Visão computacional"
+        ],
+        "en": [
+          "React",
+          "TypeScript",
+          "Python",
+          "Computer vision"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Site que mostra a boca ao vivo e grava os exemplos",
+          "Treino e teste dos modelos em Python",
+          "A mesma normalização em TypeScript e Python, presa por testes"
+        ],
+        "en": [
+          "Website that shows the mouth live and records examples",
+          "Model training and testing in Python",
+          "The same normalization in TypeScript and Python, locked by tests"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/LeitorLabial",
+      "card": {
+        "pt": "Meu TCC: ler pela webcam a boca de quem articula sem som e transformar em texto e voz. Já acompanha os lábios ao vivo e grava exemplos; ainda não reconhece palavras. A imagem não sai do aparelho.",
+        "en": "My thesis: read through the webcam the mouth of someone speaking without sound and turn it into text and speech. It already tracks the lips live and records examples; it does not recognize words yet. The image never leaves the device."
+      },
+      "category": {
+        "pt": "Inteligência artificial",
+        "en": "Machine learning"
+      },
+      "links": {
+        "site": "https://zaionluz.github.io/LeitorLabial/",
+        "repo": "https://github.com/ZaionLuz/LeitorLabial"
+      },
+      "tech": [
+        {
+          "n": "React e TypeScript",
+          "r": {
+            "pt": "Site que mostra a boca ao vivo e grava os exemplos.",
+            "en": "Website that shows the mouth live and records the examples."
+          }
+        },
+        {
+          "n": "MediaPipe Face Landmarker",
+          "r": {
+            "pt": "Acha 478 pontos do rosto; o projeto usa os 40 dos lábios.",
+            "en": "Finds 478 face points; the project uses the 40 on the lips."
+          }
+        },
+        {
+          "n": "Python",
+          "r": {
+            "pt": "Importa as gravações, treina e testa uma regressão logística e uma GRU.",
+            "en": "Imports the recordings, then trains and tests a logistic regression and a GRU."
+          }
+        },
+        {
+          "n": "pytest e GitHub Actions",
+          "r": {
+            "pt": "Testes a cada envio, com um rosto inventado e sem ligar a câmera.",
+            "en": "Tests on every push, with a made-up face and without turning on the camera."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Protótipo do meu TCC: ler pela webcam a boca de quem articula palavras sem som e transformar em texto e voz, em português do Brasil.",
+          "overview": [
+            "O site liga a câmera, marca os lábios, mostra a boca já normalizada e avisa quando falta luz ou a câmera está lenta.",
+            "Ele também guia a gravação de exemplos de cada palavra, com consentimento, contagem e a opção de apagar a última."
+          ],
+          "context": [
+            "A ideia é ajudar quem perdeu a voz, mas ainda consegue articular.",
+            "Não é um leitor de conversa livre: o projeto trabalha com um conjunto fechado de palavras. São seis classes: água, dor, ajuda, banheiro, obrigado e nada."
+          ],
+          "visual": [
+            "A boca aparece desenhada ao lado da câmera, para a pessoa ver exatamente o que o programa enxerga."
+          ],
+          "build": [
+            "O MediaPipe acha os pontos do rosto. A normalização usa a base do nariz como origem, deixa a linha dos olhos na horizontal e mede tudo pela distância entre os olhos.",
+            "O início e o fim de cada palavra saem da velocidade dos pontos da boca."
+          ],
+          "features": [
+            "Pontos dos lábios ao vivo.",
+            "Avisos de pouca luz, câmera lenta e rosto fora do quadro.",
+            "Gravação guiada, com exportação do arquivo.",
+            "Tudo no aparelho: não há servidor que receba imagens."
+          ],
+          "challenges": [
+            {
+              "t": "Tirar o que não é fala",
+              "d": "A boca muda de largura conforme o som, então ela não serve de régua. O tamanho vem da distância entre os olhos."
+            },
+            {
+              "t": "O mesmo cálculo em duas linguagens",
+              "d": "O site em TypeScript e o treino em Python leem o mesmo arquivo de casos: se um mudar sozinho, os testes falham."
+            },
+            {
+              "t": "Medir sem se enganar",
+              "d": "O modelo vai treinar numa sessão de gravação e ser testado em outra, para as duas nunca se misturarem."
+            }
+          ],
+          "result": [
+            "A captura e a gravação estão prontas e no ar. O treino está escrito, mas faltam as gravações. Ainda não há reconhecimento de palavras nem resultado de acurácia."
+          ]
+        },
+        "en": {
+          "intro": "My thesis prototype: read through the webcam the mouth of someone speaking words without sound and turn it into text and speech, in Brazilian Portuguese.",
+          "overview": [
+            "The site turns on the camera, marks the lips, shows the normalized mouth and warns about low light or a slow camera.",
+            "It also guides the recording of examples of each word, with consent, a countdown and the option to delete the last one."
+          ],
+          "context": [
+            "The goal is to help people who lost their voice but can still mouth words.",
+            "It is not an open conversation reader: the project works with a closed set of words. There are six classes, Portuguese for water, pain, help, bathroom and thank you, plus nothing."
+          ],
+          "visual": [
+            "The mouth is drawn beside the camera, so you can see exactly what the program sees."
+          ],
+          "build": [
+            "MediaPipe finds the face points. Normalization uses the base of the nose as the origin, levels the eye line and measures everything by the distance between the eyes.",
+            "The start and end of each word come from the speed of the mouth points."
+          ],
+          "features": [
+            "Live lip points.",
+            "Warnings for low light, slow camera and face out of frame.",
+            "Guided recording, with file export.",
+            "Everything stays on the device: no server receives images."
+          ],
+          "challenges": [
+            {
+              "t": "Removing what is not speech",
+              "d": "The mouth changes width with each sound, so it cannot be the ruler. Size comes from the distance between the eyes."
+            },
+            {
+              "t": "The same math in two languages",
+              "d": "The TypeScript site and the Python training read the same case file: if one changes alone, the tests fail."
+            },
+            {
+              "t": "Measuring without fooling yourself",
+              "d": "The model will train on one recording session and be tested on another, so the two never mix."
+            }
+          ],
+          "result": [
+            "Capture and recording are done and live. Training is written, but the recordings are missing. There is no word recognition or accuracy result yet."
+          ]
+        }
+      }
+    },
+    {
+      "id": "fantasy",
+      "kind": "web",
+      "title": "Fantasy Basquete",
+      "image": "assets/fantasy-basquete.jpg",
+      "imageAlt": {
+        "pt": "Captura real do simulador de basquete no desktop, com quadra e placar ao vivo, e do app de fantasy no celular",
+        "en": "Actual screenshot of the desktop basketball simulator, with a live court and scoreboard, and the mobile fantasy app"
+      },
+      "statusCode": "website",
+      "status": {
+        "pt": "Projeto completo",
+        "en": "Full project"
+      },
+      "summary": {
+        "pt": "Fantasy de basquete estilo Cartola com simulador de partidas, app mobile, app desktop e API.",
+        "en": "A fantasy basketball game with a match simulator, mobile app, desktop app and API."
+      },
+      "detail": {
+        "pt": "Projeto pessoal que começou como trabalho de Programação Orientada a Objetos e virou um produto: um simulador de basquete jogada a jogada, calibrado com médias reais da NBA, alimenta um fantasy no estilo Cartola com mercado, rodadas, ligas e ranking. Times e jogadores são fictícios.",
+        "en": "A personal project that started as an Object-Oriented Programming assignment and grew into a product: a play-by-play basketball simulator, calibrated against real NBA averages, powers a fantasy game with a market, rounds, leagues and a ranking. Teams and players are fictional."
+      },
+      "tags": {
+        "pt": [
+          "Python",
+          "FastAPI",
+          "PySide6",
+          "PWA"
+        ],
+        "en": [
+          "Python",
+          "FastAPI",
+          "PySide6",
+          "PWA"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Motor de simulação jogada a jogada",
+          "Fantasy com mercado, rodadas e ligas",
+          "App mobile (PWA), app desktop e API com testes"
+        ],
+        "en": [
+          "Play-by-play simulation engine",
+          "Fantasy game with market, rounds and leagues",
+          "Mobile app (PWA), desktop app and tested API"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/ProjetoCartolaNBA",
+      "card": {
+        "pt": "Fantasy de basquete no estilo Cartola: você monta o time com C$ 100, escala titulares e capitão, e cada jogador pontua pelo que fez na partida simulada. Os jogos saem de um simulador jogada a jogada calibrado com médias da NBA. Tem app mobile instalável, app desktop com jogo ao vivo animado, API em FastAPI e 86 testes automatizados.",
+        "en": "A fantasy basketball game: you build a team with C$ 100, pick starters and a captain, and every player scores for what they did in the simulated game. Games come from a play-by-play simulator calibrated against NBA averages. It has an installable mobile app, a desktop app with an animated live game, a FastAPI API and 86 automated tests."
+      },
+      "category": {
+        "pt": "Aplicativo",
+        "en": "Application"
+      },
+      "links": {
+        "site": "https://fantasy-basquete.onrender.com/app/",
+        "repo": "https://github.com/ZaionLuz/ProjetoCartolaNBA"
+      },
+      "tech": [
+        {
+          "n": "Python e SQLAlchemy",
+          "r": {
+            "pt": "Motor de simulação, regras do fantasy e banco SQLite ou PostgreSQL.",
+            "en": "Simulation engine, fantasy rules and SQLite or PostgreSQL database."
+          }
+        },
+        {
+          "n": "FastAPI",
+          "r": {
+            "pt": "API do fantasy, autenticação, rodadas automáticas e notificações.",
+            "en": "Fantasy API, authentication, automatic rounds and notifications."
+          }
+        },
+        {
+          "n": "PySide6 (Qt)",
+          "r": {
+            "pt": "App desktop com quadra animada, gráficos, temporada e playoffs.",
+            "en": "Desktop app with an animated court, charts, seasons and playoffs."
+          }
+        },
+        {
+          "n": "HTML, CSS e JavaScript",
+          "r": {
+            "pt": "App mobile instalável (PWA), com modo offline e Web Push.",
+            "en": "Installable mobile app (PWA) with offline mode and Web Push."
+          }
+        },
+        {
+          "n": "pytest, Playwright e GitHub Actions",
+          "r": {
+            "pt": "86 testes rodando a cada push, e capturas geradas automaticamente.",
+            "en": "86 tests on every push, plus automatically generated screenshots."
+          }
+        },
+        {
+          "n": "Docker e Capacitor",
+          "r": {
+            "pt": "Deploy do servidor e empacotamento para Android e iOS.",
+            "en": "Server deployment and packaging for Android and iOS."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Projeto pessoal que nasceu como trabalho de Programação Orientada a Objetos no IFCE e cresceu até virar um fantasy de basquete completo, com app mobile, app desktop e backend.",
+          "overview": [
+            "O usuário cria uma conta, recebe C$ 100 e escala cinco titulares, até três reservas e um capitão, que pontua 1,5×. A rodada é simulada, cada jogador pontua pelo que fez em quadra (pontos, rebotes, assistências, roubos, tocos) e os preços sobem ou caem conforme o desempenho. Dá para disputar o ranking geral ou criar ligas privadas com código de convite."
+          ],
+          "context": [
+            "Queria um projeto que fosse além do exercício de sala: algo que eu mesmo usasse com amigos. O desafio era fazer partidas simuladas parecerem jogos reais, porque é delas que sai toda a pontuação do fantasy."
+          ],
+          "visual": [
+            "Tema escuro com laranja de bola de basquete, tipografia Space Grotesk nos números e Inter no texto. No celular, a escalação aparece sobre uma quadra, com cartões de jogador e folhas que sobem da parte de baixo da tela; no desktop, o jogo ao vivo tem placar estilo TV e meia-quadra animada."
+          ],
+          "build": [
+            "O motor decide cada posse pelos atributos dos jogadores: quem arremessa, de onde, a chance de converter, rebotes, faltas, rotação e lesões. Ele foi calibrado até as médias por time ficarem perto da NBA (cerca de 111 pontos, 47% nos arremessos e 35% nas bolas de 3). Sobre ele roda a API em FastAPI, com banco via SQLAlchemy, e as interfaces consomem a mesma base."
+          ],
+          "features": [
+            "Mercado com busca, filtros por posição e histórico de pontuação de cada jogador.",
+            "Escalação com teto de cartoletas, capitão e reservas que entram se um titular não jogar.",
+            "Rodadas fechadas automaticamente pelo servidor, com notificação push para quem ativou.",
+            "Ligas privadas com código de convite e ranking geral.",
+            "Login com senha protegida por PBKDF2, bloqueio após tentativas erradas e recuperação por e-mail.",
+            "App desktop com jogo ao vivo, box score, shot chart, temporada e playoffs."
+          ],
+          "challenges": [
+            {
+              "t": "Simulação realista",
+              "d": "As primeiras versões geravam cestinhas com 40 a 50 pontos por jogo. Ajustei uso, rotação e chance de arremesso até estatísticas e minutos ficarem próximos de um jogo real."
+            },
+            {
+              "t": "Notificações sem biblioteca pronta",
+              "d": "A biblioteca usual de Web Push não instalava no ambiente, então implementei a criptografia do protocolo (VAPID e aes128gcm) e um teste que decifra a mensagem como o navegador faria."
+            }
+          ],
+          "result": [
+            "Projeto funcional, com 86 testes automatizados rodando no GitHub Actions a cada push e documentação de deploy com Docker. Ainda não está publicado nas lojas de aplicativos."
+          ]
+        },
+        "en": {
+          "intro": "A personal project that started as an Object-Oriented Programming assignment at IFCE and grew into a full fantasy basketball game, with a mobile app, a desktop app and a backend.",
+          "overview": [
+            "Users sign up, get C$ 100 and pick five starters, up to three bench players and a captain, who scores 1.5×. The round is simulated, every player scores for what they did on the court (points, rebounds, assists, steals, blocks) and prices rise or fall with performance. Players can compete in the global ranking or create private leagues with an invite code."
+          ],
+          "context": [
+            "I wanted a project beyond a class exercise: something I would actually use with friends. The challenge was making simulated games feel like real ones, since all fantasy scoring comes from them."
+          ],
+          "visual": [
+            "A dark theme with basketball orange, Space Grotesk for numbers and Inter for text. On mobile, the lineup sits on a court with player cards and bottom sheets; on desktop, the live game has a TV-style scoreboard and an animated half court."
+          ],
+          "build": [
+            "The engine decides every possession from player attributes: who shoots, from where, the chance to score, rebounds, fouls, rotation and injuries. It was calibrated until team averages came close to the NBA (about 111 points, 47% field goals and 35% from three). A FastAPI API with a SQLAlchemy database runs on top of it, and every interface uses the same data."
+          ],
+          "features": [
+            "A market with search, position filters and each player’s scoring history.",
+            "Lineups with a budget cap, a captain and bench players who come in if a starter does not play.",
+            "Rounds closed automatically by the server, with a push notification for subscribed users.",
+            "Private leagues with invite codes and a global ranking.",
+            "Login with PBKDF2-hashed passwords, lockout after failed attempts and email password recovery.",
+            "A desktop app with a live game, box score, shot chart, seasons and playoffs."
+          ],
+          "challenges": [
+            {
+              "t": "Realistic simulation",
+              "d": "Early versions produced scorers averaging 40 to 50 points a game. I tuned usage, rotation and shot chances until stats and minutes looked like a real game."
+            },
+            {
+              "t": "Notifications without a ready-made library",
+              "d": "The usual Web Push library would not install in the environment, so I implemented the protocol’s encryption (VAPID and aes128gcm) with a test that decrypts the message the way a browser would."
+            }
+          ],
+          "result": [
+            "A working project with 86 automated tests running on GitHub Actions on every push, plus Docker deployment docs. It is not yet published in the app stores."
+          ]
+        }
+      }
+    },
+    {
       "id": "rota304",
       "kind": "web",
       "title": "Rota 304 · Sistema de Mesas",
@@ -468,401 +1040,6 @@
           ],
           "result": [
             "A complete SaaS with 53 automated tests running on GitHub Actions in SQLite and PostgreSQL, and documented deployment on Oracle Cloud and Render (free tier)."
-          ]
-        }
-      }
-    },
-    {
-      "id": "fantasy",
-      "kind": "web",
-      "title": "Fantasy Basquete",
-      "image": "assets/fantasy-basquete.jpg",
-      "imageAlt": {
-        "pt": "Captura real do simulador de basquete no desktop, com quadra e placar ao vivo, e do app de fantasy no celular",
-        "en": "Actual screenshot of the desktop basketball simulator, with a live court and scoreboard, and the mobile fantasy app"
-      },
-      "statusCode": "website",
-      "status": {
-        "pt": "Projeto completo",
-        "en": "Full project"
-      },
-      "summary": {
-        "pt": "Fantasy de basquete estilo Cartola com simulador de partidas, app mobile, app desktop e API.",
-        "en": "A fantasy basketball game with a match simulator, mobile app, desktop app and API."
-      },
-      "detail": {
-        "pt": "Projeto pessoal que começou como trabalho de Programação Orientada a Objetos e virou um produto: um simulador de basquete jogada a jogada, calibrado com médias reais da NBA, alimenta um fantasy no estilo Cartola com mercado, rodadas, ligas e ranking. Times e jogadores são fictícios.",
-        "en": "A personal project that started as an Object-Oriented Programming assignment and grew into a product: a play-by-play basketball simulator, calibrated against real NBA averages, powers a fantasy game with a market, rounds, leagues and a ranking. Teams and players are fictional."
-      },
-      "tags": {
-        "pt": [
-          "Python",
-          "FastAPI",
-          "PySide6",
-          "PWA"
-        ],
-        "en": [
-          "Python",
-          "FastAPI",
-          "PySide6",
-          "PWA"
-        ]
-      },
-      "deliverables": {
-        "pt": [
-          "Motor de simulação jogada a jogada",
-          "Fantasy com mercado, rodadas e ligas",
-          "App mobile (PWA), app desktop e API com testes"
-        ],
-        "en": [
-          "Play-by-play simulation engine",
-          "Fantasy game with market, rounds and leagues",
-          "Mobile app (PWA), desktop app and tested API"
-        ]
-      },
-      "url": "https://github.com/ZaionLuz/ProjetoCartolaNBA",
-      "card": {
-        "pt": "Fantasy de basquete no estilo Cartola: você monta o time com C$ 100, escala titulares e capitão, e cada jogador pontua pelo que fez na partida simulada. Os jogos saem de um simulador jogada a jogada calibrado com médias da NBA. Tem app mobile instalável, app desktop com jogo ao vivo animado, API em FastAPI e 86 testes automatizados.",
-        "en": "A fantasy basketball game: you build a team with C$ 100, pick starters and a captain, and every player scores for what they did in the simulated game. Games come from a play-by-play simulator calibrated against NBA averages. It has an installable mobile app, a desktop app with an animated live game, a FastAPI API and 86 automated tests."
-      },
-      "category": {
-        "pt": "Aplicativo",
-        "en": "Application"
-      },
-      "links": {
-        "site": "https://fantasy-basquete.onrender.com/app/",
-        "repo": "https://github.com/ZaionLuz/ProjetoCartolaNBA"
-      },
-      "tech": [
-        {
-          "n": "Python e SQLAlchemy",
-          "r": {
-            "pt": "Motor de simulação, regras do fantasy e banco SQLite ou PostgreSQL.",
-            "en": "Simulation engine, fantasy rules and SQLite or PostgreSQL database."
-          }
-        },
-        {
-          "n": "FastAPI",
-          "r": {
-            "pt": "API do fantasy, autenticação, rodadas automáticas e notificações.",
-            "en": "Fantasy API, authentication, automatic rounds and notifications."
-          }
-        },
-        {
-          "n": "PySide6 (Qt)",
-          "r": {
-            "pt": "App desktop com quadra animada, gráficos, temporada e playoffs.",
-            "en": "Desktop app with an animated court, charts, seasons and playoffs."
-          }
-        },
-        {
-          "n": "HTML, CSS e JavaScript",
-          "r": {
-            "pt": "App mobile instalável (PWA), com modo offline e Web Push.",
-            "en": "Installable mobile app (PWA) with offline mode and Web Push."
-          }
-        },
-        {
-          "n": "pytest, Playwright e GitHub Actions",
-          "r": {
-            "pt": "86 testes rodando a cada push, e capturas geradas automaticamente.",
-            "en": "86 tests on every push, plus automatically generated screenshots."
-          }
-        },
-        {
-          "n": "Docker e Capacitor",
-          "r": {
-            "pt": "Deploy do servidor e empacotamento para Android e iOS.",
-            "en": "Server deployment and packaging for Android and iOS."
-          }
-        }
-      ],
-      "study": {
-        "pt": {
-          "intro": "Projeto pessoal que nasceu como trabalho de Programação Orientada a Objetos no IFCE e cresceu até virar um fantasy de basquete completo, com app mobile, app desktop e backend.",
-          "overview": [
-            "O usuário cria uma conta, recebe C$ 100 e escala cinco titulares, até três reservas e um capitão, que pontua 1,5×. A rodada é simulada, cada jogador pontua pelo que fez em quadra (pontos, rebotes, assistências, roubos, tocos) e os preços sobem ou caem conforme o desempenho. Dá para disputar o ranking geral ou criar ligas privadas com código de convite."
-          ],
-          "context": [
-            "Queria um projeto que fosse além do exercício de sala: algo que eu mesmo usasse com amigos. O desafio era fazer partidas simuladas parecerem jogos reais, porque é delas que sai toda a pontuação do fantasy."
-          ],
-          "visual": [
-            "Tema escuro com laranja de bola de basquete, tipografia Space Grotesk nos números e Inter no texto. No celular, a escalação aparece sobre uma quadra, com cartões de jogador e folhas que sobem da parte de baixo da tela; no desktop, o jogo ao vivo tem placar estilo TV e meia-quadra animada."
-          ],
-          "build": [
-            "O motor decide cada posse pelos atributos dos jogadores: quem arremessa, de onde, a chance de converter, rebotes, faltas, rotação e lesões. Ele foi calibrado até as médias por time ficarem perto da NBA (cerca de 111 pontos, 47% nos arremessos e 35% nas bolas de 3). Sobre ele roda a API em FastAPI, com banco via SQLAlchemy, e as interfaces consomem a mesma base."
-          ],
-          "features": [
-            "Mercado com busca, filtros por posição e histórico de pontuação de cada jogador.",
-            "Escalação com teto de cartoletas, capitão e reservas que entram se um titular não jogar.",
-            "Rodadas fechadas automaticamente pelo servidor, com notificação push para quem ativou.",
-            "Ligas privadas com código de convite e ranking geral.",
-            "Login com senha protegida por PBKDF2, bloqueio após tentativas erradas e recuperação por e-mail.",
-            "App desktop com jogo ao vivo, box score, shot chart, temporada e playoffs."
-          ],
-          "challenges": [
-            {
-              "t": "Simulação realista",
-              "d": "As primeiras versões geravam cestinhas com 40 a 50 pontos por jogo. Ajustei uso, rotação e chance de arremesso até estatísticas e minutos ficarem próximos de um jogo real."
-            },
-            {
-              "t": "Notificações sem biblioteca pronta",
-              "d": "A biblioteca usual de Web Push não instalava no ambiente, então implementei a criptografia do protocolo (VAPID e aes128gcm) e um teste que decifra a mensagem como o navegador faria."
-            }
-          ],
-          "result": [
-            "Projeto funcional, com 86 testes automatizados rodando no GitHub Actions a cada push e documentação de deploy com Docker. Ainda não está publicado nas lojas de aplicativos."
-          ]
-        },
-        "en": {
-          "intro": "A personal project that started as an Object-Oriented Programming assignment at IFCE and grew into a full fantasy basketball game, with a mobile app, a desktop app and a backend.",
-          "overview": [
-            "Users sign up, get C$ 100 and pick five starters, up to three bench players and a captain, who scores 1.5×. The round is simulated, every player scores for what they did on the court (points, rebounds, assists, steals, blocks) and prices rise or fall with performance. Players can compete in the global ranking or create private leagues with an invite code."
-          ],
-          "context": [
-            "I wanted a project beyond a class exercise: something I would actually use with friends. The challenge was making simulated games feel like real ones, since all fantasy scoring comes from them."
-          ],
-          "visual": [
-            "A dark theme with basketball orange, Space Grotesk for numbers and Inter for text. On mobile, the lineup sits on a court with player cards and bottom sheets; on desktop, the live game has a TV-style scoreboard and an animated half court."
-          ],
-          "build": [
-            "The engine decides every possession from player attributes: who shoots, from where, the chance to score, rebounds, fouls, rotation and injuries. It was calibrated until team averages came close to the NBA (about 111 points, 47% field goals and 35% from three). A FastAPI API with a SQLAlchemy database runs on top of it, and every interface uses the same data."
-          ],
-          "features": [
-            "A market with search, position filters and each player’s scoring history.",
-            "Lineups with a budget cap, a captain and bench players who come in if a starter does not play.",
-            "Rounds closed automatically by the server, with a push notification for subscribed users.",
-            "Private leagues with invite codes and a global ranking.",
-            "Login with PBKDF2-hashed passwords, lockout after failed attempts and email password recovery.",
-            "A desktop app with a live game, box score, shot chart, seasons and playoffs."
-          ],
-          "challenges": [
-            {
-              "t": "Realistic simulation",
-              "d": "Early versions produced scorers averaging 40 to 50 points a game. I tuned usage, rotation and shot chances until stats and minutes looked like a real game."
-            },
-            {
-              "t": "Notifications without a ready-made library",
-              "d": "The usual Web Push library would not install in the environment, so I implemented the protocol’s encryption (VAPID and aes128gcm) with a test that decrypts the message the way a browser would."
-            }
-          ],
-          "result": [
-            "A working project with 86 automated tests running on GitHub Actions on every push, plus Docker deployment docs. It is not yet published in the app stores."
-          ]
-        }
-      }
-    },
-    {
-      "id": "libras",
-      "kind": "web",
-      "title": "Alfabeto manual de Libras",
-      "titleEn": "Libras Fingerspelling",
-      "image": "assets/libras.jpg",
-      "imageAlt": {
-        "pt": "Captura real do site: no computador, seis mãos desenhadas soletram LIBRAS; no celular, o guia mostra como fazer cada letra",
-        "en": "Actual screenshot of the site: on desktop, six drawn hands spell LIBRAS; on the phone, the guide shows how to make each letter"
-      },
-      "statusCode": "website",
-      "status": {
-        "pt": "No ar",
-        "en": "Live"
-      },
-      "summary": {
-        "pt": "Site que lê o alfabeto manual de Libras e 28 sinais pela webcam, monta o texto e fala, tudo no navegador.",
-        "en": "A website that reads Libras (Brazilian Sign Language) fingerspelling and 28 signs through the webcam, builds the text and speaks it, all in the browser."
-      },
-      "detail": {
-        "pt": "Projeto pessoal de visão computacional e acessibilidade: a webcam lê a mão, o site reconhece a letra e o texto montado pode ser falado em voz alta. A imagem da câmera não sai do navegador. Ele lê as 27 letras, 13 com uma rede neural provisória e 14 com regras, e 28 sinais isolados, medidos em gravações e ainda não com a webcam.",
-        "en": "A personal project on computer vision and accessibility: the webcam reads the hand, the site recognizes the letter and the text can be spoken aloud. The camera image never leaves the browser. It reads all 27 letters, 13 with a provisional neural network and 14 with rules, and 28 isolated signs, measured on recordings and not yet with the webcam."
-      },
-      "tags": {
-        "pt": [
-          "React",
-          "TypeScript",
-          "PyTorch",
-          "Visão computacional"
-        ],
-        "en": [
-          "React",
-          "TypeScript",
-          "PyTorch",
-          "Computer vision"
-        ]
-      },
-      "deliverables": {
-        "pt": [
-          "Duas redes neurais treinadas em PyTorch: uma para letras, outra para sinais",
-          "Site que roda o modelo no navegador, sem servidor",
-          "Guia desenhado de cada letra e exemplo animado de cada sinal"
-        ],
-        "en": [
-          "Two neural networks trained in PyTorch: one for letters, one for signs",
-          "Website that runs the model in the browser, with no server",
-          "Drawn guide for each letter and an animated example of each sign"
-        ]
-      },
-      "url": "https://github.com/ZaionLuz/TradutordeLibras",
-      "card": {
-        "pt": "A webcam lê a mão, o site reconhece as 27 letras do alfabeto manual de Libras e 28 sinais isolados, e o texto pode ser falado em voz alta. Treinei as redes neurais em PyTorch sobre os pontos das mãos e as levei para o navegador, então a imagem da câmera não é enviada a ninguém. O site também mostra como fazer cada letra e cada sinal.",
-        "en": "The webcam reads the hand, the site recognizes the 27 letters of the Libras (Brazilian Sign Language) manual alphabet and 28 isolated signs, and the text can be spoken aloud. I trained the neural networks in PyTorch on hand points and took them to the browser, so the camera image is never sent anywhere. The site also shows how to make each letter and each sign."
-      },
-      "category": {
-        "pt": "Inteligência artificial",
-        "en": "Machine learning"
-      },
-      "links": {
-        "site": "https://zaionluz.github.io/TradutordeLibras/",
-        "repo": "https://github.com/ZaionLuz/TradutordeLibras"
-      },
-      "tech": [
-        {
-          "n": "React, TypeScript e Vite",
-          "r": {
-            "pt": "Interface, montagem das palavras e guia de letras desenhado em SVG.",
-            "en": "Interface, word building and the letter guide drawn in SVG."
-          }
-        },
-        {
-          "n": "MediaPipe Hand Landmarker",
-          "r": {
-            "pt": "Acha os 21 pontos da mão em cada quadro da webcam.",
-            "en": "Finds the 21 hand points in every webcam frame."
-          }
-        },
-        {
-          "n": "Python e PyTorch",
-          "r": {
-            "pt": "Treino das redes que transformam os pontos em letra ou sinal, com o acerto de cada um.",
-            "en": "Training of the networks that turn the points into a letter or a sign, with the accuracy of each one."
-          }
-        },
-        {
-          "n": "ONNX Runtime Web",
-          "r": {
-            "pt": "Roda os modelos treinados dentro do navegador.",
-            "en": "Runs the trained models inside the browser."
-          }
-        },
-        {
-          "n": "Web Speech API",
-          "r": {
-            "pt": "Fala o texto em português com a voz do próprio aparelho.",
-            "en": "Speaks the text in Portuguese with the device’s own voice."
-          }
-        },
-        {
-          "n": "Vitest e pytest",
-          "r": {
-            "pt": "388 testes. Um grupo garante que TypeScript e Python preparam os pontos do mesmo jeito.",
-            "en": "388 tests. One group ensures TypeScript and Python prepare the points the same way."
-          }
-        }
-      ],
-      "study": {
-        "pt": {
-          "intro": "Projeto pessoal que junta visão computacional e acessibilidade: um site que lê o alfabeto manual de Libras e 28 sinais pela webcam e os transforma em texto e voz, sem enviar a imagem a ninguém.",
-          "overview": [
-            "A pessoa liga a câmera e faz a letra. Os pontos da mão aparecem sobre o vídeo, o site mostra a letra e a confiança e, depois de cerca de um segundo parada, ela entra no texto. Dá para pôr espaço, apagar, limpar e ouvir o que foi escrito. Com confiança baixa, o site diz que não reconheceu em vez de chutar."
-          ],
-          "context": [
-            "A Libras tem um alfabeto manual, usado para soletrar nomes e palavras. Eu queria entender de ponta a ponta como um computador aprende a ler uma mão, sem deixar a parte difícil para um serviço pronto.",
-            "O site não é um tradutor de Libras: a língua tem gramática própria e usa também o corpo e o rosto. Ele lê letras soltas e uma lista fechada de sinais, um de cada vez."
-          ],
-          "visual": [
-            "Roxo, vinho e amarelo, com mãos brancas grandes que soletram LIBRAS na abertura. Cada sinal é desenhado em código com os mesmos 21 pontos que o detector usa: o desenho que ensina a letra e os pontos que aparecem sobre a câmera falam a mesma língua."
-          ],
-          "build": [
-            "O MediaPipe acha 21 pontos na mão. Eles são normalizados (posição em relação ao pulso, tamanho da mão e mão esquerda espelhada), e uma rede pequena, treinada em PyTorch, escolhe a letra. O modelo é exportado em ONNX e roda no navegador, junto do detector. Não há servidor.",
-            "A rede lê as 13 letras que têm fotos públicas válidas. As outras 14 saem de regras: nove pela posição dos dedos e cinco (Ç, H, J, K e Z) pelo caminho que a mão faz.",
-            "Os sinais têm outra rede, que recebe o movimento inteiro das duas mãos. Ela aprendeu com 1.355 gravações do conjunto público LIBRAS-EQT-UECE e só responde quando tem confiança."
-          ],
-          "features": [
-            "Reconhecimento ao vivo com a letra, a confiança e os pontos da mão na tela.",
-            "Montagem de palavras: a letra entra quando fica estável e só se repete depois que a mão desfaz o sinal.",
-            "Voz em português do próprio navegador.",
-            "Modo Sinais: escreve o sinal quando as mãos param, e diz que não reconheceu quando não tem confiança.",
-            "Guia com o desenho de cada letra, para a mão direita e a esquerda, e um exemplo animado de cada sinal.",
-            "Tela de coleta que pede consentimento e guarda só os pontos, nunca foto ou vídeo.",
-            "Uso por teclado, textos para leitor de tela e contraste alto."
-          ],
-          "challenges": [
-            {
-              "t": "O mesmo cálculo em duas linguagens",
-              "d": "Se o Python do treino e o TypeScript do site prepararem os pontos de formas diferentes, o modelo erra sem avisar. Os dois leem os mesmos casos de teste e precisam chegar aos mesmos números."
-            },
-            {
-              "t": "Mão em pé, mão inclinada",
-              "d": "Nas fotos de treino, a mão quase sempre aparece inclinada para o mesmo lado. Girar cada mão ao acaso durante o treino levou o acerto com a mão em pé de 78% para 92%, e com a mão inclinada para o outro lado de 34% para 86%."
-            },
-            {
-              "t": "Medir sem se enganar",
-              "d": "As fotos do conjunto público são sequências quase iguais, e separar ao acaso daria um número bonito e falso. Cada bloco de fotos foi testado por um modelo que não o viu. Mesmo assim o número é otimista, e o site avisa que o modelo é provisório."
-            },
-            {
-              "t": "Letras que só existem com movimento",
-              "d": "O J começa com a mão do I, e o Z, com o indicador esticado. O site espera a mão parar, sair e parar de novo, e só então lê o caminho inteiro. Assim, abaixar a mão não vira letra."
-            },
-            {
-              "t": "Descobrir quem é quem",
-              "d": "No conjunto de sinais, a pasta \"Informante 1\" é uma pessoa diferente em cada dia de gravação. Separar por pasta poria a mesma pessoa no treino e no teste. Refiz a lista pelos números dos arquivos, conferi pelo formato do rosto e só então medi, sempre com alguém que a rede não viu."
-            }
-          ],
-          "result": [
-            "O site está no ar e lê as 27 letras e 28 sinais. Nas 13 da rede neural, a média por letra no conjunto público é de 95,4%, de 73,4% (O) a 100% (S). As outras 14 seguem regras, e o acerto delas com pessoas ainda não foi medido.",
-            "Nos sinais, em gravações de pessoas que a rede não viu, o site escreve o sinal certo em 77% das vezes e fica sem resposta em 23%. De cada 100 sinais fora da lista, aceita 9 por engano. Falta medir com a webcam e com pessoas que usam Libras."
-          ]
-        },
-        "en": {
-          "intro": "A personal project that brings together computer vision and accessibility: a website that reads Libras (Brazilian Sign Language) fingerspelling and 28 signs through the webcam and turns them into text and speech, without sending the image anywhere.",
-          "overview": [
-            "You turn on the camera and make a letter. The hand points appear over the video, the site shows the letter and its confidence, and after about one second held still it enters the text. You can add a space, erase, clear and listen to what was written. When confidence is low, the site says it did not recognize the letter instead of guessing."
-          ],
-          "context": [
-            "Libras has a manual alphabet, used to spell names and words. I wanted to understand from end to end how a computer learns to read a hand, without leaving the hard part to a ready-made service.",
-            "The site is not a Libras translator: the language has its own grammar and also uses the body and the face. It reads single letters and a closed list of signs, one at a time."
-          ],
-          "visual": [
-            "Purple, wine and yellow, with large white hands spelling LIBRAS in the opening. Every sign is drawn in code with the same 21 points the detector uses, so the drawing that teaches the letter and the points shown over the camera speak the same language."
-          ],
-          "build": [
-            "MediaPipe finds 21 points on the hand. They are normalized (position relative to the wrist, hand size, left hand mirrored), and a small network trained in PyTorch picks the letter. The model is exported to ONNX and runs in the browser next to the detector. There is no server.",
-            "The network reads the 13 letters that have valid public photos. The other 14 come from rules: nine from the position of the fingers and five (Ç, H, J, K and Z) from the path the hand takes.",
-            "Signs have another network, which receives the whole movement of both hands. It learned from 1,355 recordings in the public LIBRAS-EQT-UECE dataset and only answers when it is confident."
-          ],
-          "features": [
-            "Live recognition with the letter, its confidence and the hand points on screen.",
-            "Word building: a letter enters once it is stable and only repeats after the hand releases the sign.",
-            "Portuguese speech from the browser itself.",
-            "Signs mode: it writes the sign when the hands stop, and says it did not recognize it when confidence is low.",
-            "A guide with a drawing of each letter, for the right and the left hand, and an animated example of each sign.",
-            "A collection screen that asks for consent and stores only the points, never photos or video.",
-            "Keyboard use, screen reader text and high contrast."
-          ],
-          "challenges": [
-            {
-              "t": "The same math in two languages",
-              "d": "If the training Python and the site’s TypeScript prepare the points differently, the model fails without warning. Both read the same test cases and must reach the same numbers."
-            },
-            {
-              "t": "Upright hand, tilted hand",
-              "d": "In the training photos the hand almost always tilts to the same side. Rotating each hand at random during training took accuracy with an upright hand from 78% to 92%, and with a hand tilted the other way from 34% to 86%."
-            },
-            {
-              "t": "Measuring without fooling myself",
-              "d": "The public photos are near-identical sequences, and a random split would give a pretty but false number. Each block of photos was tested by a model that had not seen it. The number is still optimistic, and the site says the model is provisional."
-            },
-            {
-              "t": "Letters that only exist in motion",
-              "d": "J starts with the hand of I, and Z with the index finger up. The site waits for the hand to stop, move and stop again, and only then reads the whole path. That way, lowering the hand is not read as a letter."
-            },
-            {
-              "t": "Finding out who is who",
-              "d": "In the signs dataset, the folder \"Informant 1\" is a different person in each recording session. Splitting by folder would put the same person in training and testing. I rebuilt the list from the file numbers, checked it against face shape and only then measured, always with someone the network had not seen."
-            }
-          ],
-          "result": [
-            "The site is live and reads all 27 letters and 28 signs. For the 13 read by the neural network, the per-letter average on the public dataset is 95.4%, from 73.4% (O) to 100% (S). The other 14 follow rules, and their accuracy with real people has not been measured yet.",
-            "For signs, on recordings of people the network had not seen, the site writes the right sign 77% of the time and gives no answer 23% of the time. Out of 100 signs outside the list, it wrongly accepts 9. It still has to be measured with the webcam and with people who use Libras."
           ]
         }
       }
