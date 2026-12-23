@@ -72,15 +72,16 @@
    <h1 data-texto="titulo">Página não encontrada.</h1>
    <p data-texto="convite">Mas já que você tá aqui...</p>
    <div class="acoes">
-    <a class="button button-primary" href="./#projects" data-texto="projetos">Ver projetos</a>
-    <button class="button button-secondary" type="button" id="usar-musica" data-js-only data-texto="usarMusica">Use sua música</button>
+    <button class="button button-primary" type="button" id="jogar-agora" data-js-only data-texto="jogarAgora">Jogar agora</button>
+    <a class="button button-secondary" href="./#projects" data-texto="projetos">Ver projetos</a>
    </div>
-   <p class="dica" data-js-only data-texto="dicaPasta">Pasta com notes.chart e áudio. Nada sai do seu aparelho.</p>
+   <button class="como-link" type="button" id="usar-musica" data-js-only data-texto="usarMusica">Use sua música</button>
+   <p class="dica" data-js-only data-texto="dicaPasta">Pasta com .chart, .mid ou .sng. Nada sai do seu aparelho.</p>
   </div>
-  <!-- O jogo: js/jogo/jogo.js preenche e mostra estas partes, e só é baixado quando alguém escolhe uma música. -->
+  <!-- O jogo: js/jogo/jogo.js preenche e mostra estas partes, e só é baixado quando alguém vai jogar. -->
   <p class="aviso" id="aviso" role="alert"></p>
   <section class="painel" id="painel" aria-labelledby="musica-titulo" hidden>
-   <div class="musica"><h2 id="musica-titulo"></h2><p id="musica-credito"></p></div>
+   <div class="musica"><h2 id="musica-titulo"></h2><p id="musica-credito"></p><a class="licenca" id="musica-licenca" target="_blank" rel="noopener" hidden></a></div>
    <div class="campo" id="campo-musica" hidden><label for="qual-musica" data-texto="musica">Música</label> <select id="qual-musica"></select></div>
    <div class="resultado" id="resultado" hidden>
     <h3 id="resultado-titulo" tabindex="-1"></h3>
@@ -95,6 +96,7 @@
    </div>
    <fieldset class="dificuldades" id="dificuldades"><legend data-texto="dificuldade">Dificuldade</legend><div id="opcoes"></div></fieldset>
    <div class="acoes"><button class="button button-primary" type="button" id="jogar">Jogar</button><button class="button button-secondary" type="button" id="outra">Outra música</button></div>
+   <button class="como-link" type="button" id="trocar-fonte"></button>
    <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L. Quando vier uma barra, Espaço.</p>
    <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas. Quando vier uma barra, use o botão de baixo.</p>
    <div class="campo" id="campo-atraso"><label for="atraso" data-texto="atraso">Atraso do som, em ms</label> <input type="number" id="atraso" min="-300" max="500" step="10" value="0" inputmode="numeric" aria-describedby="dica-atraso"></div>

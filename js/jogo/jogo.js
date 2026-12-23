@@ -6,12 +6,16 @@ import { criarPista, ALVO, ANTECEDENCIA } from './pista.js';
 import { criarPartida, ESPACO } from './partida.js';
 import { codigoDaMusica, guardarRecorde } from './recorde.js';
 import { mensagemDoErro } from './erros.js';
+import { abrirSng } from './sng.js';
+import { criarSorteio } from './sorteio.js';
+import { ACERVO, abrirDoAcervo } from './acervo.js';
 
 const TEXTOS = {
-  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
-  en: { jogar: 'Play', abrindo: 'Opening the audio...', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
+  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', licenca: 'Licença ', usarMinhas: 'Use sua música', usarDoSite: 'Músicas do site', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
+  en: { jogar: 'Play', abrindo: 'Opening the audio...', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', licenca: 'Licence: ', usarMinhas: 'Use your own song', usarDoSite: 'Songs from this site', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
 };
 const CHAVE_ATRASO = 'zaion.atraso';
+const CHAVE_ULTIMA = 'zaion.ultima'; // só das músicas do site: das pastas do jogador nada é guardado
 const PASSO_DA_CONTAGEM = 700;
 const TECLAS = { a: 0, s: 1, j: 2, k: 3, l: 4, ' ': ESPACO };
 
@@ -20,6 +24,7 @@ const idioma = () => (document.documentElement.lang === 'en' ? 'en' : 'pt');
 const pista = criarPista($('pista-do-jogo'));
 
 let estado = 'inicio'; // inicio, pronta, abrindo, tocando, contagem, pausada ou fim
+let doSite = false, sortear = null, aberta = null; // aberta: os arquivos da música escolhida
 let musicas = [], musica = null, dificuldade = null, erro = null;
 let contexto = null, som = null, tocador = null;
 let vez = 0; // muda a cada escolha, pausa ou saída: o que estava em andamento percebe e desiste
@@ -51,10 +56,17 @@ export function traduzir() {
   $('jogar').textContent = estado === 'abrindo' ? t.abrindo : estado === 'pausada' ? t.continuar : estado === 'fim' ? t.denovo : t.jogar;
   $('jogar').disabled = !musica || estado === 'abrindo';
   $('outra').textContent = estado === 'pausada' ? t.sair : t.outra;
-  $('campo-musica').hidden = musicas.length < 2 || estado === 'pausada';
+  $('campo-musica').hidden = doSite || musicas.length < 2 || estado === 'pausada';
+  $('trocar-fonte').hidden = estado === 'pausada' || estado === 'abrindo';
+  $('trocar-fonte').textContent = doSite ? t.usarMinhas : t.usarDoSite;
   $('dificuldades').hidden = !musica || estado === 'pausada';
   $('musica-titulo').textContent = musica ? musica.titulo || musica.pasta || t.semTitulo : $('qual-musica').value;
   $('musica-credito').textContent = musica ? [musica.artista, musica.autor && t.autor + musica.autor].filter(Boolean).join(', ') : '';
+  $('musica-licenca').hidden = !(musica && musica.licenca);
+  if (musica && musica.licenca) {
+    $('musica-licenca').textContent = t.licenca + musica.licenca.nome;
+    $('musica-licenca').href = musica.licenca.endereco;
+  }
   if (ultimo) $('julgamento').textContent = t[ultimo];
   if (resultado) {
     $('resultado-titulo').textContent = resultado.novo ? t.recordeNovo : t.fim;
@@ -108,33 +120,64 @@ function largarSom() {
   tocador = som = null;
 }
 
-/* Lê o chart da música escolhida. O áudio, mais pesado, só abre no "Jogar". */
+/* Lê as notas da música escolhida. O áudio, mais pesado, só abre no "Jogar".
+   Devolve false se outra escolha passou na frente. */
 async function escolher(escolhida) {
   const minha = ++vez;
   largarSom();
-  musica = erro = null;
+  if (aberta && aberta.largar) aberta.largar();
+  aberta = musica = erro = null;
   try {
-    const [chart, ini] = await Promise.all([escolhida.chart.arrayBuffer(), escolhida.ini && escolhida.ini.arrayBuffer()]);
-    if (minha !== vez) return;
-    const lida = lerMusica({ chart, ini });
-    musica = { ...lida, pasta: escolhida.nome, sons: escolherSons(escolhida, lida.audio), codigo: codigoDaMusica(new Uint8Array(chart)) };
+    const arquivos = escolhida.sng ? await abrirSng(escolhida.sng) : escolhida;
+    if (minha !== vez) return false;
+    aberta = arquivos;
+    const [chart, midi, ini] = await Promise.all([arquivos.chart, arquivos.midi, arquivos.ini].map((arquivo) => arquivo && arquivo.arrayBuffer()));
+    if (minha !== vez) return false;
+    const lida = lerMusica({ chart, midi, ini });
+    musica = { ...lida, pasta: escolhida.nome, licenca: arquivos.licenca, sons: escolherSons(arquivos, lida.audio), codigo: codigoDaMusica(new Uint8Array(chart || midi)) };
+    if (arquivos.adiantar) arquivos.adiantar();
     mostrarDificuldades();
   } catch (falha) {
-    if (minha !== vez) return;
+    if (minha !== vez) return false;
     erro = falha;
   }
-  mudar(musica || musicas.length > 1 ? 'pronta' : 'inicio');
+  mudar(musica || (musicas.length > 1 && !doSite) ? 'pronta' : 'inicio');
+  return true;
+}
+
+/* Sorteia a próxima. Na pasta do jogador, pula as que não abrem; o aviso só aparece se nenhuma abrir. */
+async function proxima() {
+  for (let tentativas = doSite ? 1 : musicas.length; tentativas > 0; tentativas--) {
+    const qual = sortear();
+    if (!doSite) $('qual-musica').selectedIndex = qual;
+    if (!await escolher(doSite ? abrirDoAcervo(musicas[qual]) : musicas[qual])) return;
+    if (musica && doSite) try { localStorage.setItem(CHAVE_ULTIMA, musicas[qual].pasta); } catch { /* sem armazenamento, só pode repetir na próxima visita */ }
+    if (musica) break;
+  }
+  $(musica ? 'jogar' : estado === 'pronta' ? 'qual-musica' : doSite ? 'jogar-agora' : 'usar-musica').focus();
+}
+
+/* A porta de entrada do "Jogar agora": uma das músicas que vêm com o site. */
+export async function abrirDoSite() {
+  sair();
+  let ultima = null;
+  try { ultima = localStorage.getItem(CHAVE_ULTIMA); } catch { /* idem */ }
+  doSite = true;
+  musicas = ACERVO;
+  sortear = criarSorteio(ACERVO.length, ACERVO.findIndex(({ pasta }) => pasta === ultima));
+  await proxima();
 }
 
 export async function abrir(lista) {
   sair();
+  doSite = false;
   musicas = [];
   musica = erro = null;
   try { musicas = separarMusicas(lista); }
   catch (falha) { erro = falha; mudar('inicio'); return; }
   $('qual-musica').replaceChildren(...musicas.map(({ nome }, i) => new Option(nome, nome, i === 0, i === 0)));
-  await escolher(musicas[0]);
-  if (musica) $('jogar').focus();
+  sortear = criarSorteio(musicas.length);
+  await proxima();
 }
 
 export async function abrirArrastados(itens) {
@@ -144,6 +187,7 @@ export async function abrirArrastados(itens) {
 }
 
 async function jogar() {
+  if (!musica) return; // outra ainda está sendo lida
   const minha = ++vez;
   erro = null;
   // criado e ligado ainda dentro do clique: sem isso, celulares não deixam o som sair
@@ -262,8 +306,9 @@ $('jogar').addEventListener('click', () => { if (estado === 'pausada') continuar
 $('outra').addEventListener('click', () => {
   if (estado === 'pausada') { sair(); return; }
   if (estado === 'abrindo') sair();
-  $('pasta').click();
+  if (musicas.length > 1) proxima(); else $('pasta').click();
 });
+$('trocar-fonte').addEventListener('click', () => { if (doSite) $('pasta').click(); else abrirDoSite(); });
 $('qual-musica').addEventListener('change', (evento) => escolher(musicas[evento.target.selectedIndex]));
 $('pausar').addEventListener('click', () => pausar());
 $('sair').addEventListener('click', sair);

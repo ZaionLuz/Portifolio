@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { wav, chart, saveSong } from './arquivos-de-musica.mjs';
+import { wav, chart, saveSong, midi, named, note, sng } from './arquivos-de-musica.mjs';
 
 const DEEP = 'http://127.0.0.1:4173/Portifolio/qualquer/coisa';
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -173,8 +174,11 @@ test('a folder with several songs lets the player pick one, even after a broken 
   const library = testInfo.outputPath('Songs');
   await saveSong(path.join(library, 'A quebrada'), { 'notes.chart': 'nada' });
   await saveSong(path.join(library, 'B boa'));
+  await saveSong(path.join(library, 'C boa'));
   await open(page, library);
-  await expect(page.getByRole('alert')).toContainText('Não consegui ler o notes.chart');
+  await expect(button(page, 'Jogar')).toBeEnabled(); // o sorteio pula a quebrada
+  await page.getByLabel('Música', { exact: true }).selectOption('A quebrada');
+  await expect(page.getByRole('alert')).toContainText('Não consegui ler as notas');
   await expect(button(page, 'Jogar')).toBeDisabled();
   await page.getByLabel('Música', { exact: true }).selectOption('B boa');
   await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
@@ -184,7 +188,7 @@ test('a folder with several songs lets the player pick one, even after a broken 
 
 test('a song that cannot be opened explains why, in the language of the page, and another can be tried', async ({ page }, testInfo) => {
   const cases = [
-    [{ 'notes.chart': null, 'notes.mid': 'MThd' }, /notes\.mid/],
+    [{ 'notes.chart': null, 'notes.mid': 'MThd' }, /Não consegui ler/],
     [{ 'song.wav': null }, /não o áudio/],
     [{ 'notes.chart': '' }, /Não consegui ler/]
   ];
@@ -194,7 +198,7 @@ test('a song that cannot be opened explains why, in the language of the page, an
     await expect(button(page, 'Use sua música')).toBeVisible();
   }
   await page.getByRole('button', { name: /inglês/ }).click();
-  await expect(page.getByRole('alert')).toContainText('I couldn\'t read notes.chart');
+  await expect(page.getByRole('alert')).toContainText('I couldn\'t read this song\'s notes');
   await page.locator('#pasta').setInputFiles(await saveSong(testInfo.outputPath('ruim'), { 'song.wav': 'isto não é áudio' }));
   await button(page, 'Play').click();
   await expect(page.getByRole('alert')).toContainText('couldn\'t open this song\'s audio');
@@ -426,4 +430,106 @@ test('a robot that plays in time with the real audio hits every note, and nobody
   await button(page, 'Jogar de novo').click();
   await expect(count('Errou')).toHaveText('24', { timeout: 15000 });
   await expect(page.locator('#resultado')).toContainText('0%');
+});
+
+const picked = (page) => page.getByLabel('Música', { exact: true }).inputValue();
+
+test('"Another song" draws from the folder without repeating, and nothing about it is kept', async ({ page }, testInfo) => {
+  const library = testInfo.outputPath('Songs'), names = ['Alfa', 'Beta', 'Gama'];
+  for (const name of names) await saveSong(path.join(library, name), { 'song.ini': `[song]\nname = ${name}` });
+  await open(page, library);
+  const drawn = [];
+  for (let i = 0; i < 7; i++) {
+    await expect(button(page, 'Jogar')).toBeEnabled();
+    const name = await picked(page);
+    await expect(page.getByRole('heading', { name })).toBeVisible();
+    drawn.push(name);
+    await button(page, 'Outra música').click();
+    await expect.poll(() => picked(page)).not.toBe(name);
+  }
+  expect([...drawn.slice(0, 3)].sort()).toEqual(names);
+  expect([...drawn.slice(3, 6)].sort()).toEqual(names);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toMatch(/Alfa|Beta|Gama/);
+});
+
+test('a folder where nothing opens says why', async ({ page }, testInfo) => {
+  const library = testInfo.outputPath('Songs');
+  for (const name of ['A', 'B']) await saveSong(path.join(library, name), { 'notes.chart': 'nada' });
+  await open(page, library);
+  await expect(page.getByRole('alert')).toContainText('Não consegui ler as notas');
+  await expect(button(page, 'Jogar')).toBeDisabled();
+  await expect(page.getByLabel('Música', { exact: true })).toBeFocused();
+});
+
+test('songs with notes.mid and single-file songs play like the others', async ({ page }, testInfo) => {
+  await holdClock(page);
+  const notes = midi([named('PART GUITAR', note(960, 96), note(1920, 100))]), library = testInfo.outputPath('Songs');
+  await saveSong(path.join(library, 'Midi'), { 'notes.chart': null, 'notes.mid': notes });
+  await open(page, path.join(library, 'Midi'));
+  await play(page);
+  await press(page, 1, 'a');
+  expect((await score(page))[1]).toBe('1');
+  await mkdir(path.join(library, 'Um'), { recursive: true });
+  await writeFile(path.join(library, 'Um', 'Inteira.sng'), sng({ name: 'Em um só arquivo', artist: 'Fulana' }, { 'notes.mid': notes, 'song.wav': wav(5), 'guitar.wav': wav(5) }));
+  await open(page, path.join(library, 'Um'));
+  await expect(page.getByRole('heading', { name: 'Em um só arquivo' })).toBeVisible();
+  await play(page);
+  await press(page, 2, 'l');
+  expect((await score(page))[1]).toBe('1');
+});
+
+test('the site draws one of its own songs, and only that one is downloaded, after the click', async ({ page }) => {
+  const asked = [];
+  page.on('request', (request) => { const song = /assets\/musicas\/([^/]+)\/(.+)$/.exec(request.url()); if (song) asked.push(song.slice(1)); });
+  await page.goto(DEEP, { waitUntil: 'networkidle' });
+  expect(asked).toEqual([]);
+  await button(page, 'Jogar agora').click();
+  await expect(button(page, 'Jogar')).toBeFocused();
+  await expect(page.locator('#musica-credito')).toHaveText(/Sectoid|Muldjord/);
+  await expect(page.getByLabel('Música', { exact: true })).toBeHidden();
+  const licence = page.getByRole('link', { name: /^Licença (MIT|CC BY-SA 3\.0)$/ });
+  expect((await page.request.get(await licence.getAttribute('href'))).status()).toBe(200);
+  await play(page);
+  expect(new Set(asked.map(([song]) => song)).size).toBe(1);
+  expect(asked.map(([, file]) => file).sort()).toEqual(['guitar.mp3', 'notes.mid', 'song.ini', 'song.mp3']);
+  await button(page, 'Sair').click();
+  const before = await page.locator('#musica-titulo').textContent();
+  await button(page, 'Outra música').click();
+  await expect(page.locator('#musica-titulo')).not.toHaveText(before);
+  const last = await page.locator('#musica-titulo').textContent();
+  for (let visit = 0; visit < 3; visit++) {
+    await page.goto(DEEP);
+    await page.evaluate(() => { Math.random = () => 0.999; }); // sem embaralhar: a rodada começaria sempre pela primeira
+    await button(page, 'Jogar agora').click();
+    await expect(button(page, 'Jogar')).toBeEnabled();
+    if (!visit) await expect(page.locator('#musica-titulo')).not.toHaveText(last);
+  }
+});
+
+test('the player can go from the site songs to a folder and back', async ({ page }, testInfo) => {
+  await page.goto(DEEP);
+  await button(page, 'Jogar agora').click();
+  await expect(button(page, 'Jogar')).toBeFocused();
+  const chooser = page.waitForEvent('filechooser');
+  await button(page, 'Use sua música').click();
+  await (await chooser).setFiles(await saveSong(testInfo.outputPath('Faixa')));
+  await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  await expect(page.locator('#musica-licenca')).toBeHidden();
+  await button(page, 'Músicas do site').click();
+  await expect(page.locator('#musica-credito')).toHaveText(/Sectoid|Muldjord/);
+});
+
+test('without internet the site song says so and can be tried again', async ({ page }) => {
+  await page.goto(DEEP);
+  await page.route('**/assets/musicas/**', (route) => route.abort());
+  await button(page, 'Jogar agora').click();
+  await expect(page.getByRole('alert')).toContainText('Não consegui baixar essa música');
+  await expect(button(page, 'Jogar agora')).toBeFocused();
+  await page.unroute('**/assets/musicas/**');
+  await page.route('**/*.mp3', (route) => route.abort());
+  await button(page, 'Jogar agora').click();
+  await button(page, 'Jogar').click();
+  await expect(page.getByRole('alert')).toContainText('Não consegui baixar essa música');
+  await page.unroute('**/*.mp3');
+  await play(page);
 });

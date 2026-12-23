@@ -3,10 +3,10 @@
   'use strict';
   var doc = document, root = doc.documentElement;
   var textos = {
-    pt: { pagina: 'Página não encontrada — Zaion Araújo', marca: 'Zaion Araújo — início', voltar: 'Voltar ao início', titulo: 'Página não encontrada.', convite: 'Mas já que você tá aqui...', projetos: 'Ver projetos', usarMusica: 'Use sua música', dicaPasta: 'Pasta com notes.chart e áudio. Nada sai do seu aparelho.', musica: 'Música', dificuldade: 'Dificuldade', atraso: 'Atraso do som, em ms', dicaAtraso: 'Com fone Bluetooth, aumente até as notas baterem com a música.', pausar: 'Pausar', mudo: 'Sem som', sair: 'Sair', pontos: 'pontos', precisao: 'de precisão', combo: 'combo', maiorCombo: 'Maior combo', recorde: 'Recorde', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', barra: 'Barra', ajudaTeclado: 'Teclas A, S, J, K e L. Quando vier uma barra, Espaço.', ajudaToque: 'Toque nas pistas. Quando vier uma barra, use o botão de baixo.', semJogo: 'Não consegui carregar o jogo. Confira a internet e tente de novo.', idioma: 'EN, ver todo o site em inglês', claro: 'Ativar tema claro', escuro: 'Ativar tema escuro' },
-    en: { pagina: 'Page not found — Zaion Araújo', marca: 'Zaion Araújo — home', voltar: 'Back to home', titulo: 'Page not found.', convite: 'But since you\'re here...', projetos: 'See projects', usarMusica: 'Use your own song', dicaPasta: 'Folder with notes.chart and audio. Nothing leaves your device.', musica: 'Song', dificuldade: 'Difficulty', atraso: 'Sound delay, in ms', dicaAtraso: 'With Bluetooth headphones, raise it until the notes match the music.', pausar: 'Pause', mudo: 'Mute', sair: 'Leave', pontos: 'points', precisao: 'accuracy', combo: 'combo', maiorCombo: 'Best combo', recorde: 'Best score', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', barra: 'Bar', ajudaTeclado: 'Keys A, S, J, K and L. When a bar comes, Space.', ajudaToque: 'Tap the lanes. When a bar comes, use the button below.', semJogo: 'The game couldn\'t load. Check your connection and try again.', idioma: 'PT, view the entire website in Portuguese', claro: 'Enable light theme', escuro: 'Enable dark theme' }
+    pt: { pagina: 'Página não encontrada — Zaion Araújo', marca: 'Zaion Araújo — início', voltar: 'Voltar ao início', titulo: 'Página não encontrada.', convite: 'Mas já que você tá aqui...', projetos: 'Ver projetos', jogarAgora: 'Jogar agora', usarMusica: 'Use sua música', dicaPasta: 'Pasta com .chart, .mid ou .sng. Nada sai do seu aparelho.', musica: 'Música', dificuldade: 'Dificuldade', atraso: 'Atraso do som, em ms', dicaAtraso: 'Com fone Bluetooth, aumente até as notas baterem com a música.', pausar: 'Pausar', mudo: 'Sem som', sair: 'Sair', pontos: 'pontos', precisao: 'de precisão', combo: 'combo', maiorCombo: 'Maior combo', recorde: 'Recorde', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', barra: 'Barra', ajudaTeclado: 'Teclas A, S, J, K e L. Quando vier uma barra, Espaço.', ajudaToque: 'Toque nas pistas. Quando vier uma barra, use o botão de baixo.', semJogo: 'Não consegui carregar o jogo. Confira a internet e tente de novo.', idioma: 'EN, ver todo o site em inglês', claro: 'Ativar tema claro', escuro: 'Ativar tema escuro' },
+    en: { pagina: 'Page not found — Zaion Araújo', marca: 'Zaion Araújo — home', voltar: 'Back to home', titulo: 'Page not found.', convite: 'But since you\'re here...', projetos: 'See projects', jogarAgora: 'Play now', usarMusica: 'Use your own song', dicaPasta: 'Folder with .chart, .mid or .sng. Nothing leaves your device.', musica: 'Song', dificuldade: 'Difficulty', atraso: 'Sound delay, in ms', dicaAtraso: 'With Bluetooth headphones, raise it until the notes match the music.', pausar: 'Pause', mudo: 'Mute', sair: 'Leave', pontos: 'points', precisao: 'accuracy', combo: 'combo', maiorCombo: 'Best combo', recorde: 'Best score', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', barra: 'Bar', ajudaTeclado: 'Keys A, S, J, K and L. When a bar comes, Space.', ajudaToque: 'Tap the lanes. When a bar comes, use the button below.', semJogo: 'The game couldn\'t load. Check your connection and try again.', idioma: 'PT, view the entire website in Portuguese', claro: 'Enable light theme', escuro: 'Enable dark theme' }
   };
-  var jogo = null; // js/jogo/jogo.js, baixado só quando alguém escolhe uma música
+  var jogo = null; // js/jogo/jogo.js, baixado só quando alguém vai jogar
   var botaoIdioma = doc.getElementById('trocar-idioma'), botaoTema = doc.getElementById('trocar-tema');
 
   function guardar(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) {} }
@@ -53,12 +53,13 @@
 
   mostrarIdioma();
 
-  /* A música chega por um destes caminhos: escolher a pasta ou arrastar para a página. */
+  /* A música chega por um destes caminhos: sorteio do site, pasta escolhida ou arrastada para a página. */
   var entrada = doc.getElementById('pasta');
   function comJogo(usar) {
     import('./jogo/jogo.js').then(function (modulo) { jogo = modulo; return usar(modulo); })
       .catch(function () { doc.getElementById('aviso').textContent = textos[idioma()].semJogo; });
   }
+  doc.getElementById('jogar-agora').addEventListener('click', function () { comJogo(function (jogo) { return jogo.abrirDoSite(); }); });
   doc.getElementById('usar-musica').addEventListener('click', function () { entrada.click(); });
   entrada.addEventListener('change', function () {
     var lista = Array.from(entrada.files, function (arquivo) { return { caminho: arquivo.webkitRelativePath || arquivo.name, arquivo: arquivo }; });

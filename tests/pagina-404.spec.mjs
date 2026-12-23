@@ -24,7 +24,7 @@ for (const javaScriptEnabled of [true, false]) {
     expect(loaded.some((url) => url === BASE + 'assets/fonts/geist-latin.woff2')).toBe(true);
     await expect(page.locator('h1')).toHaveText('Página não encontrada.');
     await expect(page.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', './');
-    await expect(page.getByRole('button')).toHaveCount(javaScriptEnabled ? 3 : 0); // idioma, tema e "Use sua música"
+    await expect(page.getByRole('button')).toHaveCount(javaScriptEnabled ? 4 : 0); // idioma, tema, "Jogar agora" e "Use sua música"
     expect(loaded.filter((url) => url.includes('/js/jogo/'))).toEqual([]); // o jogo só baixa se alguém for jogar
     await context.close();
   });

@@ -64,6 +64,9 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .painel{max-width:400px;padding:18px 16px;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface)}
 .acoes{display:flex;flex-wrap:wrap;justify-content:var(--lado);gap:10px;margin-top:8px}
 .texto .dica{font-size:13px;line-height:1.5;color:var(--muted);max-width:38ch;text-wrap:pretty}
+.como-link{min-height:32px;padding:4px 0;font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.como-link:hover{text-decoration-thickness:2px}
+.como-link+.dica{margin-top:-10px}
 .aviso{max-width:44ch;text-wrap:pretty}
 .aviso:empty{display:none}
 .texto .aviso{font-size:15px;line-height:1.5;padding:12px 16px;border:1px solid var(--accent);border-radius:11px;background:var(--surface)}
@@ -72,6 +75,7 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .musica{max-width:100%;overflow-wrap:anywhere}
 .musica h2{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
 .musica p{margin-top:4px;font-size:14px;color:var(--muted)}
+.licenca{display:inline-block;padding:4px 0;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .campo{display:flex;flex-wrap:wrap;align-items:center;justify-content:var(--lado);gap:6px 10px;font-size:14px;max-width:100%}
 .campo select,.campo input{min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;max-width:100%}
 .campo input{width:6em;font-variant-numeric:tabular-nums}
@@ -164,7 +168,8 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 @media (min-width:700px) and (max-height:480px){
 .texto{gap:6px;padding-top:calc(var(--horizonte) + 5svh - 72px)}
 .texto p{font-size:15px}
-.texto .button{min-height:44px;padding-block:8px}
+.texto .button{min-height:44px;padding:8px 14px}
+.convite .acoes{max-width:calc(50vw - var(--margem) - var(--pista-largura)*.3)}
 .rastro{padding-bottom:16px}
 .resultado{gap:4px}
 .resultado-pontos b{display:inline;font-size:22px}

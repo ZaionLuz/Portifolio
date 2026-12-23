@@ -6,7 +6,8 @@ async function misturar(contexto, arquivos) {
   let mistura = null;
   for (const arquivo of arquivos) {
     let faixa;
-    try { faixa = await contexto.decodeAudioData(await arquivo.arrayBuffer()); }
+    const bytes = await arquivo.arrayBuffer(); // fora do try: não baixar é outro problema, com outro aviso
+    try { faixa = await contexto.decodeAudioData(bytes); }
     catch { throw new ErroDeMusica('audio-nao-suportado'); }
     if (arquivos.length === 1) return faixa;
     if (!mistura || mistura.length < faixa.length) {
