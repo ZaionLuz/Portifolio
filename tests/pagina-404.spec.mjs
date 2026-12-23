@@ -56,7 +56,9 @@ test('404 switches language in place and the site keeps the choice', async ({ pa
   await expect(page.getByRole('link', { name: 'Back to home' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'See projects' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Enable light theme' })).toBeVisible();
-  await page.reload();
+  await page.goto(BASE);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goto(DEEP);
   await expect(page.locator('h1')).toHaveText('Page not found.');
   await page.getByRole('button', { name: /Portuguese/ }).click();
   await expect(page.locator('h1')).toHaveText('Página não encontrada.');
@@ -74,7 +76,13 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
       const back = page.getByRole('link', { name: /Voltar ao início|Back to home/ });
       await expect(back).toBeInViewport({ ratio: 1 });
       expect((await back.boundingBox()).height).toBeGreaterThanOrEqual(44);
-      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      // rolagem instantânea: com a suave, o teste olharia antes de a página sair do lugar
+      const scroll = await page.evaluate(() => {
+        scrollTo({ top: 1e6, behavior: 'instant' });
+        return { moved: scrollY, room: document.documentElement.scrollHeight - innerHeight };
+      });
+      expect(Math.abs(scroll.moved - scroll.room)).toBeLessThanOrEqual(1);
+      expect((await back.boundingBox()).y).toBeGreaterThanOrEqual(0);
       await expect(back).toBeInViewport({ ratio: 1 });
     }
   });
