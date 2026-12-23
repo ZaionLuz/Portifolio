@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { lerMusica } from '../js/jogo/musica.js';
+import { ErroDeMusica, mensagemDoErro } from '../js/jogo/erros.js';
 
 const bytes = (text) => new TextEncoder().encode(text);
 
@@ -175,4 +176,60 @@ test.describe('text encoding', () => {
       expect(dificuldades[0].notas).toHaveLength(1);
     });
   }
+});
+
+test.describe('invalid files', () => {
+  const failure = (file) => {
+    try { lerMusica({ chart: file }); } catch (error) { return error; }
+    return null;
+  };
+  const noise = Uint8Array.from({ length: 4096 }, (_, i) => (i * 197 + 31) % 256);
+  const cases = [
+    ['an empty file', new Uint8Array(), 'arquivo-ilegivel'],
+    ['a file that is not text', noise, 'arquivo-ilegivel'],
+    ['a web page saved with the wrong name', bytes('<!doctype html>\n<title>[Song]</title>'), 'arquivo-ilegivel'],
+    ['a chart without resolution', bytes(chart({ song: 'Name = "X"' })), 'sem-resolucao'],
+    ['a chart with resolution zero', bytes(chart({ song: 'Resolution = 0' })), 'sem-resolucao'],
+    ['a chart with a negative resolution', bytes(chart({ song: 'Resolution = -192' })), 'sem-resolucao'],
+    ['a chart with a tempo of zero', bytes(chart({ sync: '0 = B 120000\n768 = B 0' })), 'bpm-invalido'],
+    ['a chart with other instruments only', bytes(chart({ tracks: { ExpertDrums: '0 = N 0 0' } })), 'sem-guitarra'],
+    ['a chart with an empty guitar track', bytes(chart({ tracks: { ExpertSingle: '0 = S 2 192\n0 = N 5 0' } })), 'sem-guitarra']
+  ];
+  for (const [name, file, code] of cases) {
+    test(`${name} is refused with its own message in both languages`, () => {
+      const error = failure(file);
+      expect(error).toBeInstanceOf(ErroDeMusica);
+      expect(error.codigo).toBe(code);
+      const texts = [mensagemDoErro(error, 'pt'), mensagemDoErro(error, 'en')];
+      expect(new Set([...texts, mensagemDoErro(new Error('x'), 'pt'), mensagemDoErro(new Error('x'), 'en')]).size).toBe(4);
+      for (const text of texts) {
+        expect(text.length).toBeGreaterThan(20);
+        expect(text).not.toMatch(/hero/i);
+      }
+    });
+  }
+
+  test('each reason has a different message', () => {
+    const messages = cases.map(([, file]) => mensagemDoErro(failure(file), 'pt'));
+    expect(new Set(messages).size).toBe(new Set(cases.map(([, , code]) => code)).size);
+  });
+
+  test('an unexpected error still gets a readable message', () => {
+    for (const language of ['pt', 'en']) {
+      const text = mensagemDoErro(new TypeError('x is undefined'), language);
+      expect(text.length).toBeGreaterThan(20);
+      expect(text).not.toContain('undefined');
+    }
+  });
+
+  test('broken lines are skipped and the rest of the song is kept', () => {
+    const body = '0 = N 0 0\nabc\n= N 1 0\n192 = N\n192 = N x 0\n-192 = N 1 0\n99999999999999999999 = N 1 0\n384=N 2 0';
+    const list = notes({ tracks: { ExpertSingle: body } });
+    expect(list.map(({ tempo, pistas }) => [tempo, pistas])).toEqual([[0, [0]], [1, [2]]]);
+  });
+
+  test('a file cut before the last brace keeps the notes that were read', () => {
+    const cut = chart({ tracks: { ExpertSingle: '0 = N 0 0\n192 = N 1 0' } }).trimEnd().slice(0, -1);
+    expect(lerMusica({ chart: bytes(cut) }).dificuldades[0].notas).toHaveLength(2);
+  });
 });

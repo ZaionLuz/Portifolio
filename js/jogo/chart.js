@@ -1,5 +1,6 @@
 /* Lê o texto de um notes.chart: o mapa de tempo e as notas da guitarra solo.
    Formato: https://github.com/TheNathannator/GuitarGame_ChartFormats */
+import { ErroDeMusica } from './erros.js';
 
 const DIFICULDADES = [['easy', 'EasySingle'], ['medium', 'MediumSingle'], ['hard', 'HardSingle'], ['expert', 'ExpertSingle']];
 const ULTIMA_PISTA = 4;
@@ -43,6 +44,7 @@ function criarRelogio(resolucao, atraso, linhas) {
   const trechos = [{ tick: 0, inicio: atraso, porTick: duracaoDoTick(120) }]; // sem BPM escrito, o formato manda usar 120
   const noTrecho = (trecho, tick) => trecho.inicio + (tick - trecho.tick) * trecho.porTick;
   for (const { tick, bpm } of mudancas) {
+    if (!bpm) throw new ErroDeMusica('bpm-invalido');
     trechos.push({ tick, inicio: noTrecho(trechos[trechos.length - 1], tick), porTick: duracaoDoTick(bpm) });
   }
 
@@ -84,11 +86,15 @@ function lerNotas(linhas, segundos) {
    vale no lugar do Offset do chart, que vem em segundos: os dois dizem a mesma coisa e não se somam. */
 export function lerChart(texto, delay = 0) {
   const secoes = separarSecoes(texto);
-  const campos = lerCampos(secoes.get('Song') || []);
+  if (!secoes.has('Song')) throw new ErroDeMusica('arquivo-ilegivel');
+  const campos = lerCampos(secoes.get('Song'));
+  const resolucao = Number(campos.get('Resolution'));
+  if (!(resolucao > 0)) throw new ErroDeMusica('sem-resolucao');
   const atraso = delay ? delay / 1000 : Number(campos.get('Offset')) || 0;
-  const segundos = criarRelogio(Number(campos.get('Resolution')), atraso, secoes.get('SyncTrack') || []);
+  const segundos = criarRelogio(resolucao, atraso, secoes.get('SyncTrack') || []);
   const dificuldades = DIFICULDADES
     .map(([id, secao]) => ({ id, notas: lerNotas(secoes.get(secao) || [], segundos) }))
     .filter(({ notas }) => notas.length);
+  if (!dificuldades.length) throw new ErroDeMusica('sem-guitarra');
   return { campos, dificuldades };
 }
