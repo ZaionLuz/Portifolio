@@ -2,202 +2,73 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
  <meta charset="UTF-8">
- <script>(function(){document.write('<base href="'+(location.pathname.indexOf('/Portifolio/')===0?'/Portifolio/':'/')+'">');})();</script>
+ <!-- O GitHub Pages mostra esta página em qualquer endereço que não existe, como /Portifolio/qualquer/coisa.
+      A base fixa faz fontes, estilos e links funcionarem em qualquer profundidade; fora de /Portifolio/ ela vira a raiz. -->
+ <base href="/Portifolio/">
+ <script>if(location.pathname.indexOf('/Portifolio/')!==0)document.querySelector('base').setAttribute('href','/');</script>
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#200B2B">
  <meta name="color-scheme" content="dark light">
  <meta name="robots" content="noindex">
- <title>404 — Zaion Araújo</title>
+ <title>Página não encontrada — Zaion Araújo</title>
  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
  <style>@font-face{font-family:'Geist';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/geist-latin.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/geist-mono-latin.woff2) format('woff2')}</style>
+ <script>(function(){var h=document.documentElement,t,l,m;try{t=localStorage.getItem('zaion.theme');l=localStorage.getItem('zaion.lang');m=localStorage.getItem('zaion.motion')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';h.dataset.theme=t;h.lang=l==='en'?'en':'pt-BR';h.classList.add('js');if(m==='reduce')h.classList.add('motion-reduced')})();</script>
  <link rel="stylesheet" href="css/base.css">
- <script>(function(){var t,l;try{t=localStorage.getItem('zaion.theme');l=localStorage.getItem('zaion.lang');}catch(e){}t='dark';document.documentElement.dataset.theme=t;if(l!=='en')l='pt';document.documentElement.dataset.lang=l;document.documentElement.lang=l==='en'?'en':'pt-BR';})();</script>
- <style>
-  .nf{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,4vw,40px) clamp(24px,7vw,110px);position:relative;isolation:isolate}
-  .nf::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 18% 72%,rgba(var(--accent-rgb),.09),transparent 70%)}
-  .nf-brand{display:inline-block;font-size:30px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--accent)}
-  .nf-main{display:grid;align-content:center;justify-items:start;gap:clamp(14px,2.4vw,26px);padding-block:clamp(40px,8vw,90px)}
-  .nf-code{margin:0;font-size:clamp(7rem,28vw,20rem);font-weight:800;letter-spacing:-.07em;line-height:.8;background:var(--brand-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .nf-title{margin:0;font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:650;letter-spacing:-.04em;line-height:1.1;color:var(--heading,var(--ink))}
-  .nf-text{margin:0;max-width:52ch;font-size:clamp(15px,1.6vw,18px);color:var(--muted)}
-  .nf-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-  .nf-trace{font:400 12px/1.6 var(--mono);color:var(--muted);overflow-wrap:anywhere}
-  .nf-trace b{font-weight:500;color:var(--accent)}
-  .nf-foot{font:400 11px/1.6 var(--mono);color:var(--muted);letter-spacing:.04em}
-  @media (max-width:520px){.nf-actions .button{width:100%}}
-  .nf-game{display:grid;gap:10px;justify-items:start;margin-top:10px}
-  .nf-game canvas{width:min(360px,86vw);aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:var(--surface);touch-action:none;display:block}
-  .nf-game p{margin:0;font:400 12px/1.6 var(--mono);color:var(--muted)}
-  .nf-game p b{color:var(--accent);font-weight:600}
-  @media (min-width:1000px){.nf-main{grid-template-columns:1fr auto;column-gap:clamp(40px,6vw,100px)}.nf-main>*{grid-column:1}.nf-main>.nf-game{grid-column:2;grid-row:1/span 7;align-self:center;margin:0}}
- </style>
+ <link rel="stylesheet" href="css/pagina-404.css">
+ <script defer src="js/pagina-404.js"></script>
 </head>
-<body>
- <div class="nf">
-  <header><a class="nf-brand" href="./" aria-label="Zaion Araújo — início">Z</a></header>
-  <main class="nf-main" id="main">
-   <p class="eyebrow" data-t="eyebrow">ERRO 404 · PÁGINA NÃO ENCONTRADA</p>
-   <p class="nf-code" aria-hidden="true">404</p>
-   <h1 class="nf-title" data-t="title">Essa página não existe.</h1>
-   <p class="nf-text" data-t="text">O endereço pode ter mudado ou nunca ter existido. Volte ao início, veja os projetos ou me chame para conversar sobre sua ideia.</p>
-   <div class="nf-actions">
-    <a class="button button-primary" href="./" data-t="home">Voltar ao início</a>
-    <a class="button button-secondary" href="./#projects" data-t="projects">Ver projetos</a>
-    <a class="button button-secondary" href="https://wa.me/5588997173005" rel="noopener" data-t="whatsapp">Chamar no WhatsApp</a>
-   </div>
-   <div class="nf-game">
-    <canvas id="snake" width="360" height="360" tabindex="0" aria-label="Mini jogo da cobrinha: use as setas ou deslize para jogar"></canvas>
-    <p><span id="g-tip">Enquanto isso: setas, WASD ou deslize para jogar.</span> <b id="g-score">0</b> · <span id="g-best-l">recorde</span> <b id="g-best">0</b></p>
-   </div>
-   <p class="nf-trace" id="trace" aria-hidden="true"></p>
-  </main>
-  <footer class="nf-foot">Zaion</footer>
+<body class="perdido">
+ <header class="topo">
+  <a class="wordmark" href="./" data-rotulo="marca" aria-label="Zaion Araújo — início"><span aria-hidden="true">Z</span></a>
+  <a class="voltar" href="./"><span aria-hidden="true">←</span> <span data-texto="voltar">Voltar ao início</span></a>
+  <button class="botao-topo" type="button" id="trocar-idioma" data-js-only aria-label="EN, ver todo o site em inglês">EN</button>
+  <button class="botao-topo" type="button" id="trocar-tema" data-js-only aria-label="Alternar tema claro e escuro"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sol-icone"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></g><path class="lua-icone" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+ </header>
+ <!-- A cena: o 0 do 404 é o sol se pondo e a pista sai dele. Só enfeite, por isso fica fora da leitura de tela. -->
+ <div class="cena" aria-hidden="true">
+  <div class="ceu"></div>
+  <svg class="serra" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMax slice"><path d="M0 120V84C70 78 120 70 190 74S300 96 380 92 500 78 560 88 660 106 740 108H860C940 106 990 92 1060 94S1180 104 1260 92 1420 66 1500 74L1600 82V120Z"/><path d="M212.7 76L213.2 26H214.8L215.3 76ZM225.9 23L218.8 23.2L223 26.4L218 24.9L219.8 28.3L216.6 26.1L217.9 32L214.9 26.8L213.9 33.6L213 26.7L210.5 30.6L211.3 26.1L207.9 28.4L210 24.8L203.7 26.9L209.1 23.1L202.7 22.8L209 21.3L205.5 19.3L209.5 19.5L206.4 16L210.6 18L207.8 11.6L212.2 17.1L212.1 11.3L214 16.8L215.7 13.3L215.9 17.1L219.5 13.1L217.4 18.1L223.6 14.6L218.5 19.6L223.6 19.2L219 21.4ZM241.7 78L242.2 44H243.8L244.3 78ZM252.5 41.6L246.8 41.8L250.2 44.3L246.2 43.1L247.6 45.8L245.1 44.1L246 48.7L243.7 44.6L242.9 50L242.2 44.6L240.3 47.6L240.9 44.1L238.2 45.9L239.8 43.1L234.8 44.7L239.2 41.7L234 41.4L239 40.3L236.2 38.7L239.4 38.9L237 36.1L240.3 37.7L238.1 32.6L241.6 36.9L241.5 32.3L243 36.7L244.3 34L244.5 37L247.4 33.8L245.7 37.7L250.6 35L246.6 38.9L250.6 38.6L247 40.3ZM1350.7 80L1351.2 34H1352.8L1353.3 80ZM1363.4 31.1L1356.6 31.3L1360.7 34.4L1355.8 32.9L1357.6 36.2L1354.5 34.1L1355.7 39.7L1352.9 34.7L1351.9 41.3L1351.1 34.7L1348.7 38.4L1349.4 34.1L1346.1 36.3L1348.1 32.9L1342.1 34.8L1347.3 31.3L1341.1 30.9L1347.2 29.5L1343.8 27.6L1347.7 27.8L1344.7 24.4L1348.8 26.4L1346.1 20.2L1350.3 25.5L1350.2 19.9L1352 25.1L1353.6 21.8L1353.8 25.5L1357.3 21.6L1355.3 26.4L1361.2 23.1L1356.3 27.9L1361.2 27.4L1356.8 29.6ZM1488.7 74L1489.2 40H1490.8L1491.3 74ZM1499.5 37.6L1493.8 37.8L1497.2 40.3L1493.2 39.1L1494.6 41.8L1492.1 40.1L1493 44.7L1490.7 40.6L1489.9 46L1489.2 40.6L1487.3 43.6L1487.9 40.1L1485.2 41.9L1486.8 39.1L1481.8 40.7L1486.2 37.7L1481 37.4L1486 36.3L1483.2 34.7L1486.4 34.9L1484 32.1L1487.3 33.7L1485.1 28.6L1488.6 32.9L1488.5 28.3L1490 32.7L1491.3 30L1491.5 33L1494.4 29.8L1492.7 33.7L1497.6 31L1493.6 34.9L1497.6 34.6L1494 36.3ZM64.7 80L65.2 42H66.8L67.3 80ZM76 39.5L70 39.7L73.5 42.3L69.3 41.1L70.8 43.9L68.2 42.1L69.2 47L66.7 42.6L65.9 48.4L65.2 42.6L63.1 45.8L63.8 42.1L60.9 44L62.6 41L57.4 42.7L62 39.6L56.6 39.3L61.8 38.1L58.9 36.4L62.3 36.6L59.7 33.6L63.2 35.4L60.8 30L64.5 34.6L64.4 29.7L66 34.3L67.4 31.4L67.5 34.6L70.6 31.2L68.9 35.4L74 32.5L69.8 36.7L74 36.3L70.2 38.1Z"/></svg>
+  <svg class="numeros" viewBox="-22 -760 2045 760">
+   <defs>
+    <linearGradient id="sol-anel" x2="0" y2="1"><stop offset=".02"/><stop offset=".5"/><stop offset="1"/></linearGradient>
+    <linearGradient id="sol-miolo" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>
+   </defs>
+   <path class="quatro" transform="translate(-22)" d="M368 0V-123H20V-272L324-710H564V-280H644V-123H564V0ZM219-280H368V-486Z"/>
+   <g transform="translate(619 76) scale(1.07)"><g class="sol"><path class="sol-anel" d="M357 16Q259 16 188-28 116-73 78-156 40-239 40-354T78-552Q117-636 188-681 259-726 357-726T526-681Q596-636 634-552 673-469 673-354 673-240 635-157 597-74 526-29 455 16 357 16Z"/><path class="sol-miolo" d="M357-141Q413-141 442-193 472-245 472-354 472-427 459-474 446-522 420-546 395-569 357-569T293-546Q267-522 254-474 241-427 241-354 241-245 270-193 300-141 357-141Z"/></g></g>
+   <path class="quatro" transform="translate(1359)" d="M368 0V-123H20V-272L324-710H564V-280H644V-123H564V0ZM219-280H368V-486Z"/>
+  </svg>
+  <div class="chao"></div>
+  <svg class="pista" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+   <defs><linearGradient id="asfalto" x2="0" y2="1"><stop offset="0"/><stop offset=".22"/><stop offset="1"/></linearGradient></defs>
+   <path class="asfalto" d="M500 0L1000 1000H0Z"/>
+   <path class="batidas" d="M115.4 769.2H884.6M236.8 526.3H763.2M300 400H700M338.7 322.6H661.3M364.9 270.3H635.1M383.7 232.6H616.3M398 204.1H602M409.1 181.8H590.9M418 163.9H582M425.4 149.3H574.6M431.5 137H568.5M436.7 126.6H563.3M441.2 117.6H558.8M445.1 109.9H554.9M448.5 103.1H551.5M451.5 97.1H548.5M454.1 91.7H545.9M456.5 87H543.5M458.7 82.6H541.3M460.6 78.7H539.4M462.4 75.2H537.6M464 71.9H536M465.5 69H534.5M466.9 66.2H533.1"/>
+   <path class="faixas" d="M500 0L200 1000M500 0L400 1000M500 0L600 1000M500 0L800 1000"/>
+   <path class="bordas" d="M500 0L0 1000M500 0L1000 1000"/>
+   <g class="n1"><path class="alvo" d="M61.4 909.1L139.9 746.3L263.1 746.3L211.4 909.1Z"/><path class="alvo-sinal" d="M137.9 827.7L168.9 798.2L199.9 827.7L168.9 857.2Z"/></g>
+   <g class="n2"><path class="alvo" d="M243.2 909.1L289.2 746.3L412.3 746.3L393.2 909.1Z"/><path class="alvo-sinal" d="M303.5 852.8L334.5 798.2L365.5 852.8Z"/></g>
+   <g class="n3"><path class="alvo" d="M425 909.1L438.4 746.3L561.6 746.3L575 909.1Z"/><path class="alvo-sinal" d="M531 827.7L529.5 818.6L525.1 810.4L518.2 803.8L509.6 799.7L500 798.2L490.4 799.7L481.8 803.8L474.9 810.4L470.5 818.6L469 827.7L470.5 836.8L474.9 845L481.8 851.6L490.4 855.7L500 857.2L509.6 855.7L518.2 851.6L525.1 845L529.5 836.8Z"/></g>
+   <g class="n4"><path class="alvo" d="M606.8 909.1L587.7 746.3L710.8 746.3L756.8 909.1Z"/><path class="alvo-sinal" d="M639.1 852.8L639.1 802.6L691.9 802.6L691.9 852.8Z"/></g>
+   <g class="n5"><path class="alvo" d="M788.6 909.1L736.9 746.3L860.1 746.3L938.6 909.1Z"/><path class="alvo-sinal" d="M820.2 798.2L842 798.2L842 817.4L862.1 817.4L862.1 838L842 838L842 857.2L820.2 857.2L820.2 838L800.1 838L800.1 817.4L820.2 817.4Z"/></g>
+   <g class="n3"><path class="lado" d="M492.3 106.4L492.3 102.1L507.7 102.1L507.7 106.4Z"/><path d="M492.3 102.1L493.7 83.2L506.3 83.2L507.7 102.1Z"/><path class="sinal" d="M503.2 92.7L503 91.8L502.6 90.9L501.9 90.3L501 89.8L500 89.7L499 89.8L498.1 90.3L497.4 90.9L497 91.8L496.8 92.7L497 93.6L497.4 94.5L498.1 95.1L499 95.6L500 95.7L501 95.6L501.9 95.1L502.6 94.5L503 93.6Z"/></g>
+   <g class="n2"><path class="lado" d="M464.1 131.6L464.1 126.3L483.2 126.3L483.2 131.6Z"/><path d="M464.1 126.3L470.8 102.9L486.3 102.9L483.2 126.3Z"/><path class="sinal" d="M472.2 117.8L476.1 110.9L480 117.8Z"/></g>
+   <g class="n4"><path class="lado" d="M516.8 131.6L516.8 126.3L535.9 126.3L535.9 131.6Z"/><path d="M516.8 126.3L513.7 102.9L529.2 102.9L535.9 126.3Z"/><path class="sinal" d="M520.6 117.8L520.6 111.4L527.2 111.4L527.2 117.8Z"/></g>
+   <g class="n5"><path class="lado" d="M553.7 163.9L553.7 157.4L577.5 157.4L577.5 163.9Z"/><path d="M553.7 157.4L543.7 128.2L563.1 128.2L577.5 157.4Z"/><path class="sinal" d="M557.8 138.1L561.2 138.1L561.2 141.2L564.4 141.2L564.4 144.4L561.2 144.4L561.2 147.5L557.8 147.5L557.8 144.4L554.6 144.4L554.6 141.2L557.8 141.2Z"/></g>
+   <g class="n3"><path class="lado" d="M485.2 204.1L485.2 195.9L514.8 195.9L514.8 204.1Z"/><path d="M485.2 195.9L487.9 159.6L512.1 159.6L514.8 195.9Z"/><path class="sinal" d="M506.1 177.8L505.8 176L504.9 174.4L503.6 173.1L501.9 172.3L500 172L498.1 172.3L496.4 173.1L495.1 174.4L494.2 176L493.9 177.8L494.2 179.6L495.1 181.2L496.4 182.5L498.1 183.3L500 183.6L501.9 183.3L503.6 182.5L504.9 181.2L505.8 179.6Z"/></g>
+   <g class="n1"><path class="lado" d="M381.9 250L381.9 240L418.1 240L418.1 250Z"/><path d="M381.9 240L403.8 195.6L433.3 195.6L418.1 240Z"/><path class="sinal" d="M401.8 217.8L409.3 210.7L416.8 217.8L409.3 224.9Z"/></g>
+   <g class="n2"><path class="lado" d="M414.8 312.5L414.8 300L460.2 300L460.2 312.5Z"/><path d="M414.8 300L430.6 244.4L467.5 244.4L460.2 300Z"/><path class="sinal" d="M433.9 279.8L443.3 263.3L452.7 279.8Z"/></g>
+   <g class="n4"><path class="lado" d="M550 392.2L550 376.5L606.9 376.5L606.9 392.2Z"/><path d="M550 376.5L540.7 306.8L587.1 306.8L606.9 376.5Z"/><path class="sinal" d="M561.2 351.1L561.2 332.1L581.2 332.1L581.2 351.1Z"/></g>
+   <g class="n5"><path class="lado" d="M628.4 392.2L628.4 376.5L685.3 376.5L685.3 392.2Z"/><path d="M628.4 376.5L604.6 306.8L651 306.8L685.3 376.5Z"/><path class="sinal" d="M638.2 330.4L646.4 330.4L646.4 337.7L654 337.7L654 345.5L646.4 345.5L646.4 352.8L638.2 352.8L638.2 345.5L630.6 345.5L630.6 337.7L638.2 337.7Z"/></g>
+   <g class="n3"><path class="lado" d="M462.8 512.8L462.8 492.3L537.2 492.3L537.2 512.8Z"/><path d="M462.8 492.3L469.7 401.1L530.3 401.1L537.2 492.3Z"/><path class="sinal" d="M515.4 446.7L514.6 442.2L512.4 438.1L509 434.9L504.7 432.8L500 432.1L495.3 432.8L491 434.9L487.6 438.1L485.4 442.2L484.6 446.7L485.4 451.2L487.6 455.3L491 458.5L495.3 460.6L500 461.3L504.7 460.6L509 458.5L512.4 455.3L514.6 451.2Z"/></g>
+   <g class="n1"><path class="lado" d="M204.7 625L204.7 600L295.3 600L295.3 625Z"/><path d="M204.7 600L259.4 488.9L333.2 488.9L295.3 600Z"/><path class="sinal" d="M254.4 544.4L273.1 526.6L291.8 544.4L273.1 562.2Z"/></g>
+  </svg>
  </div>
- <script>
- (function () {
-  var copy = {
-   pt: { eyebrow: 'ERRO 404 · PÁGINA NÃO ENCONTRADA', title: 'Essa página não existe.', text: 'O endereço pode ter mudado ou nunca ter existido. Volte ao início, veja os projetos ou me chame para conversar sobre sua ideia.', home: 'Voltar ao início', projects: 'Ver projetos', whatsapp: 'Chamar no WhatsApp', homeLabel: 'Zaion Araújo — início', docTitle: '404 — Zaion Araújo' },
-   en: { eyebrow: 'ERROR 404 · PAGE NOT FOUND', title: 'This page does not exist.', text: 'The address may have changed or never existed. Head back home, see the projects or message me to talk about your idea.', home: 'Back to home', projects: 'See projects', whatsapp: 'Message on WhatsApp', homeLabel: 'Zaion Araújo — home', docTitle: '404 — Zaion Araújo' }
-  };
-  var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'pt';
-  var dict = copy[lang];
-  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { var v = dict[el.getAttribute('data-t')]; if (v) el.textContent = v; });
-  var brand = document.querySelector('.nf-brand'); if (brand) brand.setAttribute('aria-label', dict.homeLabel);
-  document.title = dict.docTitle;
-  var trace = document.getElementById('trace');
-  if (trace) {
-   var path = location.pathname + location.search;
-   try { path = decodeURIComponent(path); } catch (e) {}
-   if (path.length > 90) path = path.slice(0, 87) + '…';
-   var get = document.createElement('span'); get.textContent = 'GET ' + path + '  →  ';
-   var code = document.createElement('b'); code.textContent = '404 Not Found';
-   trace.appendChild(get); trace.appendChild(code);
-  }
- })();
- </script>
- <script>
- (function () {
-  var cv = document.getElementById('snake'); if (!cv) return;
-  var en = document.documentElement.dataset.lang === 'en';
-  var T = en
-   ? { tip: 'Meanwhile: arrows, WASD or swipe to play · Space pauses.', best: 'best', label: 'Snake mini game: use arrow keys or swipe to play', start: 'Press an arrow or tap to start', over: 'Game over · press any arrow', paused: 'Paused · press Space', record: 'New record!' }
-   : { tip: 'Enquanto isso: setas, WASD ou deslize para jogar · Espaço pausa.', best: 'recorde', label: 'Mini jogo da cobrinha: use as setas ou deslize para jogar', start: 'Aperte uma seta ou toque para começar', over: 'Fim de jogo · aperte uma seta', paused: 'Pausado · aperte Espaço', record: 'Novo recorde!' };
-  document.getElementById('g-tip').textContent = T.tip; document.getElementById('g-best-l').textContent = T.best; cv.setAttribute('aria-label', T.label);
-
-  var N = 18, SIZE = 360, dpr = Math.min(window.devicePixelRatio || 1, 2), S = SIZE / N;
-  cv.width = SIZE * dpr; cv.height = SIZE * dpr;
-  var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var cs = getComputedStyle(document.documentElement);
-  var ac = cs.getPropertyValue('--accent').trim() || '#FFB067', mu = cs.getPropertyValue('--muted').trim() || '#999';
-  var tail = cs.getPropertyValue('--chart-4').trim() || '#E0508A', line = cs.getPropertyValue('--line').trim() || '#4D2C37';
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var best = 0; try { best = +(localStorage.getItem('zaion.snake') || 0); } catch (e) {}
-  var scoreEl = document.getElementById('g-score'), bestEl = document.getElementById('g-best'); bestEl.textContent = best;
-
-  var snake, prev, dir, queue, food, score, speed, acc, state = 'ready', parts = [], shake = 0, pulse = 0, last = 0, record = false;
-
-  function rgb(h) { var c = document.createElement('canvas').getContext('2d'); c.fillStyle = h; c = c.fillStyle; if (c[0] === '#') return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); return c.match(/\d+/g).slice(0, 3).map(Number); }
-  var cA = rgb(ac), cT = rgb(tail);
-  function mix(t) { return 'rgb(' + cA.map(function (v, i) { return Math.round(v + (cT[i] - v) * t); }).join(',') + ')'; }
-
-  function reset() {
-   snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }]; prev = snake.map(function (p) { return { x: p.x, y: p.y }; });
-   dir = { x: 1, y: 0 }; queue = []; score = 0; speed = 8; acc = 0; record = false; scoreEl.textContent = 0; drop();
-  }
-  function drop() {
-   var free = [], i, j; for (i = 0; i < N; i++) for (j = 0; j < N; j++) if (!snake.some(function (p) { return p.x === i && p.y === j; })) free.push({ x: i, y: j });
-   if (!free.length) { food = { x: -9, y: -9 }; end(); return; }
-   food = free[Math.random() * free.length | 0]; pulse = 0;
-  }
-  function burst(cx, cy, n, spd) {
-   if (calm) return;
-   for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, v = spd * (.35 + Math.random() * .65); parts.push({ x: cx * S + S / 2, y: cy * S + S / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: .45 + Math.random() * .45, s: 1.6 + Math.random() * 2.6 }); }
-  }
-  function end() {
-   state = 'over'; burst(snake[0].x, snake[0].y, 26, 230); shake = 7;
-   if (score > best) { best = score; record = true; bestEl.textContent = best; try { localStorage.setItem('zaion.snake', best); } catch (e) {} }
-  }
-  function step() {
-   if (queue.length) dir = queue.shift();
-   var h = { x: (snake[0].x + dir.x + N) % N, y: (snake[0].y + dir.y + N) % N };
-   var eat = h.x === food.x && h.y === food.y, body = eat ? snake : snake.slice(0, -1);
-   if (body.some(function (p) { return p.x === h.x && p.y === h.y; })) { end(); return; }
-   prev = snake.map(function (p) { return { x: p.x, y: p.y }; });
-   snake.unshift(h);
-   if (eat) { score++; scoreEl.textContent = score; speed = Math.min(16, speed + .25); burst(food.x, food.y, 12, 150); shake = Math.max(shake, 2); drop(); } else snake.pop();
-  }
-
-  function turn(d) {
-   if (state === 'paused') { state = 'playing'; last = 0; }
-   if (state === 'ready' || state === 'over') { reset(); state = 'playing'; dir = d; prev = snake.map(function (p) { return { x: p.x, y: p.y }; }); return; }
-   var ref = queue.length ? queue[queue.length - 1] : dir;
-   if ((d.x === -ref.x && d.y === -ref.y) || (d.x === ref.x && d.y === ref.y)) return;
-   if (queue.length < 2) queue.push(d);
-  }
-  function pause() { if (state === 'playing') state = 'paused'; else if (state === 'paused') { state = 'playing'; last = 0; } }
-
-  var K = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
-  addEventListener('keydown', function (e) {
-   if (e.ctrlKey || e.metaKey || e.altKey) return;
-   var onLink = document.activeElement && /^(A|BUTTON)$/.test(document.activeElement.tagName);
-   if ((e.key === ' ' || e.key === 'p' || e.key === 'P') && (state === 'playing' || state === 'paused') && !onLink) { e.preventDefault(); pause(); return; }
-   var k = K[e.key] || K[e.key.toLowerCase()]; if (!k) return;
-   if (onLink && state !== 'playing' && e.key.indexOf('Arrow') < 0) return;
-   e.preventDefault(); turn({ x: k[0], y: k[1] });
-  });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'playing') state = 'paused'; });
-  var sx, sy; cv.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
-  cv.addEventListener('pointerup', function (e) {
-   var dx = e.clientX - sx, dy = e.clientY - sy;
-   if (Math.abs(dx) < 12 && Math.abs(dy) < 12) { if (state === 'paused') pause(); else if (state === 'playing') pause(); else turn({ x: 1, y: 0 }); return; }
-   turn(Math.abs(dx) > Math.abs(dy) ? { x: dx > 0 ? 1 : -1, y: 0 } : { x: 0, y: dy > 0 ? 1 : -1 });
-  });
-
-  function rr(a, b, w, h, r) { x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h); }
-  function lerpPos(o, c, t) { return (Math.abs(c.x - o.x) > 1 || Math.abs(c.y - o.y) > 1) ? c : { x: o.x + (c.x - o.x) * t, y: o.y + (c.y - o.y) * t }; }
-
-  function draw(t) {
-   x.clearRect(0, 0, SIZE, SIZE);
-   x.save();
-   if (shake > 0 && !calm) x.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
-   x.fillStyle = line; x.globalAlpha = .55;
-   for (var i = 1; i < N; i++) for (var j = 1; j < N; j++) x.fillRect(i * S - 1, j * S - 1, 2, 2);
-   x.globalAlpha = 1;
-   // comida: o "Z" da marca, pulsando
-   var k = 1 + Math.sin(pulse * 5) * .08;
-   x.fillStyle = ac; x.shadowColor = ac; x.shadowBlur = 12; x.textAlign = 'center'; x.textBaseline = 'middle';
-   x.font = '800 ' + (S * 1.1 * k) + 'px Geist, sans-serif'; x.fillText('Z', food.x * S + S / 2, food.y * S + S / 2 + 1); x.shadowBlur = 0;
-   // cobra, do rabo para a cabeça
-   var n = snake.length, a = state === 'playing' ? t : 1;
-   for (i = n - 1; i >= 0; i--) {
-    var p = lerpPos(prev[Math.min(i, prev.length - 1)] || snake[i], snake[i], a);
-    x.globalAlpha = i ? Math.max(.4, 1 - i / (n + 6)) : 1; x.fillStyle = mix(n > 1 ? i / (n - 1) : 0);
-    if (i === 0) { x.shadowColor = ac; x.shadowBlur = 14; }
-    rr(p.x * S + 1.5, p.y * S + 1.5, S - 3, S - 3, 6); x.fill(); x.shadowBlur = 0; x.globalAlpha = 1;
-    if (i === 0) {
-     var cx = p.x * S + S / 2 + dir.x * S * .2, cy = p.y * S + S / 2 + dir.y * S * .2, ox = -dir.y * S * .2, oy = dir.x * S * .2;
-     x.fillStyle = '#200B2B';
-     [-1, 1].forEach(function (s) { x.beginPath(); x.arc(cx + ox * s, cy + oy * s, 1.9, 0, 7); x.fill(); });
-    }
-   }
-   parts.forEach(function (q) { x.globalAlpha = Math.max(0, q.l / .9); x.fillStyle = ac; x.beginPath(); x.arc(q.x, q.y, q.s * Math.max(.3, q.l), 0, 7); x.fill(); });
-   x.globalAlpha = 1; x.restore();
-   var msg = state === 'ready' ? T.start : state === 'paused' ? T.paused : state === 'over' ? (record ? T.record + ' · ' : '') + T.over : '';
-   if (msg) { x.fillStyle = 'rgba(32,11,43,.62)'; x.fillRect(0, SIZE / 2 - 24, SIZE, 48); x.fillStyle = state === 'over' ? ac : mu; x.font = '500 15px Geist, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(msg, SIZE / 2, SIZE / 2); }
-  }
-
-  function frame(now) {
-   var dt = last ? Math.min((now - last) / 1000, .1) : 0; last = now; pulse += dt;
-   if (state === 'playing') { acc += dt; var st = 1 / speed; while (acc >= st && state === 'playing') { acc -= st; step(); } }
-   for (var i = parts.length - 1; i >= 0; i--) { var q = parts[i]; q.l -= dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= .95; q.vy *= .95; if (q.l <= 0) parts.splice(i, 1); }
-   if (shake > 0) shake = Math.max(0, shake - dt * 14);
-   draw(acc * speed); requestAnimationFrame(frame);
-  }
-  reset(); requestAnimationFrame(frame);
- })();
- </script>
+ <main class="texto">
+  <h1 data-texto="titulo">Página não encontrada.</h1>
+  <p data-texto="convite">Mas já que você tá aqui...</p>
+  <a class="button button-primary" href="./#projects" data-texto="projetos">Ver projetos</a>
+ </main>
+ <p class="rastro" id="trace"></p>
 </body>
 </html>

@@ -5,21 +5,21 @@ const BASE = 'http://127.0.0.1:4173/Portifolio/';
 test('unknown pages return a real 404 with the custom page in Portuguese', async ({ page }) => {
   const response = await page.goto(BASE + 'pagina-que-nao-existe');
   expect(response.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('Essa página não existe.');
+  await expect(page.locator('h1')).toHaveText('Página não encontrada.');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('#trace')).toContainText('GET /Portifolio/pagina-que-nao-existe');
   await expect(page.locator('#trace')).toContainText('404 Not Found');
 });
 
-test('404 page follows the saved language and is always dark, and its links lead home', async ({ page }) => {
+test('404 page follows the saved language and theme, and its links lead home', async ({ page }) => {
   await page.addInitScript(() => {
     try { localStorage.setItem('zaion.lang', 'en'); localStorage.setItem('zaion.theme', 'light'); } catch (e) {}
   });
   await page.goto(BASE + 'nested/missing/path');
-  await expect(page.locator('h1')).toHaveText('This page does not exist.');
+  await expect(page.locator('h1')).toHaveText('Page not found.');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   // base href keeps assets and links working from nested missing paths
   const styled = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(styled).not.toBe('rgba(0, 0, 0, 0)');
@@ -28,10 +28,8 @@ test('404 page follows the saved language and is always dark, and its links lead
   await expect(page.locator('#hero-title')).toBeVisible();
 });
 
-test('404 page exposes a WhatsApp link and no unsafe content', async ({ page }) => {
+test('404 page shows the wrong address as plain text, never as code', async ({ page }) => {
   await page.goto(BASE + 'xss%3Cscript%3Ealert(1)%3C/script%3E');
-  const link = page.getByRole('link', { name: /WhatsApp/ });
-  await expect(link).toHaveAttribute('href', 'https://wa.me/5588997173005');
   expect(await page.locator('script', { hasText: 'alert(1)' }).count()).toBe(0);
   await expect(page.locator('#trace')).toContainText('<script>');
 });
