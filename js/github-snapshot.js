@@ -8,7 +8,7 @@ window.ZaionGitHubSnapshot = {
     {
       "name": "TradutordeLibras",
       "full_name": "ZaionLuz/TradutordeLibras",
-      "description": "Reconhecedor do alfabeto manual de Libras no navegador: a webcam lê a mão, a letra vira texto e o texto vira voz. MediaPipe, PyTorch, ONNX, React e TypeScript.",
+      "description": "Reconhecedor do alfabeto manual de Libras e de 28 sinais no navegador: a webcam lê as mãos e o texto vira voz. MediaPipe, PyTorch, ONNX, React e TypeScript.",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
