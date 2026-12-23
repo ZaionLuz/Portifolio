@@ -4,12 +4,13 @@ import { wav } from './arquivos-de-musica.mjs';
 
 /* AudioContext de mentira, só com o relógio na mão do teste */
 const fakeContext = () => {
-  const node = () => ({ gain: { value: 1 }, connect(next) { return next; }, disconnect() {} });
-  const started = [];
+  const node = () => ({ gain: { value: 1, setTargetAtTime(value) { this.value = value; } }, connect(next) { this.next = next; return next; }, disconnect() {} });
+  const started = [], sources = [];
   return {
+    sources,
     currentTime: 10, outputLatency: 0, baseLatency: 0, state: 'running', destination: {}, started,
     createGain: node,
-    createBufferSource: () => ({ ...node(), start(when) { started.push(when); }, stop() {} })
+    createBufferSource() { const source = { ...node(), start(when) { started.push(when); }, stop() {} }; sources.push(source); return source; }
   };
 };
 const sound = { banda: {}, guitarra: {}, duracao: 60 };
@@ -63,6 +64,44 @@ test.describe('game clock', () => {
     expect(player.posicao(9000)).toBeCloseTo(3, 6);
     context.state = 'running';
     expect(player.posicao(9010)).toBeCloseTo(3, 1);
+  });
+
+  test('tells the song time of a key by the moment it was pressed, without disturbing the clock', () => {
+    const context = fakeContext();
+    const player = criarTocador(context, sound);
+    player.comecar(0);
+    context.currentTime = 13;
+    player.ajustar(100);
+    player.posicao(3000);
+    expect(player.instante(3012)).toBeCloseTo(2.912, 6); // depois do último quadro
+    expect(player.instante(2990)).toBeCloseTo(2.89, 6); // antes dele
+    context.currentTime = 13.016;
+    expect(player.posicao(3016)).toBeCloseTo(2.916, 6);
+    context.state = 'suspended';
+    expect(player.instante(9000)).toBeCloseTo(2.916, 6);
+  });
+
+  test('a miss lowers only the guitar, a hit brings it back and a new start forgets it', () => {
+    const context = fakeContext();
+    const player = criarTocador(context, sound);
+    player.comecar(0);
+    const level = () => context.sources.slice(-2).map((source) => source.next.gain.value);
+    player.abafar(true);
+    expect(level()[0]).toBe(1);
+    expect(level()[1]).toBeLessThan(0.3);
+    player.abafar(false);
+    expect(level()).toEqual([1, 1]);
+    player.abafar(true);
+    player.comecar(0);
+    expect(level()).toEqual([1, 1]);
+  });
+
+  test('a song in a single file is never lowered by a miss', () => {
+    const context = fakeContext();
+    const player = criarTocador(context, { banda: {}, guitarra: null, duracao: 60 });
+    player.comecar(0);
+    player.abafar(true);
+    expect(context.sources.at(-1).next.gain.value).toBe(1);
   });
 });
 
