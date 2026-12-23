@@ -10,7 +10,7 @@ Meu portfólio, feito no Brasil para conseguir meu primeiro estágio em desenvol
 
 - **Apresentação:** quem eu sou e o que busco. Sou estudante de Ciência da Computação no IFCE e construo sistemas completos, com banco de dados, testes e deploy, em Python, Java e web.
 - **Resumo em 30s:** uma janela para quem está recrutando, com o essencial sobre mim e os projetos para olhar primeiro.
-- **Projetos:** seis trabalhos, cada um com um estudo de caso em página própria e o estágio real em que está: Rota 304 (sistema completo), BarberManager (SaaS completo), Fantasy Basquete (projeto completo), Helly Viagens (logo final), Maria Marta Andrade (site publicado) e Corte & Navalha (demonstração interativa). Nenhum resultado comercial é atribuído sem ter sido informado.
+- **Projetos:** seis trabalhos, cada um com um estudo de caso em página própria e a situação real em que está: Rota 304 (sistema completo), BarberManager (SaaS completo), Fantasy Basquete (projeto completo), Helly Viagens (logo final), Maria Marta Andrade (site publicado) e Corte & Navalha (demonstração interativa). Nenhum resultado comercial é atribuído sem ter sido informado.
 - **Stack:** as tecnologias que uso. Tocar em uma delas leva a um projeto ou aos repositórios em que ela aparece.
 - **GitHub:** um painel com meus repositórios públicos, as linguagens que uso e uma consulta no estilo SQL que filtra esses dados no próprio navegador.
 - **Contato:** formulário que prepara a mensagem no WhatsApp para você revisar e enviar, botão para copiar o e-mail e currículo em PDF. O site não tem servidor próprio e não guarda o que é digitado no formulário.
