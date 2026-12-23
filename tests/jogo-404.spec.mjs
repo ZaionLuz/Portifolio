@@ -452,6 +452,33 @@ test('"Another song" draws from the folder without repeating, and nothing about 
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toMatch(/Alfa|Beta|Gama/);
 });
 
+test('"Another song" never brings back the one picked by hand', async ({ page }, testInfo) => {
+  const library = testInfo.outputPath('Songs');
+  for (const name of ['Alfa', 'Beta']) await saveSong(path.join(library, name), { 'song.ini': `[song]\nname = ${name}` });
+  await open(page, library);
+  for (let i = 0; i < 4; i++) {
+    await expect(button(page, 'Jogar')).toBeEnabled();
+    const other = await picked(page) === 'Alfa' ? 'Beta' : 'Alfa', first = other === 'Alfa' ? 'Beta' : 'Alfa';
+    await page.getByLabel('Música', { exact: true }).selectOption(other);
+    await expect(page.getByRole('heading', { name: other })).toBeVisible();
+    await button(page, 'Outra música').click();
+    await expect(page.getByRole('heading', { name: first })).toBeVisible();
+  }
+});
+
+test('the draw keeps looking until it finds the only song that opens', async ({ page }, testInfo) => {
+  const library = testInfo.outputPath('Songs');
+  for (const name of ['A', 'B', 'C']) await saveSong(path.join(library, name), { 'notes.chart': 'nada' });
+  await saveSong(path.join(library, 'Boa'), { 'song.ini': '[song]\nname = Boa' });
+  await open(page, library);
+  for (let i = 0; i < 12; i++) {
+    await expect(page.getByRole('heading', { name: 'Boa' })).toBeVisible();
+    await page.evaluate(() => { document.querySelector('#musica-titulo').textContent = 'antes'; });
+    await button(page, 'Outra música').click();
+  }
+  await expect(page.locator('#aviso')).toBeEmpty();
+});
+
 test('a folder where nothing opens says why', async ({ page }, testInfo) => {
   const library = testInfo.outputPath('Songs');
   for (const name of ['A', 'B']) await saveSong(path.join(library, name), { 'notes.chart': 'nada' });
@@ -478,7 +505,7 @@ test('songs with notes.mid and single-file songs play like the others', async ({
   expect((await score(page))[1]).toBe('1');
 });
 
-test('the site draws one of its own songs, and only that one is downloaded, after the click', async ({ page }) => {
+test('the site draws one of its own songs, and its audio is only downloaded when the game starts', async ({ page }) => {
   const asked = [];
   page.on('request', (request) => { const song = /assets\/musicas\/([^/]+)\/(.+)$/.exec(request.url()); if (song) asked.push(song.slice(1)); });
   await page.goto(DEEP, { waitUntil: 'networkidle' });
@@ -489,6 +516,8 @@ test('the site draws one of its own songs, and only that one is downloaded, afte
   await expect(page.getByLabel('Música', { exact: true })).toBeHidden();
   const licence = page.getByRole('link', { name: /^Licença (MIT|CC BY-SA 3\.0)$/ });
   expect((await page.request.get(await licence.getAttribute('href'))).status()).toBe(200);
+  await page.waitForLoadState('networkidle');
+  expect(asked.map(([, file]) => file).sort()).toEqual(['notes.mid', 'song.ini']);
   await play(page);
   expect(new Set(asked.map(([song]) => song)).size).toBe(1);
   expect(asked.map(([, file]) => file).sort()).toEqual(['guitar.mp3', 'notes.mid', 'song.ini', 'song.mp3']);

@@ -37,7 +37,7 @@ export function abrirDoAcervo({ pasta, licenca, texto }) {
   return {
     nome: pasta, midi: arquivo('notes.mid'), ini: arquivo('song.ini'), arquivos: audios,
     licenca: { nome: licenca, endereco: new URL(`${pasta}/${texto}`, RAIZ).href },
-    adiantar() { for (const audio of audios.values()) audio.arrayBuffer().catch(() => {}); }, // o "Jogar" avisa se falhar
+    adiantar() { for (const audio of audios.values()) audio.arrayBuffer().catch(() => {}); }, // banda e guitarra baixam juntas; quem for abrir avisa se falhar
     largar: () => cancelar.abort()
   };
 }

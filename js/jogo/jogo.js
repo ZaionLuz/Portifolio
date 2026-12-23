@@ -24,7 +24,7 @@ const idioma = () => (document.documentElement.lang === 'en' ? 'en' : 'pt');
 const pista = criarPista($('pista-do-jogo'));
 
 let estado = 'inicio'; // inicio, pronta, abrindo, tocando, contagem, pausada ou fim
-let doSite = false, sortear = null, aberta = null; // aberta: os arquivos da música escolhida
+let doSite = false, sortear = null, atual = -1, aberta = null; // aberta: os arquivos da música escolhida
 let musicas = [], musica = null, dificuldade = null, erro = null;
 let contexto = null, som = null, tocador = null;
 let vez = 0; // muda a cada escolha, pausa ou saída: o que estava em andamento percebe e desiste
@@ -135,7 +135,6 @@ async function escolher(escolhida) {
     if (minha !== vez) return false;
     const lida = lerMusica({ chart, midi, ini });
     musica = { ...lida, pasta: escolhida.nome, licenca: arquivos.licenca, sons: escolherSons(arquivos, lida.audio), codigo: codigoDaMusica(new Uint8Array(chart || midi)) };
-    if (arquivos.adiantar) arquivos.adiantar();
     mostrarDificuldades();
   } catch (falha) {
     if (minha !== vez) return false;
@@ -147,8 +146,11 @@ async function escolher(escolhida) {
 
 /* Sorteia a próxima. Na pasta do jogador, pula as que não abrem; o aviso só aparece se nenhuma abrir. */
 async function proxima() {
-  for (let tentativas = doSite ? 1 : musicas.length; tentativas > 0; tentativas--) {
+  const tentadas = new Set();
+  while (tentadas.size < (doSite ? 1 : musicas.length)) {
     const qual = sortear();
+    if (tentadas.has(qual) || (qual === atual && !tentadas.size && musicas.length > 1)) continue; // a atual pode ter sido escolhida à mão
+    tentadas.add(atual = qual);
     if (!doSite) $('qual-musica').selectedIndex = qual;
     if (!await escolher(doSite ? abrirDoAcervo(musicas[qual]) : musicas[qual])) return;
     if (musica && doSite) try { localStorage.setItem(CHAVE_ULTIMA, musicas[qual].pasta); } catch { /* sem armazenamento, só pode repetir na próxima visita */ }
@@ -163,6 +165,7 @@ export async function abrirDoSite() {
   let ultima = null;
   try { ultima = localStorage.getItem(CHAVE_ULTIMA); } catch { /* idem */ }
   doSite = true;
+  atual = -1;
   musicas = ACERVO;
   sortear = criarSorteio(ACERVO.length, ACERVO.findIndex(({ pasta }) => pasta === ultima));
   await proxima();
@@ -171,6 +174,7 @@ export async function abrirDoSite() {
 export async function abrir(lista) {
   sair();
   doSite = false;
+  atual = -1;
   musicas = [];
   musica = erro = null;
   try { musicas = separarMusicas(lista); }
@@ -195,6 +199,7 @@ async function jogar() {
   contexto.resume();
   if (!som) {
     mudar('abrindo');
+    if (aberta.adiantar) aberta.adiantar();
     try {
       const aberto = await abrirSom(contexto, musica.sons);
       if (minha !== vez) return;
@@ -309,7 +314,7 @@ $('outra').addEventListener('click', () => {
   if (musicas.length > 1) proxima(); else $('pasta').click();
 });
 $('trocar-fonte').addEventListener('click', () => { if (doSite) $('pasta').click(); else abrirDoSite(); });
-$('qual-musica').addEventListener('change', (evento) => escolher(musicas[evento.target.selectedIndex]));
+$('qual-musica').addEventListener('change', (evento) => escolher(musicas[atual = evento.target.selectedIndex]));
 $('pausar').addEventListener('click', () => pausar());
 $('sair').addEventListener('click', sair);
 $('mudo').addEventListener('click', () => {
