@@ -13,7 +13,8 @@ const mime = new Map([
   ['.json', 'application/json; charset=utf-8'], ['.png', 'image/png'],
   ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'], ['.webp', 'image/webp'],
   ['.svg', 'image/svg+xml'], ['.ico', 'image/x-icon'], ['.woff2', 'font/woff2'],
-  ['.woff', 'font/woff'], ['.txt', 'text/plain; charset=utf-8'], ['.xml', 'application/xml; charset=utf-8'], ['.webmanifest', 'application/manifest+json; charset=utf-8'], ['.pdf', 'application/pdf']
+  ['.woff', 'font/woff'], ['.txt', 'text/plain; charset=utf-8'], ['.xml', 'application/xml; charset=utf-8'], ['.webmanifest', 'application/manifest+json; charset=utf-8'], ['.pdf', 'application/pdf'],
+  ['.mp3', 'audio/mpeg'], ['.mid', 'audio/midi'], ['.ini', 'text/plain; charset=utf-8']
 ]);
 const withinRoot = (value) => value === root || value.startsWith(root + path.sep);
 const send = (res, status, text) => {
