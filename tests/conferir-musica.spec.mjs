@@ -42,6 +42,14 @@ test('checking one song folder shows its credits, difficulties and times', async
   expect(code).toBe(0);
 });
 
+test('a song without a title, or that did not open, goes by the name of its own folder', async ({}, testInfo) => {
+  const folder = testInfo.outputPath('Pasta da música');
+  await save(folder, { 'notes.chart': chart });
+  expect((await run(folder)).stdout).toMatch(/^Pasta da música\n/);
+  await save(folder, { 'notes.chart': 'nada aqui' });
+  expect((await run(folder)).stdout).toContain('\nPasta da música: Não consegui ler o notes.chart');
+});
+
 test('checking a whole library sums it up and says which songs did not open', async ({}, testInfo) => {
   const folder = testInfo.outputPath('biblioteca');
   await save(path.join(folder, 'Rock', 'Boa'), { 'Notes.chart': chart });

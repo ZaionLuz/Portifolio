@@ -34,15 +34,16 @@ let lidas = 0, soMidi = 0;
 const recusadas = [];
 for (const [pasta, nomes] of pastas) {
   if (!nomes.has('notes.chart')) { soMidi += nomes.has('notes.mid'); continue; }
+  const nome = pasta === '.' ? path.basename(path.resolve(raiz)) : pasta;
   try {
     const { titulo, artista, autor, dificuldades } = lerMusica({
       chart: await readFile(nomes.get('notes.chart')),
       ini: nomes.has('song.ini') ? await readFile(nomes.get('song.ini')) : undefined
     });
-    console.log(`${artista && titulo ? `${artista} - ${titulo}` : titulo || pasta}${autor ? ` (chart de ${autor})` : ''}`);
+    console.log(`${artista && titulo ? `${artista} - ${titulo}` : titulo || nome}${autor ? ` (chart de ${autor})` : ''}`);
     console.log(dificuldades.map(resumir).join('\n'));
     lidas++;
-  } catch (erro) { recusadas.push(`${pasta}: ${mensagemDoErro(erro, 'pt')}`); }
+  } catch (erro) { recusadas.push(`${nome}: ${mensagemDoErro(erro, 'pt')}`); }
 }
 
 if (recusadas.length) console.log(`\nNão abriram:\n${recusadas.join('\n')}`);

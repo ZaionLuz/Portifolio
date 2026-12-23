@@ -83,7 +83,7 @@ function lerNotas(linhas, segundos) {
 }
 
 /* O atraso empurra as notas para depois no áudio. O delay do song.ini vem em milissegundos e, quando existe,
-   vale no lugar do Offset do chart, que vem em segundos: os dois dizem a mesma coisa e não se somam. */
+   vale no lugar do Offset do chart, que vem em segundos. Os dois não se somam: é a mesma regra do YARG. */
 export function lerChart(texto, delay = 0) {
   const secoes = separarSecoes(texto);
   if (!secoes.has('Song')) throw new ErroDeMusica('arquivo-ilegivel');
