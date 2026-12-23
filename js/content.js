@@ -753,8 +753,8 @@
         {
           "n": "Vitest e pytest",
           "r": {
-            "pt": "384 testes. Um grupo garante que TypeScript e Python preparam os pontos do mesmo jeito.",
-            "en": "384 tests. One group ensures TypeScript and Python prepare the points the same way."
+            "pt": "388 testes. Um grupo garante que TypeScript e Python preparam os pontos do mesmo jeito.",
+            "en": "388 tests. One group ensures TypeScript and Python prepare the points the same way."
           }
         }
       ],
@@ -1859,7 +1859,7 @@
       metrics: [
         ["27", { pt: "letras reconhecidas", en: "letters recognized" }],
         ["28", { pt: "sinais isolados", en: "isolated signs" }],
-        ["384", { pt: "testes automatizados", en: "automated tests" }],
+        ["388", { pt: "testes automatizados", en: "automated tests" }],
         ["21", { pt: "pontos lidos em cada mão", en: "points read on each hand" }]
       ]
     },
