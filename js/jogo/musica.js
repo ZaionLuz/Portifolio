@@ -2,12 +2,13 @@
 import { lerChart } from './chart.js';
 import { lerSongIni } from './song-ini.js';
 
-/* UTF-16 se anuncia nos dois primeiros bytes. O resto é UTF-8 ou, em arquivos antigos, o texto do Windows. */
+/* Alguns arquivos anunciam a codificação nos primeiros bytes. Os outros são UTF-8 ou, se antigos, texto do Windows. */
 function decodificar(arquivo) {
   const bytes = new Uint8Array(arquivo);
   if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);
   if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder('utf-16be').decode(bytes);
-  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  const marcado = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
+  try { return new TextDecoder('utf-8', { fatal: !marcado }).decode(bytes); }
   catch { return new TextDecoder('windows-1252').decode(bytes); }
 }
 

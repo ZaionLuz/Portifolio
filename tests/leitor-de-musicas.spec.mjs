@@ -176,6 +176,12 @@ test.describe('text encoding', () => {
       expect(dificuldades[0].notas).toHaveLength(1);
     });
   }
+
+  test('one bad byte in a file marked as UTF-8 does not lose the song', () => {
+    const file = bytes('\ufeff' + chart({ song: 'Resolution = 192\nGenre = "?"\nName = "Coração"' }));
+    file[file.indexOf(0x3f)] = 0xe7; // "ç" solto do Windows, que não existe em UTF-8
+    expect(lerMusica({ chart: file }).titulo).toBe('Coração');
+  });
 });
 
 test.describe('invalid files', () => {
