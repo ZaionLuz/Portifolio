@@ -346,3 +346,15 @@ html[data-theme="light"] .orb-skills .orb-title,html[data-theme="light"] .orb-sk
 #main-content{overflow-x:clip}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* No celular o verso do retrato troca de face sem 3D: girando em 3D o texto saía ampliado e borrado */
+@media (max-width:760px){
+.portrait-portfolio .identity-card,.portrait-portfolio .identity-card .identity-flipper{transform:none!important;transform-style:flat}
+.portrait-portfolio .identity-face{backface-visibility:visible;transition:opacity .3s}
+.portrait-portfolio .identity-back{transform:none;opacity:0}
+.portrait-portfolio .identity-card.is-flipped .identity-back{opacity:1}
+.portrait-portfolio .identity-card.is-flipped .identity-front{opacity:0}
+.portrait-portfolio .orb-skills{padding:24px}
+.portrait-portfolio .orb-title{font-size:17px}
+.portrait-portfolio .orb-tools-list{max-width:168px}
+.portrait-portfolio .orb-tools-list>span{font-size:13px;padding:2px 3px}
+}

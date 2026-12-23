@@ -6,6 +6,15 @@
     pt: { pagina: 'Página não encontrada — Zaion Araújo', marca: 'Zaion Araújo — início', voltar: 'Voltar ao início', titulo: 'Página não encontrada.', convite: 'Mas já que você tá aqui...', projetos: 'Ver projetos', jogarAgora: 'Jogar agora', usarMusica: 'Use sua música', dicaPasta: 'Pasta com .chart, .mid ou .sng. Nada sai do seu aparelho.', musica: 'Música', dificuldade: 'Dificuldade', atraso: 'Atraso do som, em ms', dicaAtraso: 'Com fone Bluetooth, aumente até as notas baterem com a música.', pausar: 'Pausar', mudo: 'Sem som', sair: 'Sair', pontos: 'pontos', precisao: 'de precisão', combo: 'combo', maiorCombo: 'Maior combo', recorde: 'Recorde', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', barra: 'Barra', ajudaTeclado: 'Teclas A, S, J, K e L. Quando vier uma barra, Espaço.', ajudaToque: 'Toque nas pistas. Quando vier uma barra, use o botão de baixo.', semJogo: 'Não consegui carregar o jogo. Confira a internet e tente de novo.', idioma: 'EN, ver todo o site em inglês', claro: 'Ativar tema claro', escuro: 'Ativar tema escuro' },
     en: { pagina: 'Page not found — Zaion Araújo', marca: 'Zaion Araújo — home', voltar: 'Back to home', titulo: 'Page not found.', convite: 'But since you\'re here...', projetos: 'See projects', jogarAgora: 'Play now', usarMusica: 'Use your own song', dicaPasta: 'Folder with .chart, .mid or .sng. Nothing leaves your device.', musica: 'Song', dificuldade: 'Difficulty', atraso: 'Sound delay, in ms', dicaAtraso: 'With Bluetooth headphones, raise it until the notes match the music.', pausar: 'Pause', mudo: 'Mute', sair: 'Leave', pontos: 'points', precisao: 'accuracy', combo: 'combo', maiorCombo: 'Best combo', recorde: 'Best score', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', barra: 'Bar', ajudaTeclado: 'Keys A, S, J, K and L. When a bar comes, Space.', ajudaToque: 'Tap the lanes. When a bar comes, use the button below.', semJogo: 'The game couldn\'t load. Check your connection and try again.', idioma: 'PT, view the entire website in Portuguese', claro: 'Enable light theme', escuro: 'Enable dark theme' }
   };
+  /* o service worker marca a página quando não há internet: o jogo é o mesmo, só o texto muda */
+  var semRede = root.hasAttribute('data-offline');
+  if (semRede) {
+    Object.assign(textos.pt, { pagina: 'Sem conexão — Zaion Araújo', titulo: 'Você está sem internet.', convite: 'Enquanto ela não volta...', projetos: 'Tentar de novo' });
+    Object.assign(textos.en, { pagina: 'Offline — Zaion Araújo', titulo: 'You are offline.', convite: 'While you wait for it...', projetos: 'Try again' });
+    doc.querySelector('[data-texto="projetos"]').setAttribute('href', location.href);
+    /* a conexão voltou antes de alguém começar a jogar: carrega o que a pessoa queria ver */
+    addEventListener('online', function () { if (!jogo) location.reload(); });
+  }
   var jogo = null; // js/jogo/jogo.js, baixado só quando alguém vai jogar
   var botaoIdioma = doc.getElementById('trocar-idioma'), botaoTema = doc.getElementById('trocar-tema');
 
@@ -44,7 +53,7 @@
   try { caminho = decodeURIComponent(caminho); } catch (e) {}
   if (caminho.length > 90) caminho = caminho.slice(0, 89) + '…';
   var resposta = doc.createElement('b');
-  resposta.textContent = '→ 404 Not Found';
+  resposta.textContent = semRede ? '→ offline' : '→ 404 Not Found';
   var rastro = doc.getElementById('trace');
   rastro.append('GET\u00a0');
   /* deixa a linha quebrar depois de cada barra, em vez de no meio de uma palavra */

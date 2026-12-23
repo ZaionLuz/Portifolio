@@ -102,7 +102,7 @@ test('the line beside the steps of a case fills as they are read', async ({ page
 });
 
 test('card videos are small enough and linked from their cards', async () => {
-  for (const nome of ['barbermanager', 'marta', 'corte-navalha']) {
+  for (const nome of ['barbermanager', 'corte-navalha']) {
     expect(fs.statSync(`assets/video/${nome}.webm`).size, nome).toBeLessThanOrEqual(200 * 1024);
     expect(fs.readFileSync('js/projetos-fx.js', 'utf8')).toContain(`assets/video/${nome}.webm`);
   }
@@ -111,9 +111,9 @@ test('card videos are small enough and linked from their cards', async () => {
 test.describe('card video', () => {
   test.use({ reducedMotion: 'no-preference', contextOptions: { reducedMotion: 'no-preference' } });
 
-  test('plays on hover for both websites and goes back to the photo', async ({ page }) => {
+  test('plays on hover for the website demo and goes back to the photo', async ({ page }) => {
     await page.goto(BASE + 'index.html');
-    for (const id of ['marta', 'seudente']) {
+    for (const id of ['seudente']) {
       const card = page.locator(`[data-project-card="${id}"]`), media = card.locator('.project-media');
       await card.scrollIntoViewIfNeeded();
       await card.dispatchEvent('pointerenter');
@@ -124,13 +124,21 @@ test.describe('card video', () => {
     }
   });
 
+  test('the dentist card stays a still photo', async ({ page }) => {
+    await page.goto(BASE + 'index.html');
+    const card = page.locator('[data-project-card="marta"]');
+    await card.scrollIntoViewIfNeeded();
+    await card.dispatchEvent('pointerenter');
+    await expect(card.locator('video')).toHaveCount(0);
+  });
+
   test('the photo stays when the video cannot load', async ({ page }) => {
     await page.route('**/js/projetos-fx.js*', async (route) => {
       const resposta = await route.fetch();
-      await route.fulfill({ response: resposta, body: (await resposta.text()).replace('assets/video/marta.webm', 'assets/video/nao-existe.webm') });
+      await route.fulfill({ response: resposta, body: (await resposta.text()).replace('assets/video/corte-navalha.webm', 'assets/video/nao-existe.webm') });
     });
     await page.goto(BASE + 'index.html');
-    const card = page.locator('[data-project-card="marta"]'), media = card.locator('.project-media');
+    const card = page.locator('[data-project-card="seudente"]'), media = card.locator('.project-media');
     await card.scrollIntoViewIfNeeded();
     await card.dispatchEvent('pointerenter');
     await expect(media.locator('video')).toHaveCount(1);

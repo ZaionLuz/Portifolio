@@ -195,8 +195,9 @@ export async function abrirDoSite() {
   try { ultima = localStorage.getItem(CHAVE_ULTIMA); } catch { /* idem */ }
   doSite = true;
   atual = -1;
-  musicas = ACERVO;
-  sortear = criarSorteio(ACERVO.length, ACERVO.findIndex(({ pasta }) => pasta === ultima));
+  // sem internet só existe a música que o service worker guardou
+  musicas = document.documentElement.hasAttribute('data-offline') ? ACERVO.filter(({ pasta }) => pasta === 'metal-madness') : ACERVO;
+  sortear = criarSorteio(musicas.length, musicas.findIndex(({ pasta }) => pasta === ultima));
   await proxima();
 }
 

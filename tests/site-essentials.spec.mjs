@@ -106,7 +106,7 @@ for (const viewport of [{ width: 360, height: 780 }, { width: 1440, height: 860 
   });
 }
 
-test('without internet the service worker shows the offline snake page', async ({ browser }) => {
+test('without internet the service worker shows the rhythm game, with a song already saved', async ({ browser }) => {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto(BASE + 'index.html');
@@ -114,8 +114,29 @@ test('without internet the service worker shows the offline snake page', async (
   await page.reload();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
-  await page.goto(BASE + 'index.html').catch(() => {});
+  await page.goto(BASE + 'qualquer/endereco').catch(() => {});
   await expect(page.locator('h1')).toHaveText('Você está sem internet.');
-  await expect(page.locator('#snake')).toBeVisible();
+  await expect(page.locator('#snake')).toHaveCount(0);
+  await page.locator('#jogar-agora').click();
+  await expect(page.locator('#musica-titulo')).not.toBeEmpty({ timeout: 15000 });
+  await expect(page.locator('#jogar')).toBeEnabled({ timeout: 15000 });
+  await context.close();
+});
+
+test('on phones the back of the portrait turns without 3D, so the text stays sharp', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto(BASE + 'index.html?lang=pt');
+  await expect(page.locator('html')).toHaveClass(/app-ready/);
+  await page.locator('#identity-card').tap();
+  await expect(page.locator('.identity-back')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.identity-back')).toHaveCSS('transform', 'none');
+  await expect(page.locator('.identity-flipper')).toHaveCSS('transform', 'none');
+  await expect(page.locator('.identity-front')).toHaveCSS('opacity', '0');
+  const fora = await page.locator('.orb-tools-list>span').evaluateAll((spans) => {
+    const c = document.querySelector('.identity-back').getBoundingClientRect(), r = c.width / 2;
+    return spans.filter((s) => { const b = s.getBoundingClientRect(); return [[b.left, b.top], [b.right, b.top], [b.left, b.bottom], [b.right, b.bottom]].some(([x, y]) => Math.hypot(x - c.left - r, y - c.top - r) > r - 6); }).map((s) => s.textContent);
+  });
+  expect(fora).toEqual([]);
   await context.close();
 });

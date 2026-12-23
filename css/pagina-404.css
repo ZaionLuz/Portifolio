@@ -214,3 +214,5 @@ html:not(.motion-reduced) .peca{transition:rotate .5s cubic-bezier(.3,1.4,.6,1)}
 html:not(.motion-reduced) .quatro{transition:fill .8s,stroke .8s}
 @keyframes nascer{from{transform:translateY(560px)}}
 }
+/* sem internet não é um 404: ficam o sol e a pista, saem os dois quatros */
+html[data-offline] .numeros .quatro{display:none}
