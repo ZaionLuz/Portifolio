@@ -8,7 +8,7 @@
   var dlg;
   /* função, e não lista fixa: o texto acompanha a troca de idioma */
   var picks = function () { return [
-    { id: "libras", img: "assets/libras-480w.webp", line: L("Lê o alfabeto manual de Libras e 28 sinais pela webcam · redes treinadas em PyTorch · 388 testes", "Reads Libras fingerspelling and 28 signs through the webcam · networks trained in PyTorch · 388 tests"), stack: "Python · PyTorch · React · TypeScript" },
+    { id: "libras", img: "assets/libras-480w.webp", line: L("Lê o alfabeto manual de Libras e 28 sinais pela webcam · redes treinadas em PyTorch · 409 testes", "Reads Libras fingerspelling and 28 signs through the webcam · networks trained in PyTorch · 409 tests"), stack: "Python · PyTorch · React · TypeScript" },
     { id: "leitorlabial", img: "assets/leitorlabial-480w.webp", line: L("Protótipo de TCC: acompanha os lábios pela webcam; ainda não reconhece palavras", "Thesis prototype: tracks the lips through the webcam; does not recognize words yet"), stack: "Python · React · TypeScript" },
     { id: "fantasy", img: "assets/fantasy-basquete-480w.webp", line: L("Fantasy com simulador próprio, app mobile e desktop · 98 rotas de API · 86 testes", "Fantasy game with its own simulator, mobile and desktop apps · 98 API routes · 86 tests"), stack: "Python · FastAPI · PySide6 · PWA" },
     { id: "rota304", img: "assets/rota304-sistema-480w.webp", line: L("Mesas e comandas em tempo real para restaurante · 72 rotas de API · 39 testes", "Real-time tables and orders for a restaurant · 72 API routes · 39 tests"), stack: "React · Node.js · TypeScript · Socket.IO" },
