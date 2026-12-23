@@ -131,6 +131,23 @@ test.describe('card video', () => {
   });
 });
 
+test('card photos are never narrower than the space they fill', async ({ page }) => {
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(BASE + 'index.html');
+    const fotos = await page.locator('[data-project-card] .project-media img').evaluateAll((imgs) => Promise.all(imgs.map(async (img) => {
+      img.loading = 'eager';
+      await img.decode();
+      const arquivo = new Image();
+      arquivo.src = img.currentSrc;
+      await arquivo.decode();
+      return { foto: img.currentSrc.split('/').pop(), arquivo: arquivo.naturalWidth, espaco: img.offsetWidth };
+    })));
+    expect(fotos).toHaveLength(6);
+    for (const f of fotos) expect(f.arquivo, `${f.foto} em ${width}px`).toBeGreaterThanOrEqual(f.espaco);
+  }
+});
+
 test('both websites compare the previous and the current version', async ({ page }) => {
   for (const [slug, antes, agora] of [['marta', 'marta-antes', 'marta-andrade-site'], ['corte-navalha', 'corte-navalha-antes', 'corte-navalha-demo']]) {
     await page.goto(`${BASE}projetos/${slug}/index.html`);

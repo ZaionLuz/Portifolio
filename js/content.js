@@ -861,7 +861,7 @@
             "Seis tratamentos em lista, cada um com um desenho que se traça ao aparecer na tela e um link que abre o WhatsApp já perguntando sobre aquele tratamento, e um FAQ de cinco perguntas com o elemento nativo details.",
             "Seção de localização com endereço, horários, dois telefones e link para o Google Maps, aberto apenas quando o visitante clica.",
             "Seção “Como é o atendimento” em três etapas: contato, avaliação individual e plano de cuidado.",
-            "Animações que rodam uma única vez, quando o trecho aparece na tela. Com prefers-reduced-motion, a página já nasce pronta.",
+            "Animações de entrada que rodam uma única vez, quando o trecho aparece na tela. Com prefers-reduced-motion, a página já nasce pronta.",
             "Layout ajustado em três pontos de quebra (1020, 820 e 680 px), com o menu recolhido em um botão no celular."
           ],
           "challenges": [
@@ -902,7 +902,7 @@
             "Six treatments in a list, each with a drawing that traces itself as it comes into view and a link that opens WhatsApp already asking about that treatment, and a five-question FAQ built on the native details element.",
             "A location section with address, hours, two phone numbers and a Google Maps link that only opens when the visitor clicks.",
             "A “How care works” section in three steps: contact, individual assessment and care plan.",
-            "Animations that run only once, when their part of the page comes into view. Under prefers-reduced-motion the page loads already finished.",
+            "Entrance animations that run only once, when their part of the page comes into view. Under prefers-reduced-motion the page loads already finished.",
             "Layout adjusted at three breakpoints (1020, 820 and 680 px), with the menu behind a button on mobile."
           ],
           "challenges": [
@@ -1044,7 +1044,7 @@
             "Serviços que abrem uma janela de detalhes (dialog) e já selecionam o serviço na reserva; o link de cada barbeiro já o deixa escolhido.",
             "Comanda que mostra serviço, barbeiro, tempo e valor a cada escolha e recebe um carimbo na reserva simulada.",
             "Reserva simulada, que não envia dados. Com a demo desativada e um número válido, abre um rascunho no WhatsApp.",
-            "Animações iniciadas por IntersectionObserver e desligadas para quem prefere menos movimento."
+            "Animações de entrada iniciadas por IntersectionObserver e desligadas para quem prefere menos movimento."
           ],
           "challenges": [
             {
@@ -1088,7 +1088,7 @@
             "Services open a detail dialog and preselect the service in the booking form; each barber's link does the same for the barber.",
             "A ticket that shows service, barber, duration and price with every choice and gets a stamp on the simulated booking.",
             "Simulated booking that sends no data. With the demo flag off and a valid number, it opens a WhatsApp draft.",
-            "Animations started by IntersectionObserver and turned off for reduced motion."
+            "Entrance animations started by IntersectionObserver and turned off for reduced motion."
           ],
           "challenges": [
             {
