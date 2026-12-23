@@ -13,8 +13,8 @@ import { criarSorteio } from './sorteio.js';
 import { ACERVO, abrirDoAcervo } from './acervo.js';
 
 const TEXTOS = {
-  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', licenca: 'Licença ', usarMinhas: 'Use sua música', usarDoSite: 'Músicas do site', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', achado: 'Combo 40 com 4x dá 404. Página encontrada!', achou: 'Página encontrada!', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
-  en: { jogar: 'Play', abrindo: 'Opening the audio...', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', licenca: 'Licence: ', usarMinhas: 'Use your own song', usarDoSite: 'Songs from this site', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', achado: 'A 40 combo at 4x makes 404. Page found!', achou: 'Page found!', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
+  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', baixando: 'Baixando a música: ', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', licenca: 'Licença ', usarMinhas: 'Use sua música', usarDoSite: 'Músicas do site', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', achado: 'Combo 40 com 4x dá 404. Página encontrada!', achou: 'Página encontrada!', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
+  en: { jogar: 'Play', abrindo: 'Opening the audio...', baixando: 'Downloading the song: ', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', licenca: 'Licence: ', usarMinhas: 'Use your own song', usarDoSite: 'Songs from this site', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', achado: 'A 40 combo at 4x makes 404. Page found!', achou: 'Page found!', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
 };
 const CHAVE_ATRASO = 'zaion.atraso';
 const CHAVE_ULTIMA = 'zaion.ultima'; // só das músicas do site: das pastas do jogador nada é guardado
@@ -32,6 +32,7 @@ let musicas = [], musica = null, dificuldade = null, erro = null;
 let contexto = null, som = null, tocador = null;
 let vez = 0; // muda a cada escolha, pausa ou saída: o que estava em andamento percebe e desiste
 let pausadaPelaAba = false;
+let baixado = null; // de 0 a 1 enquanto o áudio vem da internet
 let partida = null, resultado = null, ultimo = null; // ultimo: o que valeu a última tecla
 let achou = false; // o combo escondido desta partida
 const luzes = { apertadas: new Set(), acertos: [] };
@@ -73,7 +74,7 @@ function achar() {
 export function traduzir() {
   const t = TEXTOS[idioma()];
   $('aviso').textContent = erro ? mensagemDoErro(erro, idioma()) : '';
-  $('jogar').textContent = estado === 'abrindo' ? t.abrindo : estado === 'pausada' ? t.continuar : estado === 'fim' ? t.denovo : t.jogar;
+  $('jogar').textContent = estado === 'abrindo' ? textoDaEspera(t) : estado === 'pausada' ? t.continuar : estado === 'fim' ? t.denovo : t.jogar;
   $('jogar').disabled = !musica || estado === 'abrindo';
   $('outra').textContent = estado === 'pausada' ? t.sair : t.outra;
   $('campo-musica').hidden = doSite || musicas.length < 2 || estado === 'pausada';
@@ -100,6 +101,8 @@ export function traduzir() {
   }
   for (const nome of $('opcoes').querySelectorAll('[data-dificuldade]')) nome.textContent = t[nome.dataset.dificuldade];
 }
+
+const textoDaEspera = (t) => (baixado === null || baixado === 1 ? t.abrindo : t.baixando + Math.floor(baixado * 100) + '%');
 
 const numero = (valor) => valor.toLocaleString(document.documentElement.lang);
 
@@ -223,9 +226,16 @@ async function jogar() {
   // criado e ligado ainda dentro do clique: sem isso, celulares não deixam o som sair
   contexto ||= criarContexto();
   contexto.resume();
+  comoMidia(true);
   if (!som) {
+    baixado = null;
     mudar('abrindo');
-    if (aberta.adiantar) aberta.adiantar();
+    if (aberta.adiantar) aberta.adiantar((parte) => {
+      if (minha !== vez) return;
+      baixado = parte;
+      const texto = textoDaEspera(TEXTOS[idioma()]);
+      if ($('jogar').textContent !== texto) $('jogar').textContent = texto;
+    });
     try {
       const aberto = await abrirSom(contexto, musica.sons);
       if (minha !== vez) return;
@@ -257,6 +267,11 @@ async function jogar() {
   if (document.hidden) pausar(true); else quadro();
 }
 
+/* No iPhone, som de página some com a chave do silencioso ligada, a não ser que a página diga que toca mídia. */
+function comoMidia(sim) {
+  try { if (navigator.audioSession) navigator.audioSession.type = sim ? 'playback' : 'auto'; } catch { /* navegador que não deixa trocar */ }
+}
+
 function criarContexto() {
   const novo = new AudioContext();
   // ligação, fone desconectado ou outro app tomando o som: o sistema para o áudio sozinho
@@ -281,6 +296,7 @@ function terminar() {
   vez++;
   tocador.parar();
   contexto.suspend();
+  comoMidia(false);
   pista.limpar();
   cena.parar();
   const { pontos, precisao, maiorCombo, contagem } = partida;
@@ -321,6 +337,7 @@ function sair() {
   vez++;
   if (tocador) tocador.parar();
   if (contexto) contexto.suspend();
+  comoMidia(false);
   pista.limpar();
   mudar(musica ? 'pronta' : 'inicio');
   if (musica) $('jogar').focus();

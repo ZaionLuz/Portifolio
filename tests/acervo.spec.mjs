@@ -33,3 +33,22 @@ test('the draw plays everything once per round and never the same song twice in 
   const alone = criarSorteio(1, 0);
   expect([alone(), alone()]).toEqual([0, 0]);
 });
+
+test('a site song tells how much of the audio has arrived, both files together', async () => {
+  const real = globalThis.fetch, seen = [];
+  const part = (n) => new Uint8Array(n).fill(7);
+  globalThis.fetch = async (url) => {
+    const parts = String(url).endsWith('guitar.mp3') ? [part(100)] : [part(100), part(200)];
+    return new Response(new ReadableStream({ async pull(c) { await new Promise((ok) => setTimeout(ok, 5)); const p = parts.shift(); if (p) c.enqueue(p); else c.close(); } }), { headers: { 'content-length': String(url).endsWith('guitar.mp3') ? '100' : '300' } });
+  };
+  try {
+    const song = abrirDoAcervo(ACERVO[0]);
+    song.adiantar((share) => seen.push(share));
+    const files = await Promise.all([...song.arquivos.values()].map((file) => file.arrayBuffer()));
+    expect(files.map((file) => file.byteLength)).toEqual([300, 100]);
+    expect(new Uint8Array(files[0]).every((byte) => byte === 7)).toBe(true);
+    expect(seen.at(-1)).toBe(1);
+    expect(seen.length).toBeGreaterThan(1);
+    expect([...seen].sort((a, b) => a - b)).toEqual(seen);
+  } finally { globalThis.fetch = real; }
+});

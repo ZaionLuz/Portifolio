@@ -548,6 +548,28 @@ test('the player can go from the site songs to a folder and back', async ({ page
   await expect(page.locator('#musica-credito')).toHaveText(/Sectoid|Muldjord/);
 });
 
+test('while the audio comes the button shows how much is left, and the phone treats the game as media', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
+    const real = window.fetch;
+    window.fetch = async (url, options) => {
+      if (!String(url).endsWith('.mp3')) return real(url, options);
+      const data = new Uint8Array(await (await real(url, options)).arrayBuffer()), half = Math.ceil(data.length / 2);
+      return new Response(new ReadableStream({ async start(c) { c.enqueue(data.slice(0, half)); await new Promise((ok) => { (window.finish ||= []).push(ok); }); c.enqueue(data.slice(half)); c.close(); } }), { headers: { 'content-length': data.length } });
+    };
+  });
+  await page.goto(DEEP);
+  await button(page, 'Jogar agora').click();
+  await button(page, 'Jogar').click();
+  await expect(page.locator('#jogar')).toHaveText('Baixando a música: 50%');
+  expect(await page.evaluate(() => navigator.audioSession.type)).toBe('playback');
+  await page.evaluate(() => finish.forEach((ok) => ok()));
+  await expect(page.locator('#comandos')).toBeVisible({ timeout: 20000 });
+  await button(page, 'Sair').click();
+  await expect(page.locator('#jogar')).toHaveText('Jogar');
+  expect(await page.evaluate(() => navigator.audioSession.type)).toBe('auto');
+});
+
 test('without internet the site song says so and can be tried again', async ({ page }) => {
   await page.goto(DEEP);
   await page.route('**/assets/musicas/**', (route) => route.abort());
