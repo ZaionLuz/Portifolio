@@ -5,6 +5,7 @@ import { ErroDeMusica } from './erros.js';
 const DIFICULDADES = [['easy', 'EasySingle'], ['medium', 'MediumSingle'], ['hard', 'HardSingle'], ['expert', 'ExpertSingle']];
 const ULTIMA_PISTA = 4;
 const NOTA_ABERTA = 7;
+const MAXIMO_DE_BATIDAS = 20000; // mais de duas horas de música; segura arquivos com um tick absurdo
 
 /* "[Nome]" abre uma seção e "}" fecha; o que estiver fora delas é ignorado */
 function separarSecoes(texto) {
@@ -82,6 +83,17 @@ function lerNotas(linhas, segundos) {
   });
 }
 
+/* O segundo de cada batida (um quarto de nota), do começo até a última nota. */
+function lerBatidas(resolucao, segundos, fim) {
+  const batidas = [];
+  while (batidas.length < MAXIMO_DE_BATIDAS) {
+    const tempo = segundos(batidas.length * resolucao);
+    if (tempo > fim) break;
+    batidas.push(tempo);
+  }
+  return batidas;
+}
+
 /* O atraso empurra as notas para depois no áudio. O delay do song.ini vem em milissegundos e, quando existe,
    vale no lugar do Offset do chart, que vem em segundos. Os dois não se somam: é a mesma regra do YARG. */
 export function lerChart(texto, delay = 0) {
@@ -96,5 +108,6 @@ export function lerChart(texto, delay = 0) {
     .map(([id, secao]) => ({ id, notas: lerNotas(secoes.get(secao) || [], segundos) }))
     .filter(({ notas }) => notas.length);
   if (!dificuldades.length) throw new ErroDeMusica('sem-guitarra');
-  return { campos, dificuldades };
+  const fim = Math.max(...dificuldades.map(({ notas }) => notas[notas.length - 1].tempo));
+  return { campos, dificuldades, batidas: lerBatidas(resolucao, segundos, fim) };
 }

@@ -20,12 +20,14 @@ const limpar = (texto) => (texto || '').replace(MARCAS, '').trim();
    Os tempos saem em segundos do áudio, já com o atraso da música, e podem ser negativos. */
 export function lerMusica({ chart, ini }) {
   const extra = ini ? lerSongIni(decodificar(ini)) : new Map();
-  const { campos, dificuldades } = lerChart(decodificar(chart), Number(extra.get('delay')) || 0);
+  const { campos, dificuldades, batidas } = lerChart(decodificar(chart), Number(extra.get('delay')) || 0);
   const primeiro = (...opcoes) => opcoes.map(limpar).find(Boolean) || null;
   return {
     titulo: primeiro(extra.get('name'), campos.get('Name')),
     artista: primeiro(extra.get('artist'), campos.get('Artist')),
     autor: primeiro(extra.get('charter'), extra.get('frets'), campos.get('Charter')),
-    dificuldades
+    audio: campos.get('MusicStream') || null,
+    dificuldades,
+    batidas
   };
 }
