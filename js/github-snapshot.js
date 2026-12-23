@@ -6,6 +6,20 @@ window.ZaionGitHubSnapshot = {
   "scope": "Public, non-fork repositories verified through GitHub metadata. Language byte breakdown is unavailable in this snapshot.",
   "repositories": [
     {
+      "name": "TradutordeLibras",
+      "full_name": "ZaionLuz/TradutordeLibras",
+      "description": "Reconhecedor do alfabeto manual de Libras no navegador: a webcam lê a mão, a letra vira texto e o texto vira voz. MediaPipe, PyTorch, ONNX, React e TypeScript.",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2026-12-23T00:19:11Z",
+      "pushed": "2026-12-23T00:19:08Z",
+      "url": "https://github.com/ZaionLuz/TradutordeLibras",
+      "languages": null,
+      "fork": false,
+      "archived": false
+    },
+    {
       "name": "ZaionLuz",
       "full_name": "ZaionLuz/ZaionLuz",
       "description": "",

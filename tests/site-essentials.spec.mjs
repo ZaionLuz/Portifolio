@@ -76,12 +76,12 @@ test('structured data parses and describes the person and the business', async (
   expect(byType.WebSite.url).toBe('https://zaionluz.github.io/Portifolio/');
 });
 
-test('social tags are complete and the portfolio lists exactly the six curated projects', async ({ page }) => {
+test('social tags are complete and the portfolio lists exactly the seven curated projects', async ({ page }) => {
   await page.goto(BASE);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /og-zaion-card\.jpg$/);
   await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveCount(1);
-  await expect(page.locator('[data-project-card]')).toHaveCount(6);
+  await expect(page.locator('[data-project-card]')).toHaveCount(7);
   await expect(page.locator('body')).not.toContainText('Vértice');
 });
 

@@ -653,6 +653,197 @@
       }
     },
     {
+      "id": "libras",
+      "kind": "web",
+      "title": "Alfabeto manual de Libras",
+      "titleEn": "Libras Fingerspelling",
+      "image": "assets/libras.jpg",
+      "imageAlt": {
+        "pt": "Captura real do site: no computador, seis mãos desenhadas soletram LIBRAS; no celular, o guia mostra como fazer cada letra",
+        "en": "Actual screenshot of the site: on desktop, six drawn hands spell LIBRAS; on the phone, the guide shows how to make each letter"
+      },
+      "statusCode": "website",
+      "status": {
+        "pt": "Primeira versão no ar",
+        "en": "First version live"
+      },
+      "summary": {
+        "pt": "Site que lê o alfabeto manual de Libras pela webcam, monta palavras e fala o texto, tudo no navegador.",
+        "en": "A website that reads Libras (Brazilian Sign Language) fingerspelling through the webcam, builds words and speaks them, all in the browser."
+      },
+      "detail": {
+        "pt": "Projeto pessoal de visão computacional e acessibilidade: a webcam lê a mão, uma rede neural pequena reconhece a letra e o texto montado pode ser falado em voz alta. A imagem da câmera não sai do navegador. A primeira versão lê 13 letras sem movimento, com um modelo provisório.",
+        "en": "A personal project on computer vision and accessibility: the webcam reads the hand, a small neural network recognizes the letter and the text can be spoken aloud. The camera image never leaves the browser. The first version reads 13 letters without movement, using a provisional model."
+      },
+      "tags": {
+        "pt": [
+          "React",
+          "TypeScript",
+          "PyTorch",
+          "Visão computacional"
+        ],
+        "en": [
+          "React",
+          "TypeScript",
+          "PyTorch",
+          "Computer vision"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Rede neural treinada em PyTorch sobre os pontos da mão",
+          "Site que roda o modelo no navegador, sem servidor",
+          "Guia desenhado de como fazer cada letra"
+        ],
+        "en": [
+          "Neural network trained in PyTorch on hand landmarks",
+          "Website that runs the model in the browser, with no server",
+          "Drawn guide showing how to make each letter"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/TradutordeLibras",
+      "card": {
+        "pt": "A webcam lê a mão, o site reconhece a letra do alfabeto manual de Libras e monta a palavra, que pode ser falada em voz alta. Treinei a rede neural em PyTorch sobre os 21 pontos da mão e a levei para o navegador, então a imagem da câmera não é enviada a ninguém. A primeira versão lê 13 letras e mostra como fazer cada uma.",
+        "en": "The webcam reads the hand, the site recognizes the letter from the Libras (Brazilian Sign Language) manual alphabet and builds the word, which can be spoken aloud. I trained the neural network in PyTorch on 21 hand points and took it to the browser, so the camera image is never sent anywhere. The first version reads 13 letters and shows how to make each one."
+      },
+      "category": {
+        "pt": "Inteligência artificial",
+        "en": "Machine learning"
+      },
+      "links": {
+        "site": "https://zaionluz.github.io/TradutordeLibras/",
+        "repo": "https://github.com/ZaionLuz/TradutordeLibras"
+      },
+      "tech": [
+        {
+          "n": "React, TypeScript e Vite",
+          "r": {
+            "pt": "Interface, montagem das palavras e guia de letras desenhado em SVG.",
+            "en": "Interface, word building and the letter guide drawn in SVG."
+          }
+        },
+        {
+          "n": "MediaPipe Hand Landmarker",
+          "r": {
+            "pt": "Acha os 21 pontos da mão em cada quadro da webcam.",
+            "en": "Finds the 21 hand points in every webcam frame."
+          }
+        },
+        {
+          "n": "Python e PyTorch",
+          "r": {
+            "pt": "Treino da rede que transforma os pontos em letra, com a acurácia de cada letra.",
+            "en": "Training of the network that turns the points into a letter, with per-letter accuracy."
+          }
+        },
+        {
+          "n": "ONNX Runtime Web",
+          "r": {
+            "pt": "Roda o modelo treinado dentro do navegador.",
+            "en": "Runs the trained model inside the browser."
+          }
+        },
+        {
+          "n": "Web Speech API",
+          "r": {
+            "pt": "Fala o texto em português com a voz do próprio aparelho.",
+            "en": "Speaks the text in Portuguese with the device’s own voice."
+          }
+        },
+        {
+          "n": "Vitest e pytest",
+          "r": {
+            "pt": "181 testes. Um grupo garante que TypeScript e Python preparam os pontos do mesmo jeito.",
+            "en": "181 tests. One group ensures TypeScript and Python prepare the points the same way."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Projeto pessoal que junta visão computacional e acessibilidade: um site que lê o alfabeto manual de Libras pela webcam e transforma as letras em texto e voz, sem enviar a imagem a ninguém.",
+          "overview": [
+            "A pessoa liga a câmera e faz a letra. Os pontos da mão aparecem sobre o vídeo, o site mostra a letra e a confiança e, depois de cerca de um segundo parada, ela entra no texto. Dá para pôr espaço, apagar, limpar e ouvir o que foi escrito. Com confiança baixa, o site diz que não reconheceu em vez de chutar."
+          ],
+          "context": [
+            "A Libras tem um alfabeto manual, usado para soletrar nomes e palavras. Eu queria entender de ponta a ponta como um computador aprende a ler uma mão, sem deixar a parte difícil para um serviço pronto.",
+            "O site não é um tradutor de Libras: a língua tem gramática própria e usa também o corpo e o rosto. Soletrar é o primeiro passo."
+          ],
+          "visual": [
+            "Roxo, vinho e amarelo, com mãos brancas grandes que soletram LIBRAS na abertura. Cada sinal é desenhado em código com os mesmos 21 pontos que o detector usa: o desenho que ensina a letra e os pontos que aparecem sobre a câmera falam a mesma língua."
+          ],
+          "build": [
+            "O MediaPipe acha 21 pontos na mão. Eles são normalizados (posição em relação ao pulso, tamanho da mão e mão esquerda espelhada), e uma rede pequena, treinada em PyTorch, escolhe a letra. O modelo é exportado em ONNX e roda no navegador, junto do detector. Não há servidor."
+          ],
+          "features": [
+            "Reconhecimento ao vivo com a letra, a confiança e os pontos da mão na tela.",
+            "Montagem de palavras: a letra entra quando fica estável e só se repete depois que a mão desfaz o sinal.",
+            "Voz em português do próprio navegador.",
+            "Guia com o desenho de cada letra, para a mão direita e a esquerda.",
+            "Tela de coleta que pede consentimento e guarda só os pontos, nunca foto ou vídeo.",
+            "Uso por teclado, textos para leitor de tela e contraste alto."
+          ],
+          "challenges": [
+            {
+              "t": "O mesmo cálculo em duas linguagens",
+              "d": "Se o Python do treino e o TypeScript do site prepararem os pontos de formas diferentes, o modelo erra sem avisar. Os dois leem os mesmos casos de teste e precisam chegar aos mesmos números."
+            },
+            {
+              "t": "Mão em pé, mão inclinada",
+              "d": "Nas fotos de treino, a mão quase sempre aparece inclinada para o mesmo lado. Girar cada mão ao acaso durante o treino levou o acerto com a mão em pé de 78% para 92%, e com a mão inclinada para o outro lado de 34% para 86%."
+            },
+            {
+              "t": "Medir sem se enganar",
+              "d": "As fotos do conjunto público são sequências quase iguais, e separar ao acaso daria um número bonito e falso. Cada bloco de fotos foi testado por um modelo que não o viu. Mesmo assim o número é otimista, e o site avisa que o modelo é provisório."
+            }
+          ],
+          "result": [
+            "A primeira versão está no ar e lê 13 letras: A, B, C, D, E, I, L, O, R, S, U, V e W. No conjunto público, a média por letra é de 95,4%, de 73,4% (O) a 100% (S). Falta medir com várias pessoas. As outras letras do alfabeto, inclusive as que têm movimento, são o próximo passo."
+          ]
+        },
+        "en": {
+          "intro": "A personal project that brings together computer vision and accessibility: a website that reads Libras (Brazilian Sign Language) fingerspelling through the webcam and turns the letters into text and speech, without sending the image anywhere.",
+          "overview": [
+            "You turn on the camera and make a letter. The hand points appear over the video, the site shows the letter and its confidence, and after about one second held still it enters the text. You can add a space, erase, clear and listen to what was written. When confidence is low, the site says it did not recognize the letter instead of guessing."
+          ],
+          "context": [
+            "Libras has a manual alphabet, used to spell names and words. I wanted to understand from end to end how a computer learns to read a hand, without leaving the hard part to a ready-made service.",
+            "The site is not a Libras translator: the language has its own grammar and also uses the body and the face. Fingerspelling is the first step."
+          ],
+          "visual": [
+            "Purple, wine and yellow, with large white hands spelling LIBRAS in the opening. Every sign is drawn in code with the same 21 points the detector uses, so the drawing that teaches the letter and the points shown over the camera speak the same language."
+          ],
+          "build": [
+            "MediaPipe finds 21 points on the hand. They are normalized (position relative to the wrist, hand size, left hand mirrored), and a small network trained in PyTorch picks the letter. The model is exported to ONNX and runs in the browser next to the detector. There is no server."
+          ],
+          "features": [
+            "Live recognition with the letter, its confidence and the hand points on screen.",
+            "Word building: a letter enters once it is stable and only repeats after the hand releases the sign.",
+            "Portuguese speech from the browser itself.",
+            "A guide with a drawing of each letter, for the right and the left hand.",
+            "A collection screen that asks for consent and stores only the points, never photos or video.",
+            "Keyboard use, screen reader text and high contrast."
+          ],
+          "challenges": [
+            {
+              "t": "The same math in two languages",
+              "d": "If the training Python and the site’s TypeScript prepare the points differently, the model fails without warning. Both read the same test cases and must reach the same numbers."
+            },
+            {
+              "t": "Upright hand, tilted hand",
+              "d": "In the training photos the hand almost always tilts to the same side. Rotating each hand at random during training took accuracy with an upright hand from 78% to 92%, and with a hand tilted the other way from 34% to 86%."
+            },
+            {
+              "t": "Measuring without fooling myself",
+              "d": "The public photos are near-identical sequences, and a random split would give a pretty but false number. Each block of photos was tested by a model that had not seen it. The number is still optimistic, and the site says the model is provisional."
+            }
+          ],
+          "result": [
+            "The first version is live and reads 13 letters: A, B, C, D, E, I, L, O, R, S, U, V and W. On the public dataset the per-letter average is 95.4%, from 73.4% (O) to 100% (S). It still has to be measured with several people. The other letters, including the ones with movement, are the next step."
+          ]
+        }
+      }
+    },
+    {
       "id": "helly",
       "kind": "design",
       "title": "Helly Viagens",
@@ -1638,6 +1829,14 @@
         ["assets/fantasy-quadra.webp", { pt: "Escala na quadra", en: "Set the lineup on the court" }, { pt: "Cinco titulares com orçamento de C$ 100. A barra mostra quanto já foi gasto e o capitão ganha a coroa.", en: "Five starters on a C$ 100 budget. The bar shows what has been spent and the captain gets the crown." }, 1280, 819],
         ["assets/fantasy-rodada.webp", { pt: "A rodada é simulada", en: "The round is simulated" }, { pt: "O simulador joga as partidas e cada um pontua pelo que fez em quadra. O capitão vale 1,5 vez.", en: "The simulator plays the games and everyone scores for what they did on the court. The captain counts 1.5 times." }, 1280, 819],
         ["assets/fantasy-ranking.webp", { pt: "Disputa o ranking", en: "Climb the ranking" }, { pt: "O time aparece entre os melhores da rodada, e dá para criar ligas privadas com os amigos.", en: "The team shows up among the best of the round, and you can create private leagues with friends." }, 1280, 819]
+      ]
+    },
+    libras: {
+      metrics: [
+        ["13", { pt: "letras reconhecidas", en: "letters recognized" }],
+        ["181", { pt: "testes automatizados", en: "automated tests" }],
+        ["21", { pt: "pontos lidos em cada mão", en: "points read on each hand" }],
+        ["66 KB", { pt: "tamanho do modelo treinado", en: "size of the trained model" }]
       ]
     },
     marta: {

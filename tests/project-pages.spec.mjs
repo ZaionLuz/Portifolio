@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 const BASE = '/Portifolio/';
-const SLUGS = ['rota304', 'barbermanager', 'fantasy', 'helly', 'marta', 'corte-navalha'];
+const SLUGS = ['rota304', 'barbermanager', 'fantasy', 'libras', 'helly', 'marta', 'corte-navalha'];
 const SITE = 'https://zaionluz.github.io/Portifolio/';
 
 for (const slug of SLUGS) {
@@ -29,7 +29,7 @@ for (const slug of SLUGS) {
 }
 
 test('system pages open with problem, what was built and technical challenge', async ({ page }) => {
-  for (const slug of ['rota304', 'barbermanager', 'fantasy']) {
+  for (const slug of ['rota304', 'barbermanager', 'fantasy', 'libras']) {
     await page.goto(`${BASE}projetos/${slug}/index.html`);
     const titles = await page.locator('.case-block h2').allTextContents();
     expect(titles[0]).toMatch(/O problema/);
@@ -50,9 +50,9 @@ test('theme toggle persists on a project page and the language link reaches the 
   await expect(page).toHaveURL(/projetos\/rota304\/en\/$/);
 });
 
-test('sitemap lists the home page and the twelve project pages', async () => {
+test('sitemap lists the home page and the fourteen project pages', async () => {
   const xml = fs.readFileSync('sitemap.xml', 'utf8');
-  expect((xml.match(/<loc>/g) || []).length).toBe(13);
+  expect((xml.match(/<loc>/g) || []).length).toBe(15);
   for (const slug of SLUGS) {
     expect(xml).toContain(`${SITE}projetos/${slug}/</loc>`);
     expect(xml).toContain(`${SITE}projetos/${slug}/en/</loc>`);
@@ -143,7 +143,7 @@ test('card photos are never narrower than the space they fill', async ({ page })
       await arquivo.decode();
       return { foto: img.currentSrc.split('/').pop(), arquivo: arquivo.naturalWidth, espaco: img.offsetWidth };
     })));
-    expect(fotos).toHaveLength(6);
+    expect(fotos).toHaveLength(7);
     for (const f of fotos) expect(f.arquivo, `${f.foto} em ${width}px`).toBeGreaterThanOrEqual(f.espaco);
   }
 });
