@@ -90,7 +90,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
 }
 
 test('404 keeps the text off the road on wide screens', async ({ page }) => {
-  for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+  for (const viewport of [{ width: 1024, height: 768 }, { width: 1100, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
     await page.setViewportSize(viewport);
     await page.goto(DEEP);
     const gaps = await page.evaluate(() => {
@@ -100,7 +100,8 @@ test('404 keeps the text off the road on wide screens', async ({ page }) => {
       return items.map((item) => {
         const words = document.createRange();
         words.selectNodeContents(item);
-        const box = (item.matches('.button') ? item : words).getBoundingClientRect();
+        const box = (item.matches('.button, .dica, #trace') ? item : words) // a dica e o endereço podem encher a caixa, conforme a fonte
+          .getBoundingClientRect();
         const halfRoad = road.width / 2 * Math.max(0, box.bottom - road.top) / road.height;
         return box.left < centre ? centre - halfRoad - box.right : box.left - centre - halfRoad;
       });
