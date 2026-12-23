@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { criarTocador } from '../js/jogo/som.js';
+import { wav } from './arquivos-de-musica.mjs';
 
 /* AudioContext de mentira, só com o relógio na mão do teste */
 const fakeContext = () => {
@@ -65,15 +66,7 @@ test.describe('game clock', () => {
   });
 });
 
-/* WAV mono com um bipe curto em cada instante pedido */
-const wav = (seconds, beeps, level = 0.8, rate = 44100) => {
-  const samples = Math.round(seconds * rate), data = Buffer.alloc(44 + samples * 2);
-  data.write('RIFF', 0); data.writeUInt32LE(36 + samples * 2, 4); data.write('WAVEfmt ', 8);
-  data.writeUInt32LE(16, 16); data.writeUInt16LE(1, 20); data.writeUInt16LE(1, 22); data.writeUInt32LE(rate, 24);
-  data.writeUInt32LE(rate * 2, 28); data.writeUInt16LE(2, 32); data.writeUInt16LE(16, 34); data.write('data', 36); data.writeUInt32LE(samples * 2, 40);
-  for (const beep of beeps) for (let i = 0; i < rate * 0.05; i++) data.writeInt16LE(Math.round(Math.cos(i * 0.3) * level * 32767), 44 + (Math.round(beep * rate) + i) * 2);
-  return [...data];
-};
+const bytes = (...args) => [...wav(...args)];
 
 test.describe('real audio in the browser', () => {
   test('tracks are mixed together, the guitar stays apart and the longest one sets the length', async ({ page }) => {
@@ -85,7 +78,7 @@ test.describe('real audio in the browser', () => {
       const { banda, guitarra, duracao } = await abrirSom(context, { banda: [file(a), file(b)], guitarra: file(g) });
       const loud = (buffer, second) => Math.max(...buffer.getChannelData(buffer.numberOfChannels - 1).slice(second * buffer.sampleRate + 200, second * buffer.sampleRate + 900));
       return { duracao, first: loud(banda, 0.25), second: loud(banda, 1), quiet: loud(banda, 0.6), guitar: loud(guitarra, 0.6) };
-    }, [wav(0.5, [0.25], 0.5), wav(1.5, [0.25, 1], 0.25), wav(1, [0.6], 0.5)]);
+    }, [bytes(0.5, [0.25], 0.5), bytes(1.5, [0.25, 1], 0.25), bytes(1, [0.6], 0.5)]);
     expect(result.duracao).toBeCloseTo(1.5, 2);
     expect(result.first).toBeCloseTo(0.75, 1);
     expect(result.second).toBeCloseTo(0.25, 1);
@@ -104,12 +97,12 @@ test.describe('real audio in the browser', () => {
 
   test('a beep at 2 s is heard when the clock says 2 s, also after a pause', async ({ page }) => {
     await page.goto('./');
-    const heard = await page.evaluate(async (bytes) => {
+    const heard = await page.evaluate(async (song) => {
       const { abrirSom, criarTocador } = await import('/Portifolio/js/jogo/som.js');
       const context = new AudioContext(), ear = context.createAnalyser(), samples = new Float32Array(ear.fftSize = 8192);
       const connect = AudioNode.prototype.connect;
       AudioNode.prototype.connect = function (to, ...rest) { if (to === context.destination) connect.call(this, ear); return connect.call(this, to, ...rest); };
-      const player = criarTocador(context, await abrirSom(context, { banda: [new Blob([new Uint8Array(bytes)])], guitarra: null }));
+      const player = criarTocador(context, await abrirSom(context, { banda: [new Blob([new Uint8Array(song)])], guitarra: null }));
       const beeps = [];
       let paused = false, quietUntil = 0;
       player.comecar(0.3);
@@ -135,7 +128,7 @@ test.describe('real audio in the browser', () => {
         listen();
       });
       return beeps;
-    }, wav(3, [1, 2]));
+    }, bytes(3, [1, 2]));
     expect(heard).toHaveLength(2);
     expect(Math.abs(heard[0] - 1)).toBeLessThan(0.03);
     expect(Math.abs(heard[1] - 2)).toBeLessThan(0.03);

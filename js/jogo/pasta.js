@@ -41,9 +41,8 @@ export function escolherSons({ arquivos }, principal) {
   return { banda: [faixas.get(indicado) || faixas.values().next().value], guitarra: null };
 }
 
-/* As entradas precisam sair do evento antes de qualquer espera: depois o navegador esvazia a lista. */
-export async function lerArrastados({ items }) {
-  const entradas = [...items].map((item) => item.kind === 'file' && item.webkitGetAsEntry()).filter(Boolean);
+/* Percorre o que foi arrastado para a página: [{ entrada, arquivo }]. Sem entrada, sobra o arquivo solto. */
+export async function lerArrastados(itens) {
   const lista = [];
   async function visitar(entrada) {
     if (entrada.isFile) {
@@ -58,6 +57,9 @@ export async function lerArrastados({ items }) {
       for (const filha of parte) await visitar(filha);
     }
   }
-  for (const entrada of entradas) await visitar(entrada);
+  for (const { entrada, arquivo } of itens) {
+    if (entrada) await visitar(entrada);
+    else if (arquivo) lista.push({ caminho: arquivo.name, arquivo });
+  }
   return lista;
 }

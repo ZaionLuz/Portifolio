@@ -24,7 +24,8 @@ for (const javaScriptEnabled of [true, false]) {
     expect(loaded.some((url) => url === BASE + 'assets/fonts/geist-latin.woff2')).toBe(true);
     await expect(page.locator('h1')).toHaveText('Página não encontrada.');
     await expect(page.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', './');
-    await expect(page.getByRole('button')).toHaveCount(javaScriptEnabled ? 2 : 0);
+    await expect(page.getByRole('button')).toHaveCount(javaScriptEnabled ? 3 : 0); // idioma, tema e "Use sua música"
+    expect(loaded.filter((url) => url.includes('/js/jogo/'))).toEqual([]); // o jogo só baixa se alguém for jogar
     await context.close();
   });
 }
@@ -95,7 +96,7 @@ test('404 keeps the text off the road on wide screens', async ({ page }) => {
     const gaps = await page.evaluate(() => {
       const road = document.querySelector('.pista').getBoundingClientRect();
       const centre = road.left + road.width / 2;
-      const items = [...document.querySelectorAll('.texto h1, .texto p, .texto a, #trace')];
+      const items = [...document.querySelectorAll('.convite h1, .convite p, .convite a, .convite button, #trace')];
       return items.map((item) => {
         const words = document.createRange();
         words.selectNodeContents(item);

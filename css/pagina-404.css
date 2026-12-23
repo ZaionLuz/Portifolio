@@ -5,7 +5,7 @@
  --chao-perto:#5A1C3C;--chao-longe:var(--bg);--serra:#4A1547;--quatro:#1B0925;--quatro-borda:#FF8A5C;
  --sol-1:#FFD98A;--sol-2:#FF8A5C;--sol-3:#FF4D7A;--miolo-1:#FFF0D2;--miolo-2:#FFC163;
  --asfalto-1:#C4400C;--asfalto-2:#4A1633;--asfalto-3:#180720;--linha:rgba(255,240,228,.2);--borda-pista:#FFB067;
- --faixa-1:#FFD07A;--faixa-2:#FF9A4D;--faixa-3:#FF6A5C;--faixa-4:#E8579A;--faixa-5:#B06AD9;--sinal:#200B2B
+ --faixa-1:#FFD07A;--faixa-2:#FF9A4D;--faixa-3:#FF6A5C;--faixa-4:#E8579A;--faixa-5:#B06AD9;--faixa-aberta:#FFF0E4;--sinal:#200B2B
 }
 html[data-theme="light"]{
  --ceu:linear-gradient(#FFCB92 12%,#FFC98F 45%,#FFB47C 70%,#FF9A6B 90%,#FFE1C0);
@@ -13,7 +13,7 @@ html[data-theme="light"]{
  --sol-1:#E2521B;--sol-2:#C4325A;--sol-3:#981D4E;--miolo-1:#FFF0D2;--miolo-2:#FFD07A;
  --asfalto-1:#A83608;--asfalto-2:#5E1A3C;--asfalto-3:#34102A;--linha:rgba(255,240,228,.24);--borda-pista:#C4400C
 }
-.perdido{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
+.perdido{position:relative;min-height:100svh;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);isolation:isolate}
 
 .topo{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:14px var(--margem);background:linear-gradient(var(--bg) 40%,transparent)}
 .topo .wordmark{padding:8px 0;margin-right:10px}
@@ -54,11 +54,44 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .pista .sinal{fill:var(--sinal)}
 .pista .alvo,.pista .alvo-sinal{fill:none;stroke:var(--cor);stroke-width:2;vector-effect:non-scaling-stroke}
 .pista .alvo-sinal{fill:var(--cor);stroke:none}
+.em-jogo .enfeite,.em-jogo .batidas{display:none}
 
-.texto{padding:0 var(--margem);display:grid;justify-items:center;align-content:start;text-align:center;gap:12px;padding-top:calc(64svh - 72px)}
+.texto{--lado:center;padding:0 var(--margem);display:grid;grid-template-columns:minmax(0,1fr);justify-items:var(--lado);align-content:start;text-align:center;gap:12px;padding-top:calc(64svh - 72px)}
 .texto h1{font-size:clamp(1.75rem,7.4vw,3rem);font-weight:700;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
 .texto p{font-size:clamp(1rem,2.4vw,1.2rem);color:var(--ink)}
-.texto .button{margin-top:8px;font-size:14px}
+.texto .button{font-size:14px}
+.convite,.painel{display:grid;grid-template-columns:minmax(0,1fr);justify-items:var(--lado);gap:inherit;width:100%}
+.painel{max-width:400px;padding:18px 16px;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface)}
+.acoes{display:flex;flex-wrap:wrap;justify-content:var(--lado);gap:10px;margin-top:8px}
+.texto .dica{font-size:13px;line-height:1.5;color:var(--muted);max-width:38ch;text-wrap:pretty}
+.aviso{max-width:44ch;text-wrap:pretty}
+.aviso:empty{display:none}
+.texto .aviso{font-size:15px;line-height:1.5;padding:12px 16px;border:1px solid var(--accent);border-radius:11px;background:var(--surface)}
+
+/* o jogo: escolha da música, comandos e contagem */
+.musica{max-width:100%;overflow-wrap:anywhere}
+.musica h2{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.musica p{margin-top:4px;font-size:14px;color:var(--muted)}
+.campo{display:flex;flex-wrap:wrap;align-items:center;justify-content:var(--lado);gap:6px 10px;font-size:14px;max-width:100%}
+.campo select,.campo input{min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;max-width:100%}
+.campo input{width:6em;font-variant-numeric:tabular-nums}
+.dificuldades{border:0;padding:0;margin:0;min-width:0}
+.dificuldades legend{font-size:14px;padding:0;margin-bottom:6px;width:100%}
+.dificuldades div{display:flex;flex-wrap:wrap;justify-content:var(--lado);gap:6px}
+.dificuldades label{position:relative;cursor:pointer}
+.dificuldades input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.dificuldades span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg);font-size:14px;font-weight:500}
+.dificuldades input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--bg);font-weight:600}
+.dificuldades input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+#jogar:disabled{opacity:.6;cursor:default;transform:none}
+.comandos{display:flex;flex-wrap:wrap;gap:8px;outline:none}
+.comandos button{min-height:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);font-size:14px;font-weight:600}
+.comandos button:hover{border-color:var(--accent)}
+.comandos [aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.contagem{position:fixed;z-index:1;left:50%;translate:-50%;top:calc(var(--horizonte) + 12svh);pointer-events:none}
+.texto .contagem{font-size:clamp(5rem,22svh,11rem);font-weight:900;line-height:1;letter-spacing:-.05em;color:#FFF0E4;text-shadow:0 0 24px #200B2B,0 2px 4px #200B2B}
+.jogando{height:100svh;overflow:hidden}
+.arrastando body::after{content:"";position:fixed;inset:10px;z-index:3;border:3px dashed var(--accent);border-radius:18px;pointer-events:none}
 .rastro{padding:24px var(--margem) 22px;font:400 12px/1.6 var(--mono);color:var(--muted);text-align:center;overflow-wrap:anywhere}
 .rastro b{display:inline-block;font-weight:500;color:var(--accent)}
 
@@ -66,18 +99,28 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 @media not all and (min-width:700px) and (min-aspect-ratio:5/4){
 :root{--horizonte:38svh;--pista-largura:min(150vw,96svh);--numeros-altura:min(34vw,24svh)}
 .pista{-webkit-mask:linear-gradient(#000 16%,transparent 40%);mask:linear-gradient(#000 16%,transparent 40%)}
+.com-painel .texto{padding-top:calc(46svh - 72px)}
+/* jogando: a pista aparece inteira e cabe na largura da tela */
+.em-jogo{--horizonte:34svh;--pista-largura:min(110vw,96svh);--numeros-altura:min(34vw,14svh)}
+.em-jogo .pista{-webkit-mask:none;mask:none}
+.jogando .texto{padding-top:0}
+.em-jogo .rastro{display:none}
 }
 @media (max-width:360px){
 :root{--margem:16px}
 .topo{gap:4px}
 .topo .wordmark{margin-right:6px}
 .voltar{padding-inline:12px}
+.texto .button{padding-inline:16px}
 }
 /* tela deitada: o texto fica ao lado da pista */
 @media (min-width:700px) and (min-aspect-ratio:5/4){
 .perdido{grid-template-rows:auto 1fr}
-.texto{justify-items:start;text-align:left;width:calc(50vw - var(--pista-largura)*.28);padding-right:0;padding-top:calc(var(--horizonte) + 7svh - 72px)}
+.texto{--lado:start;text-align:left;width:calc(50vw - var(--pista-largura)*.28);padding-right:0;padding-top:calc(var(--horizonte) + 7svh - 72px)}
 .texto h1{font-size:clamp(1.5rem,min(3.1vw,6svh),3.2rem);max-width:8em}
+.convite .dica{max-width:calc(50vw - var(--margem) - var(--pista-largura)*.45)}
+/* o painel tem fundo próprio: pode cobrir a beira da pista e encosta embaixo para não cobrir o número */
+.com-painel .texto{align-content:end;width:calc(400px + var(--margem));padding-top:0;padding-bottom:24px}
 .rastro{position:absolute;right:0;bottom:0;width:calc(50vw - var(--pista-largura)*.47);padding:0 var(--margem) 30px 0;text-align:right}
 }
 /* celular deitado: tudo um pouco mais junto para caber sem rolar */
@@ -86,6 +129,10 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .texto p{font-size:15px}
 .texto .button{min-height:44px;padding-block:8px}
 .rastro{padding-bottom:16px}
+.com-painel .texto{padding-bottom:10px}
+.painel{padding:12px 16px}
+.painel .dica{display:none}
+.dificuldades legend{position:absolute;width:auto;clip-path:inset(50%)}
 }
 
 /* uma única entrada: o sol sobe até o horizonte e para */

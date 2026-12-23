@@ -81,8 +81,8 @@ test('dropped folders are read whole, even in batches', async () => {
   const file = (fullPath) => ({ isFile: true, fullPath, file: (ok) => ok('conteúdo de ' + fullPath) });
   const folder = (fullPath, batches) => ({ isDirectory: true, fullPath, createReader: () => { const left = [...batches]; return { readEntries: (ok) => ok(left.shift() || []) }; } });
   const tree = folder('/X', [[file('/X/notes.chart')], [folder('/X/sub', [[file('/X/sub/a.txt')]]), file('/X/song.ogg')]]);
-  const items = [tree, file('/solto.ini')].map((entry) => ({ kind: 'file', webkitGetAsEntry: () => entry }));
-  const list = await lerArrastados({ items: [...items, { kind: 'string', webkitGetAsEntry: () => null }] });
-  expect(list.map(({ caminho }) => caminho).sort()).toEqual(['X/notes.chart', 'X/song.ogg', 'X/sub/a.txt', 'solto.ini']);
+  const items = [tree, file('/solto.ini')].map((entrada) => ({ entrada }));
+  const list = await lerArrastados([...items, { entrada: null, arquivo: { name: 'avulso.ogg' } }, { entrada: false, arquivo: false }]);
+  expect(list.map(({ caminho }) => caminho).sort()).toEqual(['X/notes.chart', 'X/song.ogg', 'X/sub/a.txt', 'avulso.ogg', 'solto.ini']);
   expect(list.find(({ caminho }) => caminho === 'solto.ini').arquivo).toBe('conteúdo de /solto.ini');
 });

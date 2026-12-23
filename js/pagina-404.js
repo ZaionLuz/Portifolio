@@ -1,11 +1,12 @@
-/* Página 404: troca de idioma e de tema sem sair do lugar e o endereço que não foi encontrado. */
+/* Página 404: troca de idioma e de tema sem sair do lugar, o endereço que não foi encontrado e a porta de entrada do jogo. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   var textos = {
-    pt: { pagina: 'Página não encontrada — Zaion Araújo', marca: 'Zaion Araújo — início', voltar: 'Voltar ao início', titulo: 'Página não encontrada.', convite: 'Mas já que você tá aqui...', projetos: 'Ver projetos', idioma: 'EN, ver todo o site em inglês', claro: 'Ativar tema claro', escuro: 'Ativar tema escuro' },
-    en: { pagina: 'Page not found — Zaion Araújo', marca: 'Zaion Araújo — home', voltar: 'Back to home', titulo: 'Page not found.', convite: 'But since you\'re here...', projetos: 'See projects', idioma: 'PT, view the entire website in Portuguese', claro: 'Enable light theme', escuro: 'Enable dark theme' }
+    pt: { pagina: 'Página não encontrada — Zaion Araújo', marca: 'Zaion Araújo — início', voltar: 'Voltar ao início', titulo: 'Página não encontrada.', convite: 'Mas já que você tá aqui...', projetos: 'Ver projetos', usarMusica: 'Use sua música', dicaPasta: 'Abra ou arraste uma pasta com notes.chart e o áudio. Nada sai do seu aparelho.', musica: 'Música', dificuldade: 'Dificuldade', atraso: 'Atraso do som, em ms', dicaAtraso: 'Com fone Bluetooth, aumente até as notas baterem com a música.', pausar: 'Pausar', mudo: 'Sem som', sair: 'Sair', semJogo: 'Não consegui carregar o jogo. Confira a internet e tente de novo.', idioma: 'EN, ver todo o site em inglês', claro: 'Ativar tema claro', escuro: 'Ativar tema escuro' },
+    en: { pagina: 'Page not found — Zaion Araújo', marca: 'Zaion Araújo — home', voltar: 'Back to home', titulo: 'Page not found.', convite: 'But since you\'re here...', projetos: 'See projects', usarMusica: 'Use your own song', dicaPasta: 'Open or drop a folder with notes.chart and the audio. Nothing leaves your device.', musica: 'Song', dificuldade: 'Difficulty', atraso: 'Sound delay, in ms', dicaAtraso: 'With Bluetooth headphones, raise it until the notes match the music.', pausar: 'Pause', mudo: 'Mute', sair: 'Leave', semJogo: 'The game couldn\'t load. Check your connection and try again.', idioma: 'PT, view the entire website in Portuguese', claro: 'Enable light theme', escuro: 'Enable dark theme' }
   };
+  var jogo = null; // js/jogo/jogo.js, baixado só quando alguém escolhe uma música
   var botaoIdioma = doc.getElementById('trocar-idioma'), botaoTema = doc.getElementById('trocar-tema');
 
   function guardar(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) {} }
@@ -24,6 +25,7 @@
     botaoIdioma.textContent = idioma() === 'en' ? 'PT' : 'EN';
     botaoIdioma.setAttribute('aria-label', t.idioma);
     mostrarTema();
+    if (jogo) jogo.traduzir();
   }
 
   botaoIdioma.addEventListener('click', function () {
@@ -50,4 +52,34 @@
   rastro.append(' ', resposta);
 
   mostrarIdioma();
+
+  /* A música chega por um destes caminhos: escolher a pasta ou arrastar para a página. */
+  var entrada = doc.getElementById('pasta');
+  function comJogo(usar) {
+    import('./jogo/jogo.js').then(function (modulo) { jogo = modulo; return usar(modulo); })
+      .catch(function () { doc.getElementById('aviso').textContent = textos[idioma()].semJogo; });
+  }
+  doc.getElementById('usar-musica').addEventListener('click', function () { entrada.click(); });
+  entrada.addEventListener('change', function () {
+    var lista = Array.from(entrada.files, function (arquivo) { return { caminho: arquivo.webkitRelativePath || arquivo.name, arquivo: arquivo }; });
+    entrada.value = ''; // deixa escolher a mesma pasta de novo
+    if (lista.length) comJogo(function (jogo) { return jogo.abrir(lista); });
+  });
+  function temArquivo(evento) { return evento.dataTransfer && Array.from(evento.dataTransfer.types).indexOf('Files') >= 0; }
+  addEventListener('dragover', function (evento) {
+    if (!temArquivo(evento)) return;
+    evento.preventDefault();
+    root.classList.add('arrastando');
+  });
+  addEventListener('dragleave', function (evento) { if (!evento.relatedTarget) root.classList.remove('arrastando'); });
+  addEventListener('drop', function (evento) {
+    root.classList.remove('arrastando');
+    if (!temArquivo(evento)) return;
+    evento.preventDefault();
+    /* as entradas somem quando o evento termina: guarda antes de baixar o jogo */
+    var itens = Array.from(evento.dataTransfer.items, function (item) {
+      return { entrada: item.kind === 'file' && item.webkitGetAsEntry(), arquivo: item.kind === 'file' && item.getAsFile() };
+    });
+    comJogo(function (jogo) { return jogo.abrirArrastados(itens); });
+  });
 })();

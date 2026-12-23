@@ -51,6 +51,7 @@
    <g class="n3"><path class="alvo" d="M425 909.1L438.4 746.3L561.6 746.3L575 909.1Z"/><path class="alvo-sinal" d="M531 827.7L529.5 818.6L525.1 810.4L518.2 803.8L509.6 799.7L500 798.2L490.4 799.7L481.8 803.8L474.9 810.4L470.5 818.6L469 827.7L470.5 836.8L474.9 845L481.8 851.6L490.4 855.7L500 857.2L509.6 855.7L518.2 851.6L525.1 845L529.5 836.8Z"/></g>
    <g class="n4"><path class="alvo" d="M606.8 909.1L587.7 746.3L710.8 746.3L756.8 909.1Z"/><path class="alvo-sinal" d="M639.1 852.8L639.1 802.6L691.9 802.6L691.9 852.8Z"/></g>
    <g class="n5"><path class="alvo" d="M788.6 909.1L736.9 746.3L860.1 746.3L938.6 909.1Z"/><path class="alvo-sinal" d="M820.2 798.2L842 798.2L842 817.4L862.1 817.4L862.1 838L842 838L842 857.2L820.2 857.2L820.2 838L800.1 838L800.1 817.4L820.2 817.4Z"/></g>
+   <g class="enfeite">
    <g class="n3"><path class="lado" d="M492.3 106.4L492.3 102.1L507.7 102.1L507.7 106.4Z"/><path d="M492.3 102.1L493.7 83.2L506.3 83.2L507.7 102.1Z"/><path class="sinal" d="M503.2 92.7L503 91.8L502.6 90.9L501.9 90.3L501 89.8L500 89.7L499 89.8L498.1 90.3L497.4 90.9L497 91.8L496.8 92.7L497 93.6L497.4 94.5L498.1 95.1L499 95.6L500 95.7L501 95.6L501.9 95.1L502.6 94.5L503 93.6Z"/></g>
    <g class="n2"><path class="lado" d="M464.1 131.6L464.1 126.3L483.2 126.3L483.2 131.6Z"/><path d="M464.1 126.3L470.8 102.9L486.3 102.9L483.2 126.3Z"/><path class="sinal" d="M472.2 117.8L476.1 110.9L480 117.8Z"/></g>
    <g class="n4"><path class="lado" d="M516.8 131.6L516.8 126.3L535.9 126.3L535.9 131.6Z"/><path d="M516.8 126.3L513.7 102.9L529.2 102.9L535.9 126.3Z"/><path class="sinal" d="M520.6 117.8L520.6 111.4L527.2 111.4L527.2 117.8Z"/></g>
@@ -62,12 +63,37 @@
    <g class="n5"><path class="lado" d="M628.4 392.2L628.4 376.5L685.3 376.5L685.3 392.2Z"/><path d="M628.4 376.5L604.6 306.8L651 306.8L685.3 376.5Z"/><path class="sinal" d="M638.2 330.4L646.4 330.4L646.4 337.7L654 337.7L654 345.5L646.4 345.5L646.4 352.8L638.2 352.8L638.2 345.5L630.6 345.5L630.6 337.7L638.2 337.7Z"/></g>
    <g class="n3"><path class="lado" d="M462.8 512.8L462.8 492.3L537.2 492.3L537.2 512.8Z"/><path d="M462.8 492.3L469.7 401.1L530.3 401.1L537.2 492.3Z"/><path class="sinal" d="M515.4 446.7L514.6 442.2L512.4 438.1L509 434.9L504.7 432.8L500 432.1L495.3 432.8L491 434.9L487.6 438.1L485.4 442.2L484.6 446.7L485.4 451.2L487.6 455.3L491 458.5L495.3 460.6L500 461.3L504.7 460.6L509 458.5L512.4 455.3L514.6 451.2Z"/></g>
    <g class="n1"><path class="lado" d="M204.7 625L204.7 600L295.3 600L295.3 625Z"/><path d="M204.7 600L259.4 488.9L333.2 488.9L295.3 600Z"/><path class="sinal" d="M254.4 544.4L273.1 526.6L291.8 544.4L273.1 562.2Z"/></g>
+   </g>
   </svg>
+  <canvas class="pista" id="pista-do-jogo"></canvas>
  </div>
  <main class="texto">
-  <h1 data-texto="titulo">Página não encontrada.</h1>
-  <p data-texto="convite">Mas já que você tá aqui...</p>
-  <a class="button button-primary" href="./#projects" data-texto="projetos">Ver projetos</a>
+  <div class="convite" id="convite">
+   <h1 data-texto="titulo">Página não encontrada.</h1>
+   <p data-texto="convite">Mas já que você tá aqui...</p>
+   <div class="acoes">
+    <a class="button button-primary" href="./#projects" data-texto="projetos">Ver projetos</a>
+    <button class="button button-secondary" type="button" id="usar-musica" data-js-only data-texto="usarMusica">Use sua música</button>
+   </div>
+   <p class="dica" data-js-only data-texto="dicaPasta">Abra ou arraste uma pasta com notes.chart e o áudio. Nada sai do seu aparelho.</p>
+  </div>
+  <!-- O jogo: js/jogo/jogo.js preenche e mostra estas partes, e só é baixado quando alguém escolhe uma música. -->
+  <p class="aviso" id="aviso" role="alert"></p>
+  <section class="painel" id="painel" aria-labelledby="musica-titulo" hidden>
+   <div class="musica"><h2 id="musica-titulo"></h2><p id="musica-credito"></p></div>
+   <div class="campo" id="campo-musica" hidden><label for="qual-musica" data-texto="musica">Música</label> <select id="qual-musica"></select></div>
+   <fieldset class="dificuldades" id="dificuldades"><legend data-texto="dificuldade">Dificuldade</legend><div id="opcoes"></div></fieldset>
+   <div class="acoes"><button class="button button-primary" type="button" id="jogar">Jogar</button><button class="button button-secondary" type="button" id="outra">Outra música</button></div>
+   <div class="campo"><label for="atraso" data-texto="atraso">Atraso do som, em ms</label> <input type="number" id="atraso" min="-300" max="500" step="10" value="0" inputmode="numeric" aria-describedby="dica-atraso"></div>
+   <p class="dica" id="dica-atraso" data-texto="dicaAtraso">Com fone Bluetooth, aumente até as notas baterem com a música.</p>
+  </section>
+  <div class="comandos" id="comandos" tabindex="-1" hidden>
+   <button type="button" id="pausar" data-texto="pausar">Pausar</button>
+   <button type="button" id="mudo" aria-pressed="false" data-texto="mudo">Sem som</button>
+   <button type="button" id="sair" data-texto="sair">Sair</button>
+  </div>
+  <p class="contagem" id="contagem" aria-live="assertive" hidden></p>
+  <input type="file" id="pasta" multiple webkitdirectory hidden>
  </main>
  <p class="rastro" id="trace"></p>
 </body>
