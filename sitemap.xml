@@ -82,6 +82,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/libras/"/>
   </url>
   <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/leitorlabial/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/"/>
+  </url>
+  <url>
+    <loc>https://zaionluz.github.io/Portifolio/projetos/leitorlabial/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/"/>
+  </url>
+  <url>
     <loc>https://zaionluz.github.io/Portifolio/projetos/helly/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>

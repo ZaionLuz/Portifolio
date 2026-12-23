@@ -256,7 +256,7 @@ test('the About text ends up fully readable and stays so after a language change
   await expect.poll(faded).toBe(0);
 });
 test('project pages load a light photo with the right proportions', async ({ page }) => {
-  for (const slug of ['rota304', 'barbermanager', 'fantasy', 'libras', 'helly', 'marta', 'corte-navalha']) {
+  for (const slug of ['rota304', 'barbermanager', 'fantasy', 'libras', 'leitorlabial', 'helly', 'marta', 'corte-navalha']) {
     await page.goto(`${BASE}projetos/${slug}/`);
     const img = page.locator('.project-stage img');
     await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);

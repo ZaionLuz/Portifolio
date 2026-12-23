@@ -868,6 +868,178 @@
       }
     },
     {
+      "id": "leitorlabial",
+      "kind": "web",
+      "title": "LeitorLabial",
+      "titleEn": "LeitorLabial",
+      "image": "assets/leitorlabial.jpg",
+      "imageAlt": {
+        "pt": "Captura real do site: a frase Fale sem voz e uma boca desenhada com os pontos que a câmera acompanha",
+        "en": "Actual screenshot of the site: the words Fale sem voz and a drawn mouth with the points the camera tracks"
+      },
+      "statusCode": "website",
+      "status": {
+        "pt": "Protótipo",
+        "en": "Prototype"
+      },
+      "summary": {
+        "pt": "Protótipo de TCC: a webcam acompanha os lábios e grava exemplos, para um dia ler palavras sem som. Ainda não reconhece palavras.",
+        "en": "A final-year project prototype: the webcam tracks the lips and records examples, to one day read silent words. It does not recognize words yet."
+      },
+      "detail": {
+        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador e grava exemplos de cinco palavras. Ainda não reconhece palavras: o código de treino está pronto, à espera das gravações.",
+        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser and records examples of five words. It does not recognize words yet: the training code is ready and waiting for the recordings."
+      },
+      "tags": {
+        "pt": [
+          "React",
+          "TypeScript",
+          "Python",
+          "Visão computacional"
+        ],
+        "en": [
+          "React",
+          "TypeScript",
+          "Python",
+          "Computer vision"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Site que acompanha os lábios no navegador, sem servidor",
+          "Gravação guiada, com consentimento, e exportação dos exemplos",
+          "Código em Python para treinar e medir os modelos, ainda sem gravações"
+        ],
+        "en": [
+          "Website that tracks the lips in the browser, with no server",
+          "Guided recording with consent, and export of the examples",
+          "Python code to train and measure the models, with no recordings yet"
+        ]
+      },
+      "url": "https://github.com/ZaionLuz/LeitorLabial",
+      "card": {
+        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador e grava exemplos de cinco palavras. Ainda não reconhece palavras: o código de treino está pronto, à espera das gravações.",
+        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser and records examples of five words. It does not recognize words yet: the training code is ready and waiting for the recordings."
+      },
+      "category": {
+        "pt": "Inteligência artificial",
+        "en": "Machine learning"
+      },
+      "links": {
+        "site": "https://zaionluz.github.io/LeitorLabial/",
+        "repo": "https://github.com/ZaionLuz/LeitorLabial"
+      },
+      "tech": [
+        {
+          "n": "React, TypeScript e Vite",
+          "r": {
+            "pt": "Abertura, câmera ao vivo e gravação guiada.",
+            "en": "Opening screen, live camera and guided recording."
+          }
+        },
+        {
+          "n": "MediaPipe Face Landmarker",
+          "r": {
+            "pt": "Acha os pontos do rosto; o site usa os 40 dos lábios.",
+            "en": "Finds the face points; the site uses the 40 on the lips."
+          }
+        },
+        {
+          "n": "IndexedDB",
+          "r": {
+            "pt": "Guarda as gravações no próprio aparelho até serem exportadas.",
+            "en": "Keeps the recordings on the device until they are exported."
+          }
+        },
+        {
+          "n": "Python, scikit-learn e PyTorch",
+          "r": {
+            "pt": "Importam as gravações e vão treinar e comparar dois modelos.",
+            "en": "Import the recordings and will train and compare two models."
+          }
+        },
+        {
+          "n": "Vitest e pytest",
+          "r": {
+            "pt": "Testes nas duas linguagens, inclusive um que prende as contas de TypeScript às de Python.",
+            "en": "Tests in both languages, including one that ties the TypeScript math to the Python math."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Protótipo de TCC em Ciência da Computação: ler pela webcam o movimento da boca de quem articula sem som e transformar em texto e voz. Ainda não reconhece palavras.",
+          "context": [
+            "Há quem perdeu a voz mas ainda consegue articular as palavras. A ideia é usar esse movimento, só pela imagem, com um conjunto fechado de palavras e frases curtas.",
+            "Não é um leitor de conversa livre, e palavras como “pato”, “bato” e “mato” têm quase o mesmo movimento nos lábios."
+          ],
+          "overview": [
+            "Hoje o site mostra a boca ao vivo, avisa quando falta luz ou o rosto sai do quadro e conduz a gravação dos exemplos de cada palavra. O reconhecimento é a próxima etapa."
+          ],
+          "build": [
+            "O MediaPipe acha os pontos do rosto. Os dos lábios são medidos a partir do nariz e da distância entre os olhos, para que chegar perto ou inclinar a cabeça não mude a boca. A mesma conta existe em TypeScript e em Python."
+          ],
+          "features": [
+            "Boca ao vivo com os 40 pontos e a boca normalizada ao lado.",
+            "Avisos de pouca luz, câmera lenta e rosto fora do quadro.",
+            "Gravação guiada, com consentimento, revisão e exportação.",
+            "A imagem é analisada no aparelho e não é enviada a ninguém."
+          ],
+          "challenges": [
+            {
+              "t": "Não se enganar no teste",
+              "d": "O modelo vai treinar numa sessão e ser testado em outra, gravada pelo menos 30 minutos depois. O reconhecimento só entra no site se acertar pelo menos 60%."
+            },
+            {
+              "t": "Caber no tempo de um quadro",
+              "d": "No computador de desenvolvimento, cada quadro leva 13 ms na placa de vídeo e 28 ms no processador, e a 30 quadros por segundo só há 33."
+            }
+          ],
+          "visual": [
+            "Vinho, marfim e âmbar, com uma boca grande desenhada por pontos que articula as palavras na abertura. O desenho é ilustração, e o site diz isso."
+          ],
+          "result": [
+            "No ar como protótipo. Faltam as gravações para treinar e medir; ainda não há nenhum resultado de acerto e o site não reconhece palavras."
+          ]
+        },
+        "en": {
+          "intro": "A Computer Science final-year prototype: reading, through the webcam, the mouth movement of someone who mouths words without sound, and turning it into text and voice. It does not recognize words yet.",
+          "context": [
+            "Some people lost their voice but can still mouth words. The idea is to use that movement, from the image only, with a closed set of words and short phrases.",
+            "It is not a free-conversation reader, and Portuguese words such as “pato”, “bato” and “mato” look almost the same on the lips."
+          ],
+          "overview": [
+            "Today the site shows the mouth live, warns when light is low or the face leaves the frame, and guides the recording of examples of each word. Recognition is the next step."
+          ],
+          "build": [
+            "MediaPipe finds the face points. The lip points are measured from the nose and the distance between the eyes, so that coming closer or tilting the head does not change the mouth. The same math exists in TypeScript and Python."
+          ],
+          "features": [
+            "Live mouth with the 40 points and the normalized mouth beside it.",
+            "Warnings for low light, slow camera and face out of frame.",
+            "Guided recording with consent, review and export.",
+            "The image is analyzed on the device and is not sent to anyone."
+          ],
+          "challenges": [
+            {
+              "t": "Not fooling myself in the test",
+              "d": "The model will train on one session and be tested on another, recorded at least 30 minutes later. Recognition only goes into the site if it is right at least 60% of the time."
+            },
+            {
+              "t": "Fitting in one frame",
+              "d": "On the development computer, each frame takes 13 ms on the graphics card and 28 ms on the processor, and at 30 frames per second there are only 33."
+            }
+          ],
+          "visual": [
+            "Wine, ivory and amber, with a large mouth drawn with points that mouths words on the opening screen. The drawing is an illustration, and the site says so."
+          ],
+          "result": [
+            "Online as a prototype. The recordings needed to train and measure are still missing; there is no accuracy result and the site does not recognize words."
+          ]
+        }
+      }
+    },
+    {
       "id": "helly",
       "kind": "design",
       "title": "Helly Viagens",

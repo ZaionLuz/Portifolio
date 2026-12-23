@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 const BASE = '/Portifolio/';
-const SLUGS = ['rota304', 'barbermanager', 'fantasy', 'libras', 'helly', 'marta', 'corte-navalha'];
+const SLUGS = ['rota304', 'barbermanager', 'fantasy', 'libras', 'leitorlabial', 'helly', 'marta', 'corte-navalha'];
 const SITE = 'https://zaionluz.github.io/Portifolio/';
 
 for (const slug of SLUGS) {
@@ -29,7 +29,7 @@ for (const slug of SLUGS) {
 }
 
 test('system pages open with problem, what was built and technical challenge', async ({ page }) => {
-  for (const slug of ['rota304', 'barbermanager', 'fantasy', 'libras']) {
+  for (const slug of ['rota304', 'barbermanager', 'fantasy', 'libras', 'leitorlabial']) {
     await page.goto(`${BASE}projetos/${slug}/index.html`);
     const titles = await page.locator('.case-block h2').allTextContents();
     expect(titles[0]).toMatch(/O problema/);
