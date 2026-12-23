@@ -664,16 +664,16 @@
       },
       "statusCode": "website",
       "status": {
-        "pt": "Primeira versão no ar",
-        "en": "First version live"
+        "pt": "No ar",
+        "en": "Live"
       },
       "summary": {
         "pt": "Site que lê o alfabeto manual de Libras pela webcam, monta palavras e fala o texto, tudo no navegador.",
         "en": "A website that reads Libras (Brazilian Sign Language) fingerspelling through the webcam, builds words and speaks them, all in the browser."
       },
       "detail": {
-        "pt": "Projeto pessoal de visão computacional e acessibilidade: a webcam lê a mão, uma rede neural pequena reconhece a letra e o texto montado pode ser falado em voz alta. A imagem da câmera não sai do navegador. A primeira versão lê 13 letras sem movimento, com um modelo provisório.",
-        "en": "A personal project on computer vision and accessibility: the webcam reads the hand, a small neural network recognizes the letter and the text can be spoken aloud. The camera image never leaves the browser. The first version reads 13 letters without movement, using a provisional model."
+        "pt": "Projeto pessoal de visão computacional e acessibilidade: a webcam lê a mão, o site reconhece a letra e o texto montado pode ser falado em voz alta. A imagem da câmera não sai do navegador. Ele lê as 27 letras: 13 com uma rede neural provisória e 14 com regras, ainda sem teste com várias pessoas.",
+        "en": "A personal project on computer vision and accessibility: the webcam reads the hand, the site recognizes the letter and the text can be spoken aloud. The camera image never leaves the browser. It reads all 27 letters: 13 with a provisional neural network and 14 with rules, not yet tested with several people."
       },
       "tags": {
         "pt": [
@@ -703,8 +703,8 @@
       },
       "url": "https://github.com/ZaionLuz/TradutordeLibras",
       "card": {
-        "pt": "A webcam lê a mão, o site reconhece a letra do alfabeto manual de Libras e monta a palavra, que pode ser falada em voz alta. Treinei a rede neural em PyTorch sobre os 21 pontos da mão e a levei para o navegador, então a imagem da câmera não é enviada a ninguém. A primeira versão lê 13 letras e mostra como fazer cada uma.",
-        "en": "The webcam reads the hand, the site recognizes the letter from the Libras (Brazilian Sign Language) manual alphabet and builds the word, which can be spoken aloud. I trained the neural network in PyTorch on 21 hand points and took it to the browser, so the camera image is never sent anywhere. The first version reads 13 letters and shows how to make each one."
+        "pt": "A webcam lê a mão, o site reconhece a letra do alfabeto manual de Libras e monta a palavra, que pode ser falada em voz alta. Treinei a rede neural em PyTorch sobre os 21 pontos da mão e a levei para o navegador, então a imagem da câmera não é enviada a ninguém. Ele lê as 27 letras, inclusive as que têm movimento, e mostra como fazer cada uma.",
+        "en": "The webcam reads the hand, the site recognizes the letter from the Libras (Brazilian Sign Language) manual alphabet and builds the word, which can be spoken aloud. I trained the neural network in PyTorch on 21 hand points and took it to the browser, so the camera image is never sent anywhere. It reads all 27 letters, including the ones with movement, and shows how to make each one."
       },
       "category": {
         "pt": "Inteligência artificial",
@@ -753,8 +753,8 @@
         {
           "n": "Vitest e pytest",
           "r": {
-            "pt": "181 testes. Um grupo garante que TypeScript e Python preparam os pontos do mesmo jeito.",
-            "en": "181 tests. One group ensures TypeScript and Python prepare the points the same way."
+            "pt": "344 testes. Um grupo garante que TypeScript e Python preparam os pontos do mesmo jeito.",
+            "en": "344 tests. One group ensures TypeScript and Python prepare the points the same way."
           }
         }
       ],
@@ -772,7 +772,8 @@
             "Roxo, vinho e amarelo, com mãos brancas grandes que soletram LIBRAS na abertura. Cada sinal é desenhado em código com os mesmos 21 pontos que o detector usa: o desenho que ensina a letra e os pontos que aparecem sobre a câmera falam a mesma língua."
           ],
           "build": [
-            "O MediaPipe acha 21 pontos na mão. Eles são normalizados (posição em relação ao pulso, tamanho da mão e mão esquerda espelhada), e uma rede pequena, treinada em PyTorch, escolhe a letra. O modelo é exportado em ONNX e roda no navegador, junto do detector. Não há servidor."
+            "O MediaPipe acha 21 pontos na mão. Eles são normalizados (posição em relação ao pulso, tamanho da mão e mão esquerda espelhada), e uma rede pequena, treinada em PyTorch, escolhe a letra. O modelo é exportado em ONNX e roda no navegador, junto do detector. Não há servidor.",
+            "A rede lê as 13 letras que têm fotos públicas válidas. As outras 14 saem de regras: nove pela posição dos dedos e cinco (Ç, H, J, K e Z) pelo caminho que a mão faz."
           ],
           "features": [
             "Reconhecimento ao vivo com a letra, a confiança e os pontos da mão na tela.",
@@ -794,10 +795,14 @@
             {
               "t": "Medir sem se enganar",
               "d": "As fotos do conjunto público são sequências quase iguais, e separar ao acaso daria um número bonito e falso. Cada bloco de fotos foi testado por um modelo que não o viu. Mesmo assim o número é otimista, e o site avisa que o modelo é provisório."
+            },
+            {
+              "t": "Letras que só existem com movimento",
+              "d": "O J começa com a mão do I, e o Z, com o indicador esticado. O site espera a mão parar, sair e parar de novo, e só então lê o caminho inteiro. Assim, abaixar a mão não vira letra."
             }
           ],
           "result": [
-            "A primeira versão está no ar e lê 13 letras: A, B, C, D, E, I, L, O, R, S, U, V e W. No conjunto público, a média por letra é de 95,4%, de 73,4% (O) a 100% (S). Falta medir com várias pessoas. As outras letras do alfabeto, inclusive as que têm movimento, são o próximo passo."
+            "O site está no ar e lê as 27 letras. Nas 13 da rede neural, a média por letra no conjunto público é de 95,4%, de 73,4% (O) a 100% (S). As outras 14 seguem regras, e o acerto delas com pessoas ainda não foi medido. O próximo passo é ler um vocabulário pequeno de sinais."
           ]
         },
         "en": {
@@ -813,7 +818,8 @@
             "Purple, wine and yellow, with large white hands spelling LIBRAS in the opening. Every sign is drawn in code with the same 21 points the detector uses, so the drawing that teaches the letter and the points shown over the camera speak the same language."
           ],
           "build": [
-            "MediaPipe finds 21 points on the hand. They are normalized (position relative to the wrist, hand size, left hand mirrored), and a small network trained in PyTorch picks the letter. The model is exported to ONNX and runs in the browser next to the detector. There is no server."
+            "MediaPipe finds 21 points on the hand. They are normalized (position relative to the wrist, hand size, left hand mirrored), and a small network trained in PyTorch picks the letter. The model is exported to ONNX and runs in the browser next to the detector. There is no server.",
+            "The network reads the 13 letters that have valid public photos. The other 14 come from rules: nine from the position of the fingers and five (Ç, H, J, K and Z) from the path the hand takes."
           ],
           "features": [
             "Live recognition with the letter, its confidence and the hand points on screen.",
@@ -835,10 +841,14 @@
             {
               "t": "Measuring without fooling myself",
               "d": "The public photos are near-identical sequences, and a random split would give a pretty but false number. Each block of photos was tested by a model that had not seen it. The number is still optimistic, and the site says the model is provisional."
+            },
+            {
+              "t": "Letters that only exist in motion",
+              "d": "J starts with the hand of I, and Z with the index finger up. The site waits for the hand to stop, move and stop again, and only then reads the whole path. That way, lowering the hand is not read as a letter."
             }
           ],
           "result": [
-            "The first version is live and reads 13 letters: A, B, C, D, E, I, L, O, R, S, U, V and W. On the public dataset the per-letter average is 95.4%, from 73.4% (O) to 100% (S). It still has to be measured with several people. The other letters, including the ones with movement, are the next step."
+            "The site is live and reads all 27 letters. For the 13 read by the neural network, the per-letter average on the public dataset is 95.4%, from 73.4% (O) to 100% (S). The other 14 follow rules, and their accuracy with real people has not been measured yet. The next step is reading a small vocabulary of signs."
           ]
         }
       }
@@ -1833,10 +1843,10 @@
     },
     libras: {
       metrics: [
-        ["13", { pt: "letras reconhecidas", en: "letters recognized" }],
-        ["181", { pt: "testes automatizados", en: "automated tests" }],
+        ["27", { pt: "letras reconhecidas", en: "letters recognized" }],
+        ["344", { pt: "testes automatizados", en: "automated tests" }],
         ["21", { pt: "pontos lidos em cada mão", en: "points read on each hand" }],
-        ["66 KB", { pt: "tamanho do modelo treinado", en: "size of the trained model" }]
+        ["78 KB", { pt: "tamanho do modelo treinado", en: "size of the trained model" }]
       ]
     },
     marta: {
