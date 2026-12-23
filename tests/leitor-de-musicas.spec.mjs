@@ -92,3 +92,87 @@ test.describe('difficulties', () => {
     expect(dificuldades.map(({ id, notas }) => [id, notas.length])).toEqual([['easy', 1], ['expert', 2]]);
   });
 });
+
+test.describe('delay between notes and audio', () => {
+  const first = (song, ini) => notes({ song: `Resolution = 192${song ? '\n' + song : ''}`, tracks: { ExpertSingle: '192 = N 0 0' } }, ini)[0].tempo;
+
+  test('Offset, in seconds, moves the notes along the audio', () => {
+    expect(first('Offset = 0.56')).toBeCloseTo(1.06, 6);
+    expect(first('Offset = -0.2')).toBeCloseTo(0.3, 6);
+  });
+
+  test('delay of song.ini, in milliseconds, replaces Offset instead of adding to it', () => {
+    expect(first('', '[song]\ndelay = 500')).toBeCloseTo(1, 6);
+    expect(first('Offset = 0.56', '[song]\ndelay = 500')).toBeCloseTo(1, 6);
+    expect(first('Offset = 0.56', '[song]\ndelay = -700')).toBeCloseTo(-0.2, 6);
+  });
+
+  test('a delay that is zero, missing or not a number leaves Offset in charge', () => {
+    for (const ini of ['[song]\ndelay = 0', '[song]\nname = X', '[song]\ndelay = abc', '[song]\ndelay =']) {
+      expect(first('Offset = 0.56', ini)).toBeCloseTo(1.06, 6);
+    }
+    expect(first('Offset = abc')).toBeCloseTo(0.5, 6);
+  });
+
+  test('the delay changes when a long note starts, not how long it lasts', () => {
+    const [note] = notes({ tracks: { ExpertSingle: '192 = N 0 192' } }, '[song]\ndelay = 250');
+    expect(note.tempo).toBeCloseTo(0.75, 6);
+    expect(note.duracao).toBeCloseTo(0.5, 6);
+  });
+});
+
+test.describe('title and credits', () => {
+  const credits = (song, ini) => {
+    const { titulo, artista, autor } = read({ song: `Resolution = 192\n${song}` }, ini);
+    return [titulo, artista, autor];
+  };
+  const inChart = 'Name = "Do chart"\nArtist = "Artista do chart"\nCharter = "Autor do chart"';
+
+  test('song.ini wins over the chart, and the chart fills what is missing', () => {
+    expect(credits(inChart)).toEqual(['Do chart', 'Artista do chart', 'Autor do chart']);
+    expect(credits(inChart, '[song]\nname = Do ini\nartist =\n')).toEqual(['Do ini', 'Artista do chart', 'Autor do chart']);
+    expect(credits('Genre = "rock"')).toEqual([null, null, null]);
+  });
+
+  test('song.ini is read with any letter case, spacing, comments and "=" in the value', () => {
+    const ini = '; feito num editor\r\n# outro comentário\r\n[Song]\r\nName=1 + 1 = 2\r\n  ARTIST  =  Fulano  \r\nlinha solta\r\n[video]\r\nname = errado\r\n';
+    expect(credits('', ini).slice(0, 2)).toEqual(['1 + 1 = 2', 'Fulano']);
+  });
+
+  test('the chart author can come from the old "frets" field', () => {
+    expect(credits('', '[song]\nfrets = Antigo')[2]).toBe('Antigo');
+    expect(credits('', '[song]\ncharter = Novo\nfrets = Antigo')[2]).toBe('Novo');
+  });
+
+  test('formatting tags are removed without eating normal text', () => {
+    const ini = '[song]\nname = <b>Eu <3 você</b>\nartist = <Banda>\ncharter = <color=#00FF00>Ful</color><#ff0000>ano';
+    expect(credits('', ini)).toEqual(['Eu <3 você', '<Banda>', 'Fulano']);
+  });
+
+  test('quotation marks inside a title are kept', () => {
+    expect(credits('Name = "A "melhor" de todas"')[0]).toBe('A "melhor" de todas');
+  });
+});
+
+test.describe('text encoding', () => {
+  const text = chart({ song: 'Resolution = 192\nName = "Coração"', eol: '\r\n' });
+  const utf16 = (littleEndian) => {
+    const view = new DataView(new ArrayBuffer(text.length * 2 + 2));
+    [0xfeff, ...Array.from(text, (char) => char.charCodeAt(0))].forEach((unit, i) => view.setUint16(i * 2, unit, littleEndian));
+    return view.buffer;
+  };
+  const files = {
+    'UTF-8': bytes(text),
+    'UTF-8 with a mark at the start': bytes('\ufeff' + text),
+    'UTF-16 little endian': utf16(true),
+    'UTF-16 big endian': utf16(false),
+    'old Windows encoding': Uint8Array.from(text, (char) => char.charCodeAt(0)) // ç e ã têm o mesmo código no Unicode e no Windows-1252
+  };
+  for (const [name, file] of Object.entries(files)) {
+    test(`accents survive in ${name}`, () => {
+      const { titulo, dificuldades } = lerMusica({ chart: file });
+      expect(titulo).toBe('Coração');
+      expect(dificuldades[0].notas).toHaveLength(1);
+    });
+  }
+});

@@ -25,13 +25,13 @@ function lerCampos(linhas) {
   const campos = new Map();
   for (const linha of linhas) {
     const campo = /^(\w+)\s*=\s*(.*)$/.exec(linha);
-    if (campo) campos.set(campo[1], campo[2]);
+    if (campo) campos.set(campo[1], campo[2].replace(/^"(.*)"$/, '$1')); // só as aspas das pontas
   }
   return campos;
 }
 
-/* Devolve a função que troca ticks por segundos. Cada trecho guarda quando começa e quanto dura um tick nele. */
-function criarRelogio(resolucao, linhas) {
+/* Devolve a função que troca ticks por segundos do áudio. Cada trecho guarda quando começa e quanto dura um tick nele. */
+function criarRelogio(resolucao, atraso, linhas) {
   const duracaoDoTick = (bpm) => 60 / (bpm * resolucao);
   const mudancas = [];
   for (const linha of linhas) {
@@ -40,7 +40,7 @@ function criarRelogio(resolucao, linhas) {
   }
   mudancas.sort((a, b) => a.tick - b.tick);
 
-  const trechos = [{ tick: 0, inicio: 0, porTick: duracaoDoTick(120) }]; // sem BPM escrito, o formato manda usar 120
+  const trechos = [{ tick: 0, inicio: atraso, porTick: duracaoDoTick(120) }]; // sem BPM escrito, o formato manda usar 120
   const noTrecho = (trecho, tick) => trecho.inicio + (tick - trecho.tick) * trecho.porTick;
   for (const { tick, bpm } of mudancas) {
     trechos.push({ tick, inicio: noTrecho(trechos[trechos.length - 1], tick), porTick: duracaoDoTick(bpm) });
@@ -80,12 +80,15 @@ function lerNotas(linhas, segundos) {
   });
 }
 
-export function lerChart(texto) {
+/* O atraso empurra as notas para depois no áudio. O delay do song.ini vem em milissegundos e, quando existe,
+   vale no lugar do Offset do chart, que vem em segundos: os dois dizem a mesma coisa e não se somam. */
+export function lerChart(texto, delay = 0) {
   const secoes = separarSecoes(texto);
   const campos = lerCampos(secoes.get('Song') || []);
-  const segundos = criarRelogio(Number(campos.get('Resolution')), secoes.get('SyncTrack') || []);
+  const atraso = delay ? delay / 1000 : Number(campos.get('Offset')) || 0;
+  const segundos = criarRelogio(Number(campos.get('Resolution')), atraso, secoes.get('SyncTrack') || []);
   const dificuldades = DIFICULDADES
     .map(([id, secao]) => ({ id, notas: lerNotas(secoes.get(secao) || [], segundos) }))
     .filter(({ notas }) => notas.length);
-  return { dificuldades };
+  return { campos, dificuldades };
 }
