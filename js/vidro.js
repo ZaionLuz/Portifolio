@@ -172,7 +172,7 @@
     if (!gl) return false;
     var info = gl.getExtension("WEBGL_debug_renderer_info");
     soft = /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
-    if (soft) scale = .5;
+    if (soft) { scale = .5; root.classList.add("leve"); }
     return true;
   }
   function setup() {

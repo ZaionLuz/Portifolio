@@ -63,3 +63,29 @@ test('only the card on top plays its video, never the covered ones', async ({ pa
     expect(await tocando(), card).toEqual(esperado);
   }
 });
+
+test('loops stop for parts of the page that are out of sight', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4173/Portifolio/index.html');
+  const estado = (seletor) => page.locator(seletor).first().evaluate((el) => getComputedStyle(el).animationPlayState);
+  await expect.poll(() => estado('.portrait-halo')).toBe('running');
+  await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant' }));
+  await expect.poll(() => estado('.portrait-halo')).toBe('paused');
+  await context.close();
+});
+
+test('a weak computer gets the light version: no blur and no decorative loops', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 4 });
+    Object.defineProperty(navigator, 'deviceMemory', { get: () => 4 });
+  });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4173/Portifolio/index.html');
+  await expect(page.locator('html')).toHaveClass(/\bleve\b/);
+  await expect(page.locator('.footer-wordmark')).toHaveCSS('animation-name', 'none');
+  await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
+  await expect(page.locator('#site-header')).toHaveCSS('backdrop-filter', 'none');
+  await context.close();
+});
