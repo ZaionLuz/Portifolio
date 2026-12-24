@@ -141,3 +141,25 @@ test('on phones the back of the portrait turns without 3D, so the text stays sha
   expect(fora).toEqual([]);
   await context.close();
 });
+
+test('the offline song survives a new version and comes back on any online visit, without opening the home again', async ({ browser }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const faltando = () => page.evaluate(async () => (await Promise.all(['song.mp3', 'guitar.mp3', 'notes.mid', 'song.ini', 'License.txt']
+    .map(async (n) => (await caches.match('assets/musicas/metal-madness/' + n)) ? null : n))).filter(Boolean));
+  await page.goto(BASE + 'index.html');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(faltando, { timeout: 15000 }).toEqual([]);
+  // fica num cache com nome fixo, que a troca de versão não apaga
+  expect(await page.evaluate(async () => !!(await (await caches.open('zaion-musica')).match('assets/musicas/metal-madness/song.mp3')))).toBe(true);
+  await page.evaluate(() => caches.delete('zaion-musica'));
+  await page.goto(BASE + 'um/endereco/qualquer');
+  await expect.poll(faltando, { timeout: 15000 }).toEqual([]);
+  await context.setOffline(true);
+  await page.goto(BASE + 'qualquer/endereco').catch(() => {});
+  await page.locator('#jogar-agora').click();
+  await expect(page.locator('#jogar')).toBeEnabled({ timeout: 15000 });
+  await page.locator('#jogar').click();
+  await expect(page.locator('#pausar')).toBeVisible({ timeout: 15000 });
+  await context.close();
+});

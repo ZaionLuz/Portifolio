@@ -339,6 +339,8 @@ test('several fingers play a chord and the open note has its own button', async 
     await fingers.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points.map(({ x, y }, id) => ({ x, y, id })) });
     await fingers.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   };
+  // a pista se ajusta um instante depois de mudar o tamanho: medir antes disso põe o dedo no lugar errado
+  await expect.poll(() => page.locator('.pista .alvo').first().evaluate((alvo) => alvo.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0);
   const targets = await page.evaluate(() => [...document.querySelectorAll('.pista .alvo')].map((target) => { const box = target.getBoundingClientRect(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; }));
   await touch(1, [targets[0], targets[2], targets[4]]);
   await expect(page.locator('#combo')).toHaveText('1');

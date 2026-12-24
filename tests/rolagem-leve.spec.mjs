@@ -67,6 +67,8 @@ test('only the card on top plays its video, never the covered ones', async ({ pa
 test('loops stop for parts of the page that are out of sight', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
   const page = await context.newPage();
+  // sem placa de vídeo o fundo liga a versão leve no meio do teste, e ela desliga a animação observada aqui
+  await page.route('**/js/vidro.js', (route) => route.abort());
   await page.goto('http://127.0.0.1:4173/Portifolio/index.html');
   const estado = (seletor) => page.locator(seletor).first().evaluate((el) => getComputedStyle(el).animationPlayState);
   await expect.poll(() => estado('.portrait-halo')).toBe('running');
