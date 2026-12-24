@@ -21,7 +21,14 @@ test('résumé link follows the language and the file exists', async ({ page, re
 test('a technology leads to the project that uses it', async ({ page }) => {
   await page.goto('index.html?lang=pt');
   await page.locator('[data-skill="React"]').click();
-  await expect(page.locator('[data-project-card="rota304"]')).toBeInViewport({ ratio: 0.6 });
+  await expect(page.locator('[data-project-card="libras"]')).toBeInViewport({ ratio: 0.6 });
   await page.locator('[data-skill="FastAPI"]').click();
   await expect(page.locator('[data-project-card="fantasy"] h3')).toBeInViewport();
+});
+
+test('the technology cards open with the three strongest projects and leave Rota 304 out', async ({ page }) => {
+  await page.goto('index.html?lang=pt');
+  const usados = await page.locator('.skill-card[data-skill-project]').evaluateAll((cards) => cards.map((c) => c.dataset.skillProject));
+  expect(usados.slice(0, 5)).toEqual(['libras', 'libras', 'leitorlabial', 'leitorlabial', 'fantasy']);
+  expect(usados).not.toContain('rota304');
 });
