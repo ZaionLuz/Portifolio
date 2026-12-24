@@ -312,6 +312,7 @@ html[data-theme="light"] #project-grid .project-card{background:var(--surface);b
 #project-grid [data-project-card="helly"]{--pc:#14110A;--pl:#7A5C1E}
 #project-grid [data-project-card="marta"]{--pc:#7A3B48;--pl:#E0A98A}
 #project-grid [data-project-card="seudente"]{--pc:#1B2D52;--pl:#B51F33}
+#project-grid [data-project-card="palheta"]{--pc:#200B2B;--pl:#C2410C}
 #project-grid .project-card .project-media{border-color:transparent;background:radial-gradient(90% 80% at 50% 108%,var(--pl),transparent 70%),var(--pc)}
 #project-grid .project-card:hover .project-media{border-color:transparent;box-shadow:0 34px 70px -38px var(--pl)}
 #project-grid .project-card .project-media--web img{box-shadow:0 26px 50px -22px rgba(0,0,0,.7)}

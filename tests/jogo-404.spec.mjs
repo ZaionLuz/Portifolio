@@ -11,6 +11,11 @@ const holdClock = (page) => page.addInitScript(() => {
   window.audioNow = 10;
   Object.defineProperty(BaseAudioContext.prototype, 'currentTime', { get: () => window.audioNow });
   Object.defineProperty(AudioContext.prototype, 'outputLatency', { get: () => 0 });
+  /* o relógio da tela e o dos toques andam junto com o do áudio: máquina lenta não muda o julgamento */
+  const quadro = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (chamar) => quadro(() => chamar(window.audioNow * 1000));
+  performance.now = () => window.audioNow * 1000;
+  Object.defineProperty(Event.prototype, 'timeStamp', { get: () => window.audioNow * 1000 });
   const start = AudioBufferSourceNode.prototype.start;
   window.starts = [];
   AudioBufferSourceNode.prototype.start = function (when) { window.starts.push(when); return start.call(this); };

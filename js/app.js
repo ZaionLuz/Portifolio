@@ -350,7 +350,7 @@
     if (select) Array.from(select.options).forEach(function (option) { option.textContent = t(option.value === "other" ? "form.service.other" : option.value === "internship" ? "form.service.internship" : "form.service.placeholder"); });
   }
 
-  var projectSlugs = { rota304: "rota304", barbermanager: "barbermanager", fantasy: "fantasy", libras: "libras", leitorlabial: "leitorlabial", helly: "helly", marta: "marta", seudente: "corte-navalha" };
+  var projectSlugs = { rota304: "rota304", barbermanager: "barbermanager", fantasy: "fantasy", libras: "libras", leitorlabial: "leitorlabial", helly: "helly", marta: "marta", seudente: "corte-navalha", palheta: "palheta-solar" };
   /* Os cards ficam empilhados (sticky): soma as alturas anteriores para achar a posição real */
   function goToCard(card) {
     var grid = card.parentElement, top = grid.getBoundingClientRect().top + global.scrollY, item = grid.firstElementChild;

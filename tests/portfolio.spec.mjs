@@ -151,7 +151,7 @@ for (const viewport of [
   test('layout remains usable at ' + viewport.width + 'px', async ({ page }) => {
     await page.setViewportSize(viewport);
     await ready(page);
-    await expect(page.locator('[data-project-card]')).toHaveCount(8);
+    await expect(page.locator('[data-project-card]')).toHaveCount(9);
     await expect(page.locator('#header-github')).toBeVisible();
     await expect(page.locator('#language-toggle')).toBeVisible();
     await expect(page.locator('#theme-toggle')).toBeVisible();
@@ -210,7 +210,7 @@ test('focus selection changes actual section and project reading order', async (
   await expect.poll(() => page.locator('#project-grid [data-project-card]').first().getAttribute('data-kind')).toBe('design');
   await page.locator('#focus-tabs [data-focus="all"]').click();
   await expect.poll(secondSection).toBe('about');
-  await expect(page.locator('#project-grid [data-project-card]:visible')).toHaveCount(8);
+  await expect(page.locator('#project-grid [data-project-card]:visible')).toHaveCount(9);
 });
 test('mobile menu has Escape dismissal, restored focus and working navigation', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -391,7 +391,7 @@ test('no-JavaScript HTML remains readable and keeps projects and contact links',
   const page = await context.newPage();
   await page.goto(BASE);
   await expect(page.locator('#home h1')).toBeVisible();
-  await expect(page.locator('[data-project-card]')).toHaveCount(8);
+  await expect(page.locator('[data-project-card]')).toHaveCount(9);
   await expect(page.locator('#services, [data-service-card]')).toHaveCount(0);
   await expect(page.locator('a[href*="wa.me/5588997173005"]:visible').first()).toBeVisible();
   await expect(page.locator('#intro')).not.toBeVisible();

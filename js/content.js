@@ -1044,6 +1044,168 @@
       }
     },
     {
+      "id": "palheta",
+      "kind": "web",
+      "title": "Palheta Solar",
+      "image": "assets/palheta-solar.webp",
+      "imageAlt": {
+        "pt": "Captura do Palheta Solar: cinco botões redondos coloridos e a pista de notas diante de um pôr do sol",
+        "en": "A Palheta Solar screenshot: five round coloured buttons and the note highway in front of a sunset"
+      },
+      "statusCode": "website",
+      "status": {
+        "pt": "No ar",
+        "en": "Live"
+      },
+      "summary": {
+        "pt": "Jogo de ritmo no navegador, com cinco botões, palhetada, especial e as suas próprias músicas.",
+        "en": "A rhythm game in the browser, with five buttons, strumming, a special and your own songs."
+      },
+      "detail": {
+        "pt": "Começou na página 404 do portfólio e virou um projeto próprio. Canvas e Web Audio, sem biblioteca.",
+        "en": "It started on the portfolio’s 404 page and became its own project. Canvas and Web Audio, no library."
+      },
+      "tags": {
+        "pt": [
+          "JavaScript",
+          "Canvas",
+          "Web Audio",
+          "PWA"
+        ],
+        "en": [
+          "JavaScript",
+          "Canvas",
+          "Web Audio",
+          "PWA"
+        ]
+      },
+      "deliverables": {
+        "pt": [
+          "Jogo no teclado e no toque",
+          "Importação das músicas de quem joga",
+          "Funcionamento sem internet"
+        ],
+        "en": [
+          "Keyboard and touch play",
+          "Import of the player’s own songs",
+          "Works offline"
+        ]
+      },
+      "url": "https://zaionluz.github.io/MeuGH3/",
+      "card": {
+        "pt": "Jogo de ritmo que nasceu na página 404 deste portfólio: cinco botões, palhetada, notas longas com distorção e um especial que dobra os pontos. Traz cinco músicas de licença livre, toca as suas sem enviar nada e funciona sem internet. JavaScript puro, com Canvas e Web Audio.",
+        "en": "A rhythm game born on this portfolio’s 404 page: five buttons, strumming, long notes with a pitch wobble and a special that doubles the points. It ships five freely licensed songs, plays yours without uploading anything and works offline. Plain JavaScript with Canvas and Web Audio."
+      },
+      "category": {
+        "pt": "Jogo",
+        "en": "Game"
+      },
+      "links": {
+        "site": "https://zaionluz.github.io/MeuGH3/",
+        "repo": "https://github.com/ZaionLuz/MeuGH3"
+      },
+      "tech": [
+        {
+          "n": "JavaScript",
+          "r": {
+            "pt": "Regras do jogo e leitura de arquivos de música, sem biblioteca.",
+            "en": "Game rules and song file parsing, with no library."
+          }
+        },
+        {
+          "n": "Canvas",
+          "r": {
+            "pt": "Pista em perspectiva, notas e efeitos.",
+            "en": "The perspective highway, notes and effects."
+          }
+        },
+        {
+          "n": "Web Audio",
+          "r": {
+            "pt": "Sincronia com a música e a distorção das notas longas.",
+            "en": "Sync with the music and the wobble on long notes."
+          }
+        },
+        {
+          "n": "Service worker e IndexedDB",
+          "r": {
+            "pt": "Jogo sem internet e músicas guardadas no aparelho.",
+            "en": "Offline play and songs stored on the device."
+          }
+        }
+      ],
+      "study": {
+        "pt": {
+          "intro": "Um jogo de ritmo feito para o navegador, com identidade própria: o pôr do sol do portfólio, cinco botões e as músicas de quem joga.",
+          "context": [
+            "A página de erro do portfólio podia ser mais do que um beco sem saída. Virou um jogo, e o jogo cresceu até merecer endereço próprio."
+          ],
+          "overview": [
+            "As notas descem por cinco pistas. Joga-se no teclado ou tocando na tela, com nota aberta, palhetada, notas longas, especial e placar."
+          ],
+          "build": [
+            "Cada parte fica em um módulo pequeno: leitura do chart e do MIDI, regras da partida, som e desenho. As regras não dependem da tela e são testadas sozinhas."
+          ],
+          "features": [
+            "Cinco músicas de licença livre",
+            "Importa pastas ou arquivos .sng, sem enviar nada",
+            "Funciona sem internet depois da primeira visita",
+            "Recorde por música e ajuste de atraso do som"
+          ],
+          "challenges": [
+            {
+              "t": "Sincronia",
+              "d": "O relógio do áudio anda aos saltos. Entre um salto e outro o jogo usa o relógio da tela e corrige a diferença aos poucos."
+            },
+            {
+              "t": "Músicas do jogador",
+              "d": "Uma biblioteca grande não cabe em uma gravação só: o jogo guarda uma música por vez e mostra o andamento."
+            }
+          ],
+          "visual": [
+            "Cores e tipografia do portfólio, botões redondos, um formato para cada pista e tudo dourado quando o especial é ativado."
+          ],
+          "result": [
+            "Publicado no GitHub Pages, com o código aberto."
+          ]
+        },
+        "en": {
+          "intro": "A rhythm game built for the browser, with a look of its own: the portfolio’s sunset, five buttons and the player’s songs.",
+          "context": [
+            "The portfolio’s error page could be more than a dead end. It became a game, and the game grew until it deserved its own address."
+          ],
+          "overview": [
+            "Notes fall down five lanes. You play on the keyboard or by touching the screen, with an open note, strumming, long notes, a special and a score."
+          ],
+          "build": [
+            "Each part lives in a small module: chart and MIDI parsing, match rules, sound and drawing. The rules don’t depend on the screen and are tested on their own."
+          ],
+          "features": [
+            "Five freely licensed songs",
+            "Imports folders or .sng files without uploading anything",
+            "Works offline after the first visit",
+            "Best score per song and audio delay setting"
+          ],
+          "challenges": [
+            {
+              "t": "Sync",
+              "d": "The audio clock moves in jumps. Between jumps the game follows the screen clock and corrects the difference gradually."
+            },
+            {
+              "t": "The player’s songs",
+              "d": "A large library doesn’t fit in a single write: the game stores one song at a time and shows its progress."
+            }
+          ],
+          "visual": [
+            "The portfolio’s colours and type, round buttons, a shape for each lane and everything turning gold when the special is on."
+          ],
+          "result": [
+            "Published on GitHub Pages, with the code open."
+          ]
+        }
+      }
+    },
+    {
       "id": "helly",
       "kind": "design",
       "title": "Helly Viagens",
