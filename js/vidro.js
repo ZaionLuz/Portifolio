@@ -10,7 +10,7 @@
 
   var MAP = { src: "assets/vidro-zaion.webp", w: 1280, h: 404, range: 20 };
   var coarse = matchMedia("(hover: none), (pointer: coarse)").matches;
-  var MAX_DPR = coarse ? 1.25 : 1.5, COUNT = coarse ? 7 : 12;
+  var MAX_DPR = coarse ? 1.25 : 1.5, COUNT = coarse ? 7 : 15;
   var THEMES = {
     dark: { bg: [32, 11, 43], a: [122, 31, 107], b: [242, 99, 46], c: [255, 194, 77], top: [255, 193, 99], low: [255, 77, 122], dark: 1 },
     light: { bg: [255, 203, 146], a: [255, 158, 69], b: [255, 143, 149], c: [255, 217, 94], top: [255, 138, 31], low: [232, 40, 92], dark: 0 }
@@ -124,6 +124,26 @@
   function word(c, text, size, color, y, mono) { c.fillStyle = color; c.font = "800 " + size + 'px "' + (mono ? "Geist Mono" : "Geist") + '", sans-serif'; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, 128, y); }
   function line(c, w, color, pts) { c.beginPath(); c.lineWidth = w; c.strokeStyle = color; c.lineCap = c.lineJoin = "round"; pts.forEach(function (p, i) { c[i ? "lineTo" : "moveTo"](p[0], p[1]); }); c.stroke(); }
   var ART = [
+    /* Palheta Solar: uma palheta com o sol se pondo dentro */
+    function (c) {
+      c.beginPath(); c.moveTo(128, 232); c.bezierCurveTo(80, 190, 30, 128, 36, 78); c.bezierCurveTo(44, 20, 212, 20, 220, 78); c.bezierCurveTo(226, 128, 176, 190, 128, 232); c.closePath();
+      c.fillStyle = "#3A0B4A"; c.fill(); c.lineWidth = 12; c.strokeStyle = "#FF2E93"; c.lineJoin = "round"; c.stroke();
+      c.beginPath(); c.arc(128, 130, 52, Math.PI, 0); c.fillStyle = "#FFB25C"; c.fill();
+      line(c, 10, "#FFB25C", [[70, 148], [186, 148]]); line(c, 8, "#FF7A2F", [[90, 168], [166, 168]]);
+    },
+    /* Libras: a mão que o site lê */
+    function (c) {
+      disc(c, 128, 128, 96, "#1F8A70"); var pele = "#FFE3C8";
+      [[92, 76], [118, 56], [145, 60], [170, 82]].forEach(function (p) { line(c, 23, pele, [p, [p[0] * .4 + 79, 142]]); });
+      line(c, 25, pele, [[66, 126], [100, 164]]); rr(c, 88, 128, 82, 68, 30); c.fillStyle = pele; c.fill();
+    },
+    /* LeitorLabial: os lábios e os pontos que a câmera acompanha */
+    function (c) {
+      disc(c, 128, 128, 96, "#8A1247");
+      c.beginPath(); c.moveTo(48, 128); c.bezierCurveTo(78, 100, 98, 70, 128, 98); c.bezierCurveTo(158, 70, 178, 100, 208, 128); c.bezierCurveTo(166, 196, 90, 196, 48, 128); c.closePath(); c.fillStyle = "#FF6A88"; c.fill();
+      c.beginPath(); c.moveTo(48, 128); c.quadraticCurveTo(128, 148, 208, 128); c.lineWidth = 9; c.strokeStyle = "#8A1247"; c.stroke();
+      [[48, 128], [90, 88], [128, 98], [166, 88], [208, 128], [164, 172], [128, 180], [92, 172]].forEach(function (p) { disc(c, p[0], p[1], 7, "#FFF3EC"); });
+    },
     function (c) { disc(c, 128, 128, 92, "#F58220"); disc(c, 128, 128, 74, "#3A1C08"); word(c, "304", 68, "#FFD9A8", 133); },
     function (c) {
       disc(c, 128, 128, 92, "#F0743A"); c.save(); c.beginPath(); c.arc(128, 128, 92, 0, 7); c.clip(); c.lineWidth = 8; c.strokeStyle = "#3D1430";
