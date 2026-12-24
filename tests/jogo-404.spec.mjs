@@ -275,11 +275,11 @@ test('each key plays its own lane, in any case, and chords need all their keys',
   await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n768 = N 1 0\n1152 = N 2 0\n1536 = N 3 0\n1920 = N 4 0\n2304 = N 7 0\n2688 = N 0 0\n2688 = N 4 0')));
   await play(page);
   expect(await score(page)).toEqual(['0', '0', '1x']);
-  for (const [i, key] of ['a', 'S', 'j', 'K', 'l', ' '].entries()) {
+  for (const [i, key] of ['z', 'X', 'j', 'K', 'l', ' '].entries()) {
     await press(page, 1 + i, key);
     expect(await score(page)).toEqual([String((i + 1) * 100), String(i + 1), '1x']);
   }
-  await press(page, 7, 'a');
+  await press(page, 7, 'z');
   expect((await score(page))[1]).toBe('6');
   await press(page, 7.02, 'l');
   expect(await score(page)).toEqual(['800', '7', '1x']);
@@ -291,12 +291,12 @@ test('a missed note and a key out of time drop the combo and say so', async ({ p
   await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n768 = N 0 0\n1152 = N 0 0')));
   await play(page);
   const energy = () => page.locator('#energia').evaluate((bar) => new DOMMatrix(getComputedStyle(bar).transform).a);
-  await press(page, 1, 'a');
+  await press(page, 1, 'z');
   const before = await energy();
   await press(page, 1.5, 'j');
   await expect(page.locator('#julgamento')).toHaveText('Fora de hora');
   expect((await score(page))[1]).toBe('0');
-  await press(page, 2, 'a');
+  await press(page, 2, 'z');
   await press(page, 3.2);
   await expect(page.locator('#julgamento')).toHaveText('Errou');
   expect(await score(page)).toEqual(['200', '0', '1x']);
@@ -311,13 +311,13 @@ test('keys do nothing outside the song, and shortcuts of the browser are left al
   await expect(page.getByLabel(/Atraso do som/)).toHaveValue('20');
   await play(page);
   const taken = (init) => page.evaluate((options) => !document.body.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...options })), init);
-  expect(await taken({ key: 'a' })).toBe(true);
-  expect(await taken({ key: 'a', ctrlKey: true })).toBe(false);
-  expect(await taken({ key: 's', metaKey: true })).toBe(false);
+  expect(await taken({ key: 'z' })).toBe(true);
+  expect(await taken({ key: 'z', ctrlKey: true })).toBe(false);
+  expect(await taken({ key: 'x', metaKey: true })).toBe(false);
   expect(await taken({ key: 'q' })).toBe(false);
   expect(await taken({ key: 'Tab' })).toBe(false);
   await page.keyboard.press('Escape');
-  expect(await taken({ key: 'a' })).toBe(false);
+  expect(await taken({ key: 'z' })).toBe(false);
 });
 
 test('the space bar plays the open note even right after using a button', async ({ page }, testInfo) => {
@@ -387,7 +387,7 @@ test('the end of the song shows the result, keeps the best score and lets the pl
   const folder = await saveSong(testInfo.outputPath('Faixa'), withNotes('384 = N 0 0\n768 = N 1 0\n1152 = N 2 0\n1536 = N 3 0', 5));
   await open(page, folder);
   await play(page);
-  await press(page, 1, 'a'); await press(page, 2, 's'); await press(page, 3, 'j'); await press(page, 5.6);
+  await press(page, 1, 'z'); await press(page, 2, 'x'); await press(page, 3, 'j'); await press(page, 5.6);
   const result = page.locator('#resultado');
   await expect(page.getByRole('heading', { name: 'Recorde novo!' })).toBeFocused();
   await expect(result).toContainText('300');
@@ -402,7 +402,7 @@ test('the end of the song shows the result, keeps the best score and lets the pl
   await button(page, 'Play again').click();
   await expect(button(page, 'Pause')).toBeVisible();
   expect(await score(page)).toEqual(['0', '0', '1x']);
-  await press(page, 1, 'a'); await press(page, 5.6);
+  await press(page, 1, 'z'); await press(page, 5.6);
   await expect(page.getByRole('heading', { name: 'End of the song' })).toBeVisible();
   await expect(result.locator('div', { has: page.getByText('Best score', { exact: true }) }).locator('dd')).toHaveText('300');
   await expect(button(page, 'Another song')).toBeVisible();
@@ -412,7 +412,7 @@ test('leaving in the middle keeps no score', async ({ page }, testInfo) => {
   await holdClock(page);
   await open(page, await saveSong(testInfo.outputPath('Faixa')));
   await play(page);
-  await press(page, 1, 'a');
+  await press(page, 1, 'z');
   await button(page, 'Sair').click();
   await expect(page.locator('#resultado')).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem('zaion.recordes'))).toBeNull();
@@ -430,7 +430,7 @@ test('a robot that plays in time with the real audio hits every note, and nobody
   await page.evaluate(async (list) => {
     for (const [tick, lane] of list) {
       while (audio.currentTime - audio.outputLatency - startedAt < tick / 384) await new Promise((ok) => setTimeout(ok, 1));
-      for (const type of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(type, { key: 'asjkl'[lane], bubbles: true, cancelable: true }));
+      for (const type of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(type, { key: 'zxjkl'[lane], bubbles: true, cancelable: true }));
     }
   }, notes);
   const count = (term) => page.locator('#resultado div', { has: page.getByText(term, { exact: true }) }).locator('dd');
@@ -503,7 +503,7 @@ test('songs with notes.mid and single-file songs play like the others', async ({
   await saveSong(path.join(library, 'Midi'), { 'notes.chart': null, 'notes.mid': notes });
   await open(page, path.join(library, 'Midi'));
   await play(page);
-  await press(page, 1, 'a');
+  await press(page, 1, 'z');
   expect((await score(page))[1]).toBe('1');
   await mkdir(path.join(library, 'Um'), { recursive: true });
   await writeFile(path.join(library, 'Um', 'Inteira.sng'), sng({ name: 'Em um só arquivo', artist: 'Fulana' }, { 'notes.mid': notes, 'song.wav': wav(5), 'guitar.wav': wav(5) }));
@@ -626,7 +626,7 @@ test('the number cracks when the player misses a lot, heals with hits and starts
   await at(page, 4);
   expect(await cracks(page)).toBe('3');
   await expect(page.locator('.racha-3').first()).toBeVisible();
-  for (let i = 0; i < 25; i++) await press(page, 5 + i * 0.25, 'asjkl'[i % 5]);
+  for (let i = 0; i < 25; i++) await press(page, 5 + i * 0.25, 'zxjkl'[i % 5]);
   expect(await cracks(page)).toBe('0');
   await expect(page.locator('.racha-1').first()).toBeHidden();
   await at(page, 19);
@@ -661,7 +661,7 @@ test('a 40 combo at 4x finds the page, once per match', async ({ page }, testInf
   await open(page, await saveSong(testInfo.outputPath('Faixa'), withNotes(line(384, 42))));
   await play(page);
   const found = page.locator('#achado'), trace = page.locator('#trace');
-  const hit = (i) => press(page, 1 + i * 0.25, 'asjkl'[i % 5]);
+  const hit = (i) => press(page, 1 + i * 0.25, 'zxjkl'[i % 5]);
   for (let i = 0; i < 39; i++) await hit(i);
   await expect(found).toBeEmpty();
   await expect(trace).toContainText('404 Not Found');
@@ -701,7 +701,7 @@ test('on phones the song is picked as files, such as a single .sng, not as a fol
   await context.close();
 });
 
-for (const [onde, opcoes, texto, outro] of [['a computer', {}, 'Teclas A, S, J, K e L', 'Toque nas pistas'], ['a phone', { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }, 'Toque nas pistas', 'Teclas A, S, J, K e L']]) {
+for (const [onde, opcoes, texto, outro] of [['a computer', {}, 'Teclas Z, X, J, K e L', 'Toque nas pistas'], ['a phone', { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }, 'Toque nas pistas', 'Teclas Z, X, J, K e L']]) {
   test(`the first screen says how to play on ${onde}`, async ({ browser }) => {
     const context = await browser.newContext(opcoes), page = await context.newPage();
     await page.goto(DEEP);
@@ -741,6 +741,8 @@ test('a song picked as loose files on a phone is kept too', async ({ browser }, 
   const page = await context.newPage();
   await open(page, await saveSong(testInfo.outputPath('Solta')));
   await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  // a gravação continua depois que a tela aparece: só recarrega quando terminou
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('zaion.jogo.guardadas'))).toBeTruthy();
   await page.reload();
   await page.locator('#minhas-musicas').click();
   await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();

@@ -58,14 +58,14 @@ test('on the page, M strums, H fires the special and the button appears when it 
   await page.locator('#pasta').setInputFiles(await saveSong(testInfo.outputPath('Faixa'), { 'notes.chart': chart({ ExpertSingle: notas }), 'song.wav': wav(20) }));
   await page.getByRole('button', { name: 'Jogar', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Pausar', exact: true })).toBeVisible();
-  // segura o A e palheta cada nota no tempo dela (uma a cada meio segundo, a partir de 1 s)
+  // segura o Z e palheta cada nota no tempo dela (uma a cada meio segundo, a partir de 1 s)
   await page.evaluate(async () => {
     const tecla = (tipo, key) => document.body.dispatchEvent(new KeyboardEvent(tipo, { key, bubbles: true, cancelable: true }));
     const quadro = () => new Promise((ok) => requestAnimationFrame(ok));
     for (let i = 0; i < 20; i++) {
       window.audioNow = window.starts.at(-1) + 1 + i * 0.5;
       await quadro();
-      if (i === 0) { tecla('keydown', 'a'); } else { tecla('keydown', 'm'); tecla('keyup', 'm'); }
+      if (i === 0) { tecla('keydown', 'z'); } else { tecla('keydown', 'm'); tecla('keyup', 'm'); }
       await quadro();
     }
   });
@@ -170,7 +170,7 @@ test('on a phone, the special button works while another finger is on the lanes'
   await page.getByRole('button', { name: 'Jogar', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Pausar', exact: true })).toBeVisible();
   await page.evaluate(async () => {
-    const tecla = (tipo) => document.body.dispatchEvent(new KeyboardEvent(tipo, { key: 'a', bubbles: true, cancelable: true }));
+    const tecla = (tipo) => document.body.dispatchEvent(new KeyboardEvent(tipo, { key: 'z', bubbles: true, cancelable: true }));
     const quadro = () => new Promise((ok) => requestAnimationFrame(ok));
     for (let i = 0; i < 20; i++) {
       window.audioNow = window.starts.at(-1) + 1 + i * 0.5;

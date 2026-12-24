@@ -1163,7 +1163,7 @@
             }
           ],
           "visual": [
-            "Cores e tipografia do portfólio, botões redondos, um formato para cada pista e tudo dourado quando o especial é ativado."
+            "Cores e tipografia do portfólio, botões redondos, um formato para cada pista e um neon de pôr do sol quando o especial é ativado."
           ],
           "result": [
             "Publicado no GitHub Pages, com o código aberto."
@@ -1197,7 +1197,7 @@
             }
           ],
           "visual": [
-            "The portfolio’s colours and type, round buttons, a shape for each lane and everything turning gold when the special is on."
+            "The portfolio’s colours and type, round buttons, a shape for each lane and a neon sunset when the special is on."
           ],
           "result": [
             "Published on GitHub Pages, with the code open."
