@@ -274,12 +274,12 @@
         "en": "Prototype"
       },
       "summary": {
-        "pt": "Protótipo de TCC: a webcam acompanha os lábios e grava exemplos, para um dia ler palavras sem som. Ainda não reconhece palavras.",
-        "en": "A final-year project prototype: the webcam tracks the lips and records examples, to one day read silent words. It does not recognize words yet."
+        "pt": "Protótipo de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e tenta lê-las sem som. Experimental.",
+        "en": "A final-year project prototype: the webcam tracks the lips, and the site learns five words from the person and tries to read them without sound. Experimental."
       },
       "detail": {
-        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador e grava exemplos de cinco palavras. Ainda não reconhece palavras: o código de treino está pronto, à espera das gravações.",
-        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser and records examples of five words. It does not recognize words yet: the training code is ready and waiting for the recordings."
+        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador; a pessoa ensina cinco palavras, e o site tenta lê-las. Experimental: o acerto ainda não foi medido com várias pessoas.",
+        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser; the person teaches it five words, and the site tries to read them. Experimental: accuracy has not been measured with several people yet."
       },
       "tags": {
         "pt": [
@@ -298,19 +298,21 @@
       "deliverables": {
         "pt": [
           "Site que acompanha os lábios no navegador, sem servidor",
+          "Leitura experimental de cinco palavras ensinadas pela própria pessoa",
           "Gravação guiada, com consentimento, e exportação dos exemplos",
           "Código em Python para treinar e medir os modelos, ainda sem gravações"
         ],
         "en": [
           "Website that tracks the lips in the browser, with no server",
+          "Experimental reading of five words taught by the person",
           "Guided recording with consent, and export of the examples",
           "Python code to train and measure the models, with no recordings yet"
         ]
       },
       "url": "https://github.com/ZaionLuz/LeitorLabial",
       "card": {
-        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador e grava exemplos de cinco palavras. Ainda não reconhece palavras: o código de treino está pronto, à espera das gravações.",
-        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser and records examples of five words. It does not recognize words yet: the training code is ready and waiting for the recordings."
+        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador; a pessoa ensina cinco palavras, e o site tenta lê-las. Experimental: o acerto ainda não foi medido com várias pessoas.",
+        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser; the person teaches it five words, and the site tries to read them. Experimental: accuracy has not been measured with several people yet."
       },
       "category": {
         "pt": "Inteligência artificial",
@@ -359,13 +361,13 @@
       ],
       "study": {
         "pt": {
-          "intro": "Protótipo de TCC em Ciência da Computação: ler pela webcam o movimento da boca de quem articula sem som e transformar em texto e voz. Ainda não reconhece palavras.",
+          "intro": "Protótipo de TCC em Ciência da Computação: ler pela webcam o movimento da boca de quem articula sem som e transformar em texto e voz. Hoje lê, de forma experimental, cinco palavras ensinadas pela própria pessoa.",
           "context": [
             "Há quem perdeu a voz mas ainda consegue articular as palavras. A ideia é usar esse movimento, só pela imagem, com um conjunto fechado de palavras e frases curtas.",
             "Não é um leitor de conversa livre, e palavras como “pato”, “bato” e “mato” têm quase o mesmo movimento nos lábios."
           ],
           "overview": [
-            "Hoje o site mostra a boca ao vivo, avisa quando falta luz ou o rosto sai do quadro e conduz a gravação dos exemplos de cada palavra. O reconhecimento é a próxima etapa."
+            "Hoje o site mostra a boca ao vivo, avisa quando falta luz ou o rosto sai do quadro e conduz a gravação dos exemplos de cada palavra. A pessoa ensina cinco palavras, e o site compara o movimento novo com esses exemplos."
           ],
           "build": [
             "O MediaPipe acha os pontos do rosto. Os dos lábios são medidos a partir do nariz e da distância entre os olhos, para que chegar perto ou inclinar a cabeça não mude a boca. A mesma conta existe em TypeScript e em Python."
@@ -373,13 +375,14 @@
           "features": [
             "Boca ao vivo com os 40 pontos e a boca normalizada ao lado.",
             "Avisos de pouca luz, câmera lenta e rosto fora do quadro.",
+            "Aprende cinco palavras e só libera a leitura se acertar pelo menos 60% dos próprios exemplos.",
             "Gravação guiada, com consentimento, revisão e exportação.",
             "A imagem é analisada no aparelho e não é enviada a ninguém."
           ],
           "challenges": [
             {
               "t": "Não se enganar no teste",
-              "d": "O modelo vai treinar numa sessão e ser testado em outra, gravada pelo menos 30 minutos depois. O reconhecimento só entra no site se acertar pelo menos 60%."
+              "d": "O modelo vai treinar numa sessão e ser testado em outra, gravada pelo menos 30 minutos depois. A leitura que está no site ainda não passou por essa medida."
             },
             {
               "t": "Caber no tempo de um quadro",
@@ -390,17 +393,17 @@
             "Vinho, marfim e âmbar, com uma boca grande desenhada por pontos que articula as palavras na abertura. O desenho é ilustração, e o site diz isso."
           ],
           "result": [
-            "No ar como protótipo. Faltam as gravações para treinar e medir; ainda não há nenhum resultado de acerto e o site não reconhece palavras."
+            "No ar como protótipo. A leitura das cinco palavras funcionou no uso de uma pessoa; o acerto ainda não foi medido em outra sessão nem com outras pessoas."
           ]
         },
         "en": {
-          "intro": "A Computer Science final-year prototype: reading, through the webcam, the mouth movement of someone who mouths words without sound, and turning it into text and voice. It does not recognize words yet.",
+          "intro": "A Computer Science final-year prototype: reading, through the webcam, the mouth movement of someone who mouths words without sound, and turning it into text and voice. Today it reads, experimentally, five words taught by the person.",
           "context": [
             "Some people lost their voice but can still mouth words. The idea is to use that movement, from the image only, with a closed set of words and short phrases.",
             "It is not a free-conversation reader, and Portuguese words such as “pato”, “bato” and “mato” look almost the same on the lips."
           ],
           "overview": [
-            "Today the site shows the mouth live, warns when light is low or the face leaves the frame, and guides the recording of examples of each word. Recognition is the next step."
+            "Today the site shows the mouth live, warns when light is low or the face leaves the frame, and guides the recording of examples of each word. The person teaches five words, and the site compares each new movement with those examples."
           ],
           "build": [
             "MediaPipe finds the face points. The lip points are measured from the nose and the distance between the eyes, so that coming closer or tilting the head does not change the mouth. The same math exists in TypeScript and Python."
@@ -408,13 +411,14 @@
           "features": [
             "Live mouth with the 40 points and the normalized mouth beside it.",
             "Warnings for low light, slow camera and face out of frame.",
+            "Learns five words and only unlocks reading if it gets at least 60% of those examples right.",
             "Guided recording with consent, review and export.",
             "The image is analyzed on the device and is not sent to anyone."
           ],
           "challenges": [
             {
               "t": "Not fooling myself in the test",
-              "d": "The model will train on one session and be tested on another, recorded at least 30 minutes later. Recognition only goes into the site if it is right at least 60% of the time."
+              "d": "The model will train on one session and be tested on another, recorded at least 30 minutes later. The reading now in the site has not been through that measurement yet."
             },
             {
               "t": "Fitting in one frame",
@@ -425,7 +429,7 @@
             "Wine, ivory and amber, with a large mouth drawn with points that mouths words on the opening screen. The drawing is an illustration, and the site says so."
           ],
           "result": [
-            "Online as a prototype. The recordings needed to train and measure are still missing; there is no accuracy result and the site does not recognize words."
+            "Online as a prototype. Reading the five words worked for one person; accuracy has not been measured in another session or with other people."
           ]
         }
       }
