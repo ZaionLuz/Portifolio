@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>LeitorLabial · Zaion Araújo</title>
- <meta name="description" content="A final-year project prototype: the webcam tracks the lips and records examples, to one day read silent words. It does not recognize words yet.">
+ <meta name="description" content="A final-year project prototype: the webcam tracks the lips, and the site learns five words from the person and tries to read them without sound. Experimental.">
  <meta name="theme-color" content="#200B2B">
  <link rel="canonical" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/en/">
  <link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/">
@@ -15,7 +15,7 @@
  <meta property="og:locale" content="en_US">
  <meta property="og:url" content="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/en/">
  <meta property="og:title" content="LeitorLabial · Zaion Araújo">
- <meta property="og:description" content="A final-year project prototype: the webcam tracks the lips and records examples, to one day read silent words. It does not recognize words yet.">
+ <meta property="og:description" content="A final-year project prototype: the webcam tracks the lips, and the site learns five words from the person and tries to read them without sound. Experimental.">
  <meta property="og:image" content="https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg">
  <meta property="og:image:type" content="image/jpeg">
  <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
  <meta property="og:image:alt" content="Actual screenshot of the site: the words Fale sem voz and a drawn mouth with the points the camera tracks">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="LeitorLabial · Zaion Araújo">
- <meta name="twitter:description" content="A final-year project prototype: the webcam tracks the lips and records examples, to one day read silent words. It does not recognize words yet.">
+ <meta name="twitter:description" content="A final-year project prototype: the webcam tracks the lips, and the site learns five words from the person and tries to read them without sound. Experimental.">
  <meta name="twitter:image" content="https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg">
  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg" sizes="any">
  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
@@ -35,7 +35,7 @@
  <link rel="stylesheet" href="../../../css/topo.css">
  <link rel="stylesheet" href="../../../css/projetos.css">
  <link rel="stylesheet" href="../../../css/pagina-projeto.css">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"LeitorLabial","description":"A final-year project prototype: the webcam tracks the lips and records examples, to one day read silent words. It does not recognize words yet.","url":"https://zaionluz.github.io/Portifolio/projetos/leitorlabial/en/","image":"https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg","inLanguage":"en","author":{"@type":"Person","name":"Zaion Araújo","url":"https://zaionluz.github.io/Portifolio/"},"keywords":"React, TypeScript, Python, Computer vision","codeRepository":"https://github.com/ZaionLuz/LeitorLabial"}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"LeitorLabial","description":"A final-year project prototype: the webcam tracks the lips, and the site learns five words from the person and tries to read them without sound. Experimental.","url":"https://zaionluz.github.io/Portifolio/projetos/leitorlabial/en/","image":"https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg","inLanguage":"en","author":{"@type":"Person","name":"Zaion Araújo","url":"https://zaionluz.github.io/Portifolio/"},"keywords":"React, TypeScript, Python, Computer vision","codeRepository":"https://github.com/ZaionLuz/LeitorLabial"}</script>
  <script defer src="../../../js/projeto.js"></script>
 </head>
 <body class="project-page" style="--pc:#2C001F;--pl:#8A1247">
@@ -56,7 +56,7 @@
     <div class="project-head-copy">
      <span class="status-badge status-badge--website">Prototype</span>
      <h1>LeitorLabial</h1>
-     <p class="project-lead">A Computer Science final-year prototype: reading, through the webcam, the mouth movement of someone who mouths words without sound, and turning it into text and voice. It does not recognize words yet.</p>
+     <p class="project-lead">A Computer Science final-year prototype: reading, through the webcam, the mouth movement of someone who mouths words without sound, and turning it into text and voice. Today it reads, experimentally, five words taught by the person.</p>
      <ul class="project-tags" aria-label="Tags"><li>React</li><li>TypeScript</li><li>Python</li><li>Computer vision</li></ul>
      <div class="case-links project-links"><a class="button button-primary" href="https://zaionluz.github.io/LeitorLabial/" target="_blank" rel="noopener noreferrer">Visit the site ↗</a><a class="button button-secondary" href="https://github.com/ZaionLuz/LeitorLabial" target="_blank" rel="noopener noreferrer">View the code ↗</a><a class="button button-secondary" href="../../../?lang=en#contact">Talk about this project</a></div>
     </div>
@@ -66,10 +66,10 @@
     
     
     <section class="case-block"><h2><span>01</span>The problem</h2><div><p>Some people lost their voice but can still mouth words. The idea is to use that movement, from the image only, with a closed set of words and short phrases.</p><p>It is not a free-conversation reader, and Portuguese words such as “pato”, “bato” and “mato” look almost the same on the lips.</p></div></section>
-<section class="case-block"><h2><span>02</span>What I built</h2><div><p>Today the site shows the mouth live, warns when light is low or the face leaves the frame, and guides the recording of examples of each word. Recognition is the next step.</p><p>MediaPipe finds the face points. The lip points are measured from the nose and the distance between the eyes, so that coming closer or tilting the head does not change the mouth. The same math exists in TypeScript and Python.</p><ul class="case-list"><li>Live mouth with the 40 points and the normalized mouth beside it.</li><li>Warnings for low light, slow camera and face out of frame.</li><li>Guided recording with consent, review and export.</li><li>The image is analyzed on the device and is not sent to anyone.</li></ul></div></section>
-<section class="case-block"><h2><span>03</span>Technical challenge and solution</h2><div><div class="case-challenge"><h3>Not fooling myself in the test</h3><p>The model will train on one session and be tested on another, recorded at least 30 minutes later. Recognition only goes into the site if it is right at least 60% of the time.</p></div><div class="case-challenge"><h3>Fitting in one frame</h3><p>On the development computer, each frame takes 13 ms on the graphics card and 28 ms on the processor, and at 30 frames per second there are only 33.</p></div></div></section>
+<section class="case-block"><h2><span>02</span>What I built</h2><div><p>Today the site shows the mouth live, warns when light is low or the face leaves the frame, and guides the recording of examples of each word. The person teaches five words, and the site compares each new movement with those examples.</p><p>MediaPipe finds the face points. The lip points are measured from the nose and the distance between the eyes, so that coming closer or tilting the head does not change the mouth. The same math exists in TypeScript and Python.</p><ul class="case-list"><li>Live mouth with the 40 points and the normalized mouth beside it.</li><li>Warnings for low light, slow camera and face out of frame.</li><li>Learns five words and only unlocks reading if it gets at least 60% of those examples right.</li><li>Guided recording with consent, review and export.</li><li>The image is analyzed on the device and is not sent to anyone.</li></ul></div></section>
+<section class="case-block"><h2><span>03</span>Technical challenge and solution</h2><div><div class="case-challenge"><h3>Not fooling myself in the test</h3><p>The model will train on one session and be tested on another, recorded at least 30 minutes later. The reading now in the site has not been through that measurement yet.</p></div><div class="case-challenge"><h3>Fitting in one frame</h3><p>On the development computer, each frame takes 13 ms on the graphics card and 28 ms on the processor, and at 30 frames per second there are only 33.</p></div></div></section>
 <section class="case-block"><h2><span>04</span>Visual direction</h2><div><p>Wine, ivory and amber, with a large mouth drawn with points that mouths words on the opening screen. The drawing is an illustration, and the site says so.</p></div></section>
-<section class="case-block"><h2><span>05</span>Result and status</h2><div><p>Online as a prototype. The recordings needed to train and measure are still missing; there is no accuracy result and the site does not recognize words.</p></div></section>
+<section class="case-block"><h2><span>05</span>Result and status</h2><div><p>Online as a prototype. Reading the five words worked for one person; accuracy has not been measured in another session or with other people.</p></div></section>
 <section class="case-block"><h2><span>06</span>Technologies used</h2><div><ul class="case-tech"><li><strong>React, TypeScript e Vite</strong><span>Opening screen, live camera and guided recording.</span></li><li><strong>MediaPipe Face Landmarker</strong><span>Finds the face points; the site uses the 40 on the lips.</span></li><li><strong>IndexedDB</strong><span>Keeps the recordings on the device until they are exported.</span></li><li><strong>Python, scikit-learn e PyTorch</strong><span>Import the recordings and will train and compare two models.</span></li><li><strong>Vitest e pytest</strong><span>Tests in both languages, including one that ties the TypeScript math to the Python math.</span></li></ul></div></section>
    </div>
   </article>
