@@ -64,6 +64,13 @@
 
   /* A música chega por um destes caminhos: sorteio do site, pasta escolhida ou arrastada para a página. */
   var entrada = doc.getElementById('pasta');
+  /* celular não deixa escolher pasta: ali a escolha é de arquivos, como um .sng */
+  if (matchMedia('(pointer: coarse)').matches) {
+    entrada.removeAttribute('webkitdirectory');
+    textos.pt.dicaPasta = 'Escolha um arquivo .sng, ou todos os arquivos de uma música. Nada sai do seu aparelho.';
+    textos.en.dicaPasta = 'Pick a .sng file, or all the files of one song. Nothing leaves your device.';
+    doc.querySelector('[data-texto="dicaPasta"]').textContent = textos[idioma()].dicaPasta;
+  }
   function comJogo(usar) {
     import('./jogo/jogo.js').then(function (modulo) { jogo = modulo; return usar(modulo); })
       .catch(function () { doc.getElementById('aviso').textContent = textos[idioma()].semJogo; });

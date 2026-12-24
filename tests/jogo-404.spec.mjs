@@ -677,3 +677,17 @@ test('a 40 combo at 4x finds the page, once per match', async ({ page }, testInf
   await expect(found).toBeEmpty();
   await expect(trace).toContainText('404 Not Found');
 });
+
+test('on phones the song is picked as files, such as a single .sng, not as a folder', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto(DEEP);
+  await expect(page.locator('#pasta')).not.toHaveAttribute('webkitdirectory', /.*/);
+  await expect(page.locator('[data-texto="dicaPasta"]')).toContainText('arquivo .sng');
+  const arquivo = testInfo.outputPath('Inteira.sng'), notes = midi([named('PART GUITAR', note(480, 60))]);
+  await mkdir(path.dirname(arquivo), { recursive: true });
+  await writeFile(arquivo, sng({ name: 'Em um só arquivo', artist: 'Fulana' }, { 'notes.mid': notes, 'song.wav': wav(5) }));
+  await page.locator('#pasta').setInputFiles(arquivo);
+  await expect(page.getByRole('heading', { name: 'Em um só arquivo' })).toBeVisible();
+  await context.close();
+});
