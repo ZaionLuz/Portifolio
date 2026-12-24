@@ -1,6 +1,7 @@
 /* O jogo da página 404: junta a música, o som e a pista e cuida dos botões. */
 import { lerMusica } from './musica.js';
 import { separarMusicas, escolherSons, lerArrastados } from './pasta.js';
+import { guardar } from './guardadas.js';
 import { abrirSom, criarTocador } from './som.js';
 import { criarPista, ALVO, ANTECEDENCIA } from './pista.js';
 import { criarPartida, ESPACO } from './partida.js';
@@ -209,6 +210,8 @@ export async function abrir(lista) {
   musica = erro = null;
   try { musicas = separarMusicas(lista); }
   catch (falha) { erro = falha; mudar('inicio'); return; }
+  // guarda para a próxima visita; se o aparelho não deixar, o jogo segue normalmente
+  guardar(lista).then(() => { $('guardadas').hidden = false; localStorage.setItem('zaion.jogo.guardadas', '1'); }).catch(() => {});
   $('qual-musica').replaceChildren(...musicas.map(({ nome }, i) => new Option(nome, nome, i === 0, i === 0)));
   sortear = criarSorteio(musicas.length);
   await proxima();

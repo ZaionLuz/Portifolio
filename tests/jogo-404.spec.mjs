@@ -705,3 +705,35 @@ for (const [onde, opcoes, texto, outro] of [['a computer', {}, 'Teclas A, S, J, 
     await context.close();
   });
 }
+
+test('imported songs stay on the device, add up across imports and can be forgotten', async ({ page }, testInfo) => {
+  await page.goto(DEEP);
+  await expect(page.locator('#minhas-musicas')).toBeHidden();
+  await open(page, await saveSong(testInfo.outputPath('Primeira')));
+  await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  await page.reload();
+  await page.locator('#pasta').setInputFiles(await saveSong(testInfo.outputPath('Segunda')));
+  await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  await page.reload();
+  await page.locator('#minhas-musicas').click();
+  await expect(page.locator('#qual-musica option')).toHaveText(['Primeira', 'Segunda']);
+  await expect(page.locator('#jogar')).toBeEnabled();
+  await page.reload();
+  await page.locator('#esquecer-musicas').click();
+  await expect(page.locator('#minhas-musicas')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#jogar-agora')).toBeVisible();
+  await expect(page.locator('#minhas-musicas')).toBeHidden();
+});
+
+test('a song picked as loose files on a phone is kept too', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await open(page, await saveSong(testInfo.outputPath('Solta')));
+  await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  await page.reload();
+  await page.locator('#minhas-musicas').click();
+  await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  await expect(page.locator('#jogar')).toBeEnabled();
+  await context.close();
+});

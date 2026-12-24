@@ -1,8 +1,8 @@
 /* Service worker: sem internet, mostra o jogo de ritmo da 404 com uma música já guardada. */
-var CACHE = 'zaion-offline-v9';
+var CACHE = 'zaion-offline-v10';
 var CACHE_MUSICA = 'zaion-musica'; // nome fixo: a troca de versão não apaga a música já baixada
 var SHELL = ['404.html', 'css/base.css', 'css/pagina-404.css', 'js/pagina-404.js', 'assets/favicon.svg', 'assets/fonts/geist-latin.woff2', 'assets/fonts/geist-mono-latin.woff2']
-  .concat(['acervo', 'cena', 'chart', 'erros', 'faiscas', 'jogo', 'midi', 'musica', 'partida', 'pasta', 'pista', 'recorde', 'sng', 'som', 'song-ini', 'sorteio', 'tempo'].map(function (n) { return 'js/jogo/' + n + '.js'; }));
+  .concat(['acervo', 'cena', 'chart', 'erros', 'faiscas', 'guardadas', 'jogo', 'midi', 'musica', 'partida', 'pasta', 'pista', 'recorde', 'sng', 'som', 'song-ini', 'sorteio', 'tempo'].map(function (n) { return 'js/jogo/' + n + '.js'; }));
 /* A música pesa uns 3,4 MB: fica fora da instalação, para a versão nova assumir logo mesmo em internet lenta. */
 var MUSICA = ['song.mp3', 'guitar.mp3', 'notes.mid', 'song.ini', 'License.txt'].map(function (n) { return 'assets/musicas/metal-madness/' + n; });
 

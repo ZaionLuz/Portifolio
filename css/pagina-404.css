@@ -216,3 +216,4 @@ html:not(.motion-reduced) .quatro{transition:fill .8s,stroke .8s}
 }
 /* sem internet não é um 404: ficam o sol e a pista, saem os dois quatros */
 html[data-offline] .numeros .quatro{display:none}
+#guardadas:not([hidden]){display:flex;flex-wrap:wrap;justify-content:var(--lado);gap:4px 18px}
