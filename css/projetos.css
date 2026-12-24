@@ -333,3 +333,10 @@ html[data-theme="light"] #project-grid .project-card{background:var(--surface);b
 .demo-guide p{margin:4px 0}
 .demo-guide a{text-decoration:underline;text-underline-offset:3px}
 .demo-guide .demo-note{font-size:.85rem;opacity:.75}
+/* Celular: o card chega pronto. Texto aparecendo atrasado, imagem em negativo e vídeo em pontos davam cara de travamento. */
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+@media (max-width:900px),(hover:none){
+.fx-ready #project-grid .project-card .project-copy>*{opacity:1;transform:none;transition:none}
+.fx-ready #project-grid .project-card.fx-in .project-media img{animation:none}
+#project-grid .project-card .fx-vid{-webkit-mask:none;mask:none;transition:opacity .35s}
+}

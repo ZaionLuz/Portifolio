@@ -91,3 +91,18 @@ test('a weak computer gets the light version: no blur and no decorative loops', 
   await expect(page.locator('#site-header')).toHaveCSS('backdrop-filter', 'none');
   await context.close();
 });
+
+test('on phones the project cards arrive complete, with no negative flash or dotted video mask', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4173/Portifolio/index.html');
+  await expect(page.locator('html')).toHaveClass(/fx-ready/);
+  const texto = page.locator('[data-project-card="seudente"] .project-copy h3');
+  await expect(texto).toHaveCSS('opacity', '1', { timeout: 500 });
+  const card = page.locator('[data-project-card="rota304"]');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveClass(/fx-in/);
+  await expect(card.locator('.project-media img')).toHaveCSS('animation-name', 'none');
+  await expect(card.locator('.fx-vid')).toHaveCSS('mask-image', 'none');
+  await context.close();
+});

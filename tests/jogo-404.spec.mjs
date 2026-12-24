@@ -695,3 +695,13 @@ test('on phones the song is picked as files, such as a single .sng, not as a fol
   await expect(page.getByRole('heading', { name: 'Em um só arquivo' })).toBeVisible();
   await context.close();
 });
+
+for (const [onde, opcoes, texto, outro] of [['a computer', {}, 'Teclas A, S, J, K e L', 'Toque nas pistas'], ['a phone', { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }, 'Toque nas pistas', 'Teclas A, S, J, K e L']]) {
+  test(`the first screen says how to play on ${onde}`, async ({ browser }) => {
+    const context = await browser.newContext(opcoes), page = await context.newPage();
+    await page.goto(DEEP);
+    await expect(page.locator('#como-jogar')).toContainText(texto);
+    await expect(page.locator('#como-jogar')).not.toContainText(outro, { useInnerText: true });
+    await context.close();
+  });
+}
