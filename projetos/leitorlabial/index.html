@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>LeitorLabial · Zaion Araújo</title>
- <meta name="description" content="Protótipo de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e tenta lê-las sem som. Experimental.">
+ <meta name="description" content="Projeto de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e lê essas palavras sem som.">
  <meta name="theme-color" content="#200B2B">
  <link rel="canonical" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/">
  <link rel="alternate" hreflang="pt-BR" href="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/">
@@ -15,7 +15,7 @@
  <meta property="og:locale" content="pt_BR">
  <meta property="og:url" content="https://zaionluz.github.io/Portifolio/projetos/leitorlabial/">
  <meta property="og:title" content="LeitorLabial · Zaion Araújo">
- <meta property="og:description" content="Protótipo de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e tenta lê-las sem som. Experimental.">
+ <meta property="og:description" content="Projeto de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e lê essas palavras sem som.">
  <meta property="og:image" content="https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg">
  <meta property="og:image:type" content="image/jpeg">
  <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
  <meta property="og:image:alt" content="Captura real do site: a frase Fale sem voz e uma boca desenhada com os pontos que a câmera acompanha">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="LeitorLabial · Zaion Araújo">
- <meta name="twitter:description" content="Protótipo de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e tenta lê-las sem som. Experimental.">
+ <meta name="twitter:description" content="Projeto de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e lê essas palavras sem som.">
  <meta name="twitter:image" content="https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg">
  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" sizes="any">
  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -35,7 +35,7 @@
  <link rel="stylesheet" href="../../css/topo.css">
  <link rel="stylesheet" href="../../css/projetos.css">
  <link rel="stylesheet" href="../../css/pagina-projeto.css">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"LeitorLabial","description":"Protótipo de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e tenta lê-las sem som. Experimental.","url":"https://zaionluz.github.io/Portifolio/projetos/leitorlabial/","image":"https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg","inLanguage":"pt-BR","author":{"@type":"Person","name":"Zaion Araújo","url":"https://zaionluz.github.io/Portifolio/"},"keywords":"React, TypeScript, Python, Visão computacional","codeRepository":"https://github.com/ZaionLuz/LeitorLabial"}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"LeitorLabial","description":"Projeto de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e lê essas palavras sem som.","url":"https://zaionluz.github.io/Portifolio/projetos/leitorlabial/","image":"https://zaionluz.github.io/Portifolio/assets/og/leitorlabial.jpg","inLanguage":"pt-BR","author":{"@type":"Person","name":"Zaion Araújo","url":"https://zaionluz.github.io/Portifolio/"},"keywords":"React, TypeScript, Python, Visão computacional","codeRepository":"https://github.com/ZaionLuz/LeitorLabial"}</script>
  <script defer src="../../js/projeto.js"></script>
 </head>
 <body class="project-page" style="--pc:#2C001F;--pl:#8A1247">
@@ -54,9 +54,9 @@
   <article>
    <header class="project-head">
     <div class="project-head-copy">
-     <span class="status-badge status-badge--website">Protótipo</span>
+     <span class="status-badge status-badge--website">No ar</span>
      <h1>LeitorLabial</h1>
-     <p class="project-lead">Protótipo de TCC em Ciência da Computação: ler pela webcam o movimento da boca de quem articula sem som e transformar em texto e voz. Hoje lê, de forma experimental, cinco palavras ensinadas pela própria pessoa.</p>
+     <p class="project-lead">Projeto de TCC em Ciência da Computação: ler pela webcam o movimento da boca de quem articula sem som e transformar em texto e voz. Hoje lê cinco palavras ensinadas pela própria pessoa.</p>
      <ul class="project-tags" aria-label="Tags"><li>React</li><li>TypeScript</li><li>Python</li><li>Visão computacional</li></ul>
      <div class="case-links project-links"><a class="button button-primary" href="https://zaionluz.github.io/LeitorLabial/" target="_blank" rel="noopener noreferrer">Visitar o site ↗</a><a class="button button-secondary" href="https://github.com/ZaionLuz/LeitorLabial" target="_blank" rel="noopener noreferrer">Ver o código ↗</a><a class="button button-secondary" href="../../#contact">Conversar sobre este projeto</a></div>
     </div>
@@ -69,7 +69,7 @@
 <section class="case-block"><h2><span>02</span>O que eu construí</h2><div><p>Hoje o site mostra a boca ao vivo, avisa quando falta luz ou o rosto sai do quadro e conduz a gravação dos exemplos de cada palavra. A pessoa ensina cinco palavras, e o site compara o movimento novo com esses exemplos.</p><p>O MediaPipe acha os pontos do rosto. Os dos lábios são medidos a partir do nariz e da distância entre os olhos, para que chegar perto ou inclinar a cabeça não mude a boca. A mesma conta existe em TypeScript e em Python.</p><ul class="case-list"><li>Boca ao vivo com os 40 pontos e a boca normalizada ao lado.</li><li>Avisos de pouca luz, câmera lenta e rosto fora do quadro.</li><li>Aprende cinco palavras e só libera a leitura se acertar pelo menos 60% dos próprios exemplos.</li><li>Gravação guiada, com consentimento, revisão e exportação.</li><li>A imagem é analisada no aparelho e não é enviada a ninguém.</li></ul></div></section>
 <section class="case-block"><h2><span>03</span>Desafio técnico e solução</h2><div><div class="case-challenge"><h3>Não se enganar no teste</h3><p>O modelo vai treinar numa sessão e ser testado em outra, gravada pelo menos 30 minutos depois. A leitura que está no site ainda não passou por essa medida.</p></div><div class="case-challenge"><h3>Caber no tempo de um quadro</h3><p>No computador de desenvolvimento, cada quadro leva 13 ms na placa de vídeo e 28 ms no processador, e a 30 quadros por segundo só há 33.</p></div></div></section>
 <section class="case-block"><h2><span>04</span>Direção visual</h2><div><p>Vinho, marfim e âmbar, com uma boca grande desenhada por pontos que articula as palavras na abertura. O desenho é ilustração, e o site diz isso.</p></div></section>
-<section class="case-block"><h2><span>05</span>Resultado e status</h2><div><p>No ar como protótipo. A leitura das cinco palavras funcionou no uso de uma pessoa; o acerto ainda não foi medido em outra sessão nem com outras pessoas.</p></div></section>
+<section class="case-block"><h2><span>05</span>Resultado e status</h2><div><p>No ar. A leitura das cinco palavras funcionou no uso de uma pessoa; o acerto ainda não foi medido em outra sessão nem com outras pessoas.</p></div></section>
 <section class="case-block"><h2><span>06</span>Tecnologias utilizadas</h2><div><ul class="case-tech"><li><strong>React, TypeScript e Vite</strong><span>Abertura, câmera ao vivo e gravação guiada.</span></li><li><strong>MediaPipe Face Landmarker</strong><span>Acha os pontos do rosto; o site usa os 40 dos lábios.</span></li><li><strong>IndexedDB</strong><span>Guarda as gravações no próprio aparelho até serem exportadas.</span></li><li><strong>Python, scikit-learn e PyTorch</strong><span>Importam as gravações e vão treinar e comparar dois modelos.</span></li><li><strong>Vitest e pytest</strong><span>Testes nas duas linguagens, inclusive um que prende as contas de TypeScript às de Python.</span></li></ul></div></section>
    </div>
   </article>

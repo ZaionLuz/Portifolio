@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { wav, chart, saveSong, midi, named, note, sng } from './arquivos-de-musica.mjs';
 
@@ -17,7 +17,9 @@ const holdClock = (page) => page.addInitScript(() => {
 });
 const open = async (page, folder) => {
   await page.goto(DEEP);
-  await page.locator('#pasta').setInputFiles(folder);
+  // no celular a página pede arquivos: entrega os da pasta, um a um
+  const emArquivos = await page.locator('#pasta').evaluate((e) => !e.webkitdirectory);
+  await page.locator('#pasta').setInputFiles(emArquivos ? (await readdir(folder)).map((nome) => path.join(folder, nome)) : folder);
 };
 const play = async (page) => {
   await button(page, 'Jogar').click();

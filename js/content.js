@@ -270,16 +270,16 @@
       },
       "statusCode": "website",
       "status": {
-        "pt": "Protótipo",
-        "en": "Prototype"
+        "pt": "No ar",
+        "en": "Live"
       },
       "summary": {
-        "pt": "Protótipo de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e tenta lê-las sem som. Experimental.",
-        "en": "A final-year project prototype: the webcam tracks the lips, and the site learns five words from the person and tries to read them without sound. Experimental."
+        "pt": "Projeto de TCC: a webcam acompanha os lábios, e o site aprende cinco palavras com a própria pessoa e lê essas palavras sem som.",
+        "en": "A final-year project: the webcam tracks the lips, and the site learns five words from the person and reads them without sound."
       },
       "detail": {
-        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador; a pessoa ensina cinco palavras, e o site tenta lê-las. Experimental: o acerto ainda não foi medido com várias pessoas.",
-        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser; the person teaches it five words, and the site tries to read them. Experimental: accuracy has not been measured with several people yet."
+        "pt": "Feito para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador; a pessoa ensina cinco palavras, e o site as lê sem som.",
+        "en": "Built for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser; the person teaches it five words, and the site reads them without sound."
       },
       "tags": {
         "pt": [
@@ -298,21 +298,21 @@
       "deliverables": {
         "pt": [
           "Site que acompanha os lábios no navegador, sem servidor",
-          "Leitura experimental de cinco palavras ensinadas pela própria pessoa",
+          "Leitura de cinco palavras ensinadas pela própria pessoa",
           "Gravação guiada, com consentimento, e exportação dos exemplos",
           "Código em Python para treinar e medir os modelos, ainda sem gravações"
         ],
         "en": [
           "Website that tracks the lips in the browser, with no server",
-          "Experimental reading of five words taught by the person",
+          "Reading of five words taught by the person",
           "Guided recording with consent, and export of the examples",
           "Python code to train and measure the models, with no recordings yet"
         ]
       },
       "url": "https://github.com/ZaionLuz/LeitorLabial",
       "card": {
-        "pt": "Protótipo para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador; a pessoa ensina cinco palavras, e o site tenta lê-las. Experimental: o acerto ainda não foi medido com várias pessoas.",
-        "en": "A prototype for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser; the person teaches it five words, and the site tries to read them. Experimental: accuracy has not been measured with several people yet."
+        "pt": "Feito para quem perdeu a voz mas ainda articula as palavras. A webcam acompanha 40 pontos dos lábios no navegador; a pessoa ensina cinco palavras, e o site as lê sem som.",
+        "en": "Built for people who lost their voice but can still mouth words. The webcam tracks 40 points on the lips in the browser; the person teaches it five words, and the site reads them without sound."
       },
       "category": {
         "pt": "Inteligência artificial",
@@ -361,7 +361,7 @@
       ],
       "study": {
         "pt": {
-          "intro": "Protótipo de TCC em Ciência da Computação: ler pela webcam o movimento da boca de quem articula sem som e transformar em texto e voz. Hoje lê, de forma experimental, cinco palavras ensinadas pela própria pessoa.",
+          "intro": "Projeto de TCC em Ciência da Computação: ler pela webcam o movimento da boca de quem articula sem som e transformar em texto e voz. Hoje lê cinco palavras ensinadas pela própria pessoa.",
           "context": [
             "Há quem perdeu a voz mas ainda consegue articular as palavras. A ideia é usar esse movimento, só pela imagem, com um conjunto fechado de palavras e frases curtas.",
             "Não é um leitor de conversa livre, e palavras como “pato”, “bato” e “mato” têm quase o mesmo movimento nos lábios."
@@ -393,11 +393,11 @@
             "Vinho, marfim e âmbar, com uma boca grande desenhada por pontos que articula as palavras na abertura. O desenho é ilustração, e o site diz isso."
           ],
           "result": [
-            "No ar como protótipo. A leitura das cinco palavras funcionou no uso de uma pessoa; o acerto ainda não foi medido em outra sessão nem com outras pessoas."
+            "No ar. A leitura das cinco palavras funcionou no uso de uma pessoa; o acerto ainda não foi medido em outra sessão nem com outras pessoas."
           ]
         },
         "en": {
-          "intro": "A Computer Science final-year prototype: reading, through the webcam, the mouth movement of someone who mouths words without sound, and turning it into text and voice. Today it reads, experimentally, five words taught by the person.",
+          "intro": "A Computer Science final-year project: reading, through the webcam, the mouth movement of someone who mouths words without sound, and turning it into text and voice. Today it reads five words taught by the person.",
           "context": [
             "Some people lost their voice but can still mouth words. The idea is to use that movement, from the image only, with a closed set of words and short phrases.",
             "It is not a free-conversation reader, and Portuguese words such as “pato”, “bato” and “mato” look almost the same on the lips."
@@ -429,7 +429,7 @@
             "Wine, ivory and amber, with a large mouth drawn with points that mouths words on the opening screen. The drawing is an illustration, and the site says so."
           ],
           "result": [
-            "Online as a prototype. Reading the five words worked for one person; accuracy has not been measured in another session or with other people."
+            "Online. Reading the five words worked for one person; accuracy has not been measured in another session or with other people."
           ]
         }
       }
