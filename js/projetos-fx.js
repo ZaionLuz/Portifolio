@@ -24,7 +24,7 @@
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var grid = document.getElementById("project-grid");
-  var wide = window.matchMedia("all");
+  var wide = window.matchMedia("(min-width: 901px)"); // no celular os cards só empilham: recalcular escala e sombra a cada rolagem travava
   if (grid) {
     var ticking = false;
     var update = function () {

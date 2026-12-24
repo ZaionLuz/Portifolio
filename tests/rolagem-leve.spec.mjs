@@ -18,15 +18,23 @@ test('reading progress moves without touching the style of the whole page', asyn
   expect(arco).toBeGreaterThan(55); expect(arco).toBeLessThan(83);
 });
 
-test('stacked cards shrink and darken without restyling what is inside them', async ({ page }) => {
+const pilha = async (page) => {
   await page.goto('/Portifolio/');
   await page.waitForSelector('html.fx-ready');
   await rolar(page, await page.evaluate(() => { const c = document.querySelector('[data-project-card="barbermanager"]'); return c.getBoundingClientRect().top + scrollY - 250; }));
-  const card = await page.locator('[data-project-card="rota304"]').evaluate((c) => ({
-    escala: new DOMMatrix(getComputedStyle(c).transform).a, sombra: +getComputedStyle(c, '::after').opacity,
-    dentro: getComputedStyle(c.querySelector('h3')).getPropertyValue('--p').trim()
+  return page.locator('[data-project-card="rota304"]').evaluate((c) => ({
+    escala: new DOMMatrix(getComputedStyle(c).transform).a, sombra: +getComputedStyle(c, '::after').opacity, proprio: c.style.getPropertyValue('--p')
   }));
-  expect(card.escala).toBeLessThan(.99); expect(card.sombra).toBeGreaterThan(.1); expect(card.dentro).toBe('0');
+};
+
+test('on phones stacked cards just stack, with nothing recalculated while scrolling', async ({ page }) => {
+  expect(await pilha(page)).toEqual({ escala: 1, sombra: 0, proprio: '' });
+});
+
+test('on wide screens stacked cards still shrink and darken', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const card = await pilha(page);
+  expect(card.escala).toBeLessThan(.99); expect(card.sombra).toBeGreaterThan(.1);
 });
 
 test('card video waits for the scroll to stop on phones', async ({ page }) => {
