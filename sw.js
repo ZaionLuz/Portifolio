@@ -1,8 +1,9 @@
 /* Service worker: sem internet, mostra o jogo de ritmo da 404 com uma música já guardada. */
-var CACHE = 'zaion-offline-v4';
+var CACHE = 'zaion-offline-v5';
 var SHELL = ['404.html', 'css/base.css', 'css/pagina-404.css', 'js/pagina-404.js', 'assets/favicon.svg', 'assets/fonts/geist-latin.woff2', 'assets/fonts/geist-mono-latin.woff2']
-  .concat(['acervo', 'cena', 'chart', 'erros', 'faiscas', 'jogo', 'midi', 'musica', 'partida', 'pasta', 'pista', 'recorde', 'sng', 'som', 'song-ini', 'sorteio', 'tempo'].map(function (n) { return 'js/jogo/' + n + '.js'; }))
-  .concat(['song.mp3', 'guitar.mp3', 'notes.mid', 'song.ini', 'License.txt'].map(function (n) { return 'assets/musicas/metal-madness/' + n; }));
+  .concat(['acervo', 'cena', 'chart', 'erros', 'faiscas', 'jogo', 'midi', 'musica', 'partida', 'pasta', 'pista', 'recorde', 'sng', 'som', 'song-ini', 'sorteio', 'tempo'].map(function (n) { return 'js/jogo/' + n + '.js'; }));
+/* A música pesa uns 3,4 MB: fica fora da instalação, para a versão nova assumir logo mesmo em internet lenta. */
+var MUSICA = ['song.mp3', 'guitar.mp3', 'notes.mid', 'song.ini', 'License.txt'].map(function (n) { return 'assets/musicas/metal-madness/' + n; });
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -14,6 +15,14 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
+});
+
+/* A página pede depois de carregar; só baixa o que ainda falta. */
+self.addEventListener('message', function (e) {
+  if (e.data !== 'guardar-musica') return;
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(MUSICA.map(function (u) { return c.match(u).then(function (ja) { return ja || c.add(u); }).catch(function () {}); }));
+  }));
 });
 
 /* A página 404 guardada, marcada para ela falar de falta de internet em vez de endereço errado. */
@@ -34,7 +43,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   e.respondWith(fetch(req).then(function (res) {
-    if (res && res.status === 200 && SHELL.some(function (u) { return req.url.indexOf(u) !== -1; })) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
+    if (res && res.status === 200 && SHELL.concat(MUSICA).some(function (u) { return req.url.indexOf(u) !== -1; })) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
     return res;
   }).catch(function () { return caches.match(req); }));
 });

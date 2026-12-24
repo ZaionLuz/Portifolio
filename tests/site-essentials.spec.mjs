@@ -113,6 +113,7 @@ test('without internet the service worker shows the rhythm game, with a song alr
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await expect.poll(() => page.evaluate(async () => !!(await caches.match('assets/musicas/metal-madness/guitar.mp3'))), { timeout: 15000 }).toBe(true);
   await context.setOffline(true);
   await page.goto(BASE + 'qualquer/endereco').catch(() => {});
   await expect(page.locator('h1')).toHaveText('Você está sem internet.');
