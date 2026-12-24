@@ -9,7 +9,7 @@ const ENERGIA = { perfeito: 0.02, bom: 0.01, errou: -0.05, fora: -0.02 };
 /* Especial: cada 10 notas seguidas enchem um quarto. Com metade já dá para usar; cheio, dura 16 segundos com o multiplicador em dobro. */
 const CADA = 10, CARGA = 0.25, MINIMO = 0.5, DURACAO = 16;
 /* Nota longa: paga enquanto é segurada. Nas de estrela, palhetar de novo (tremer) rende pontos e especial. */
-const PREPARO = 0.6, LONGA = 0.2, POR_SEGUNDO = 50, TREMIDA = 10, TREMIDA_CARGA = 0.02, ENTRE_TREMIDAS = 0.08, LOGO_DEPOIS = 0.1;
+const RABEIRA = 0.25, PREPARO = 0.6, LONGA = 0.2, POR_SEGUNDO = 50, TREMIDA = 10, TREMIDA_CARGA = 0.02, ENTRE_TREMIDAS = 0.08, LOGO_DEPOIS = 0.1;
 
 export function criarPartida(originais, aoJulgar = () => {}) {
   const notas = originais.map((nota) => ({ ...nota, estado: null, faltam: new Set(nota.aberta ? [...nota.pistas, ESPACO] : nota.pistas), teclas: nota.pistas.length + (nota.aberta ? 1 : 0), desvio: 0 }));
@@ -18,7 +18,7 @@ export function criarPartida(originais, aoJulgar = () => {}) {
   let pontos = 0, combo = 0, maiorCombo = 0, energia = 0.5;
 
   let especial = 0, ativo = false, relogio = 0;
-  let longas = [], palheta = false, ultimoAcerto = -1, ultimaTremida = -1;
+  let longas = [], palheta = false, ultimoAcerto = -1, ultimaTremida = -1, fimDaLonga = -1;
   const frases = new Map(); // frase de estrela -> notas que faltam
   for (const n of notas) if (n.frase !== undefined) frases.set(n.frase, (frases.get(n.frase) || 0) + 1);
 
@@ -63,16 +63,19 @@ export function criarPartida(originais, aoJulgar = () => {}) {
         longa.ate = ate;
       }
     }
+    for (const longa of longas) if (longa.ate >= longa.fim) fimDaLonga = longa.fim;
     longas = longas.filter((longa) => longa.ate < longa.fim);
   }
 
+  /* Toda nota longa treme; só a de estrela rende pontos e especial por isso. */
   function tremida(tempo) {
-    const estrela = longas.find((longa) => longa.nota.frase !== undefined);
-    if (!estrela || tempo - ultimaTremida < ENTRE_TREMIDAS) return false;
-    ultimaTremida = tempo;
-    estrela.nota.tremida = tempo;
-    pontos += TREMIDA * multiplicador();
-    encher(TREMIDA_CARGA);
+    if (!longas.length) return false;
+    for (const longa of longas) longa.nota.tremida = tempo;
+    if (longas.some((longa) => longa.nota.frase !== undefined) && tempo - ultimaTremida >= ENTRE_TREMIDAS) {
+      ultimaTremida = tempo;
+      pontos += TREMIDA * multiplicador();
+      encher(TREMIDA_CARGA);
+    }
     return true;
   }
 
@@ -123,7 +126,6 @@ export function criarPartida(originais, aoJulgar = () => {}) {
     /* Palhetada: acerta a nota ao alcance que as teclas seguradas formam. Sem nota, treme a longa de estrela ou erra. */
     palhetar(tempo, seguradas) {
       passar(tempo);
-      palheta = true;
       // as teclas que sustentam uma nota longa não atrapalham a próxima
       const presas = new Set(longas.flatMap((longa) => longa.nota.pistas));
       const tem = [...new Set(seguradas)].filter((t) => t !== ESPACO);
@@ -134,13 +136,14 @@ export function criarPartida(originais, aoJulgar = () => {}) {
       };
       const nota = aoAlcance(tempo).find((n) => forma(n, tem) || forma(n, tem.filter((t) => !presas.has(t))));
       if (nota) {
+        palheta = true; // só quem acerta palhetando ganha as folgas da palheta
         nota.faltam.clear();
         nota.desvio = Math.max(nota.desvio, Math.abs(tempo - nota.tempo));
         fechar(nota);
         return true;
       }
       if (longas.length) return tremida(tempo);
-      if (Math.abs(tempo - ultimoAcerto) > LOGO_DEPOIS) julgar('fora', null);
+      if (Math.abs(tempo - ultimoAcerto) > LOGO_DEPOIS && tempo - fimDaLonga > RABEIRA) { palheta = true; julgar('fora', null); }
       return false;
     },
     /* Só sacode a nota de estrela que está sendo segurada: nunca acerta nem erra nada. */

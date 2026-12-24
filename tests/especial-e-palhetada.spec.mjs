@@ -97,25 +97,41 @@ test('holding every key and strumming does not hit, and an empty strum breaks th
   expect(jogo.palhetar(3, segurando(0, 1, 2))).toBe(false); // acorde pede exatamente as teclas dele
 });
 
-test('a long note pays while held, and only a star one can be shaken for extra', () => {
+test('every long note can be shaken, but only a star one pays extra for it', () => {
   const jogo = criarPartida([longa(1, [0], 2, 0), longa(5, [0], 2)]);
   jogo.palhetar(1, segurando(0));
-  expect(jogo.especial).toBe(0.25); // a frase de estrela inteira foi acertada
+  expect(jogo.especial).toBe(0.25);
   jogo.passar(2);
-  expect(jogo.pontos).toBeCloseTo(150, 0); // 100 da nota e 50 por segundo segurado
+  expect(jogo.pontos).toBe(150); // 100 da nota e 50 por segundo segurado
   const antes = jogo.pontos, carga = jogo.especial;
-  expect(jogo.palhetar(2.1, segurando(0))).toBe(true);
+  expect(jogo.tremer(2.1)).toBe(true);
   expect(jogo.pontos).toBeGreaterThan(antes + 9);
   expect(jogo.especial).toBeGreaterThan(carga);
   jogo.soltar(0, 2.5);
   const solta = jogo.pontos;
   jogo.passar(4);
   expect(jogo.pontos).toBe(solta);
+  expect(jogo.tremer(4)).toBe(false);
   jogo.palhetar(5, segurando(0));
-  const comum = jogo.pontos;
-  jogo.palhetar(5.5, segurando(0));
+  const comum = jogo.pontos, especial = jogo.especial;
+  expect(jogo.tremer(5.5)).toBe(true);
   expect(jogo.pontos - comum).toBeLessThan(30); // só o tempo segurado, sem extra
+  expect(jogo.especial).toBe(especial);
   expect(jogo.combo).toBe(2);
+});
+
+test('an extra strum right after a long note ends is forgiven, and shaking keeps tap rules', () => {
+  const jogo = criarPartida([longa(1, [0], 1), nota(5, [1])]);
+  jogo.apertar(0, 1);
+  jogo.palhetar(1.5, segurando(0)); // só tremeu: quem joga no toque continua sendo punido por toque errado
+  jogo.apertar(3, 1.6);
+  expect(jogo.combo).toBe(0);
+  jogo.apertar(1, 5);
+  const outro = criarPartida([longa(1, [0], 1)]);
+  outro.palhetar(1, segurando(0));
+  outro.passar(2.05);
+  outro.palhetar(2.1, segurando(0));
+  expect(outro.combo).toBe(1);
 });
 
 test('star phrases fill the special only when whole, and replace the streak rule', () => {
@@ -236,4 +252,26 @@ test('a whole setlist is saved song by song and survives a reload', async ({ pag
   expect(quantas).toEqual([70, '70/70', 140]);
   await page.reload();
   expect(await page.evaluate(async () => (await (await import('/Portifolio/js/jogo/guardadas.js')).listar()).length)).toBe(140);
+});
+
+test('the whammy bends the guitar without moving it out of time', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4173/Portifolio/qualquer/coisa');
+  const picos = await page.evaluate(async () => {
+    const { criarTocador } = await import('/Portifolio/js/jogo/som.js');
+    const medir = async (tremer) => {
+      const contexto = new OfflineAudioContext(1, 48000, 48000);
+      const faixa = contexto.createBuffer(1, 48000, 48000);
+      faixa.getChannelData(0).forEach((_, i, d) => { d[i] = Math.sin(i * 2 * Math.PI * 440 / 48000) * 0.5; });
+      const tocador = criarTocador(contexto, { banda: faixa, guitarra: null });
+      tocador.comecar(0);
+      if (tremer) tocador.tremer();
+      const dado = (await contexto.startRendering()).getChannelData(0);
+      let cruzamentos = [], antes = 0;
+      for (let i = 1000; i < 14000; i++) { if (dado[i - 1] < 0 && dado[i] >= 0) { if (antes) cruzamentos.push(i - antes); antes = i; } }
+      return Math.max(...cruzamentos) - Math.min(...cruzamentos);
+    };
+    return [await medir(false), await medir(true)];
+  });
+  expect(picos[0]).toBeLessThan(3); // parado: a nota sai igual
+  expect(picos[1]).toBeGreaterThan(8); // tremendo: a altura da nota varia
 });

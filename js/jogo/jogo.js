@@ -306,6 +306,7 @@ function quadro() {
   const agora = tocador.posicao();
   partida.passar(agora);
   mostrarPlacar();
+  if (!partida.sustentando) tocador.firmar();
   if (agora > som.duracao + 0.5) { terminar(); return; }
   pista.desenhar(agora, luzes, faiscas);
   cena.quadro(agora, partida.energia);
@@ -398,11 +399,19 @@ function apertar(tecla, evento) {
   partida.apertar(tecla, tocador.instante(evento.timeStamp), luzes.apertadas);
 }
 function palhetar(evento) {
-  if (estado === 'tocando') partida.palhetar(tocador.instante(evento.timeStamp), luzes.apertadas);
+  if (estado !== 'tocando') return;
+  partida.palhetar(tocador.instante(evento.timeStamp), luzes.apertadas);
+  distorcer();
+}
+/* Com uma nota longa segurada, palhetar ou balançar o dedo sacode o som. */
+function distorcer() {
+  if (partida.sustentando) tocador.tremer();
 }
 function soltar(tecla, evento) {
   luzes.apertadas.delete(tecla);
-  if (estado === 'tocando') partida.soltar(tecla, tocador.instante(evento.timeStamp));
+  if (estado !== 'tocando') return;
+  partida.soltar(tecla, tocador.instante(evento.timeStamp));
+  if (!partida.sustentando) tocador.firmar();
 }
 function ativarEspecial(evento) {
   if (estado === 'tocando') partida.ativar(tocador.instante(evento.timeStamp));
@@ -423,6 +432,7 @@ addEventListener('keydown', (evento) => {
     if (palheta || evento.key.toLowerCase() === 'h') {
       evento.preventDefault(); // Enter e as setas também mexeriam na página
       if (!evento.repeat) (palheta ? palhetar : ativarEspecial)(evento);
+      else if (palheta && estado === 'tocando' && partida.tremer(tocador.instante(evento.timeStamp))) tocador.tremer();
       return;
     }
   }
@@ -452,7 +462,7 @@ addEventListener('pointermove', (evento) => {
   de.y = evento.clientY;
   if (de.soma < 24) return;
   de.soma = 0;
-  partida.tremer(tocador.instante(evento.timeStamp));
+  if (partida.tremer(tocador.instante(evento.timeStamp))) tocador.tremer();
 });
 $('toques').addEventListener('pointerdown', (evento) => {
   const caixa = $('pista-do-jogo').getBoundingClientRect();

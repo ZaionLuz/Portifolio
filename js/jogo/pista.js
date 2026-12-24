@@ -18,6 +18,10 @@ const FORMAS = [
   [[-0.85, 0.85], [-0.85, -0.85], [0.85, -0.85], [0.85, 0.85]],
   [[-0.35, -1], [0.35, -1], [0.35, -0.35], [1, -0.35], [1, 0.35], [0.35, 0.35], [0.35, 1], [-0.35, 1], [-0.35, 0.35], [-1, 0.35], [-1, -0.35], [-0.35, -0.35]]
 ];
+const ESTRELA = Array.from({ length: 10 }, (_, i) => {
+  const raio = i % 2 ? 0.45 : 1.15, giro = i * Math.PI / 5 - Math.PI / 2;
+  return [Math.cos(giro) * raio, Math.sin(giro) * raio];
+});
 
 const escurecer = (cor) => { // mistura com o vinho do fundo, como a lateral das notas do SVG
   const parte = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
@@ -31,7 +35,7 @@ export function criarPista(tela) {
   function lerCores() {
     const estilo = getComputedStyle(document.documentElement), cor = (nome) => estilo.getPropertyValue(nome).trim();
     const pistas = [1, 2, 3, 4, 5].map((n) => cor('--faixa-' + n));
-    cores = { pistas, lados: pistas.map(escurecer), aberta: cor('--faixa-aberta'), ladoAberta: escurecer(cor('--faixa-aberta')), sinal: cor('--sinal'), linha: cor('--linha') };
+    cores = { pistas, lados: pistas.map(escurecer), especial: cor('--especial'), ladoEspecial: escurecer(cor('--especial')), aberta: cor('--faixa-aberta'), ladoAberta: escurecer(cor('--faixa-aberta')), sinal: cor('--sinal'), linha: cor('--linha') };
     fonte = estilo.getPropertyValue('--font');
     tema = document.documentElement.dataset.theme;
   }
@@ -52,24 +56,27 @@ export function criarPista(tela) {
   }
   const chapa = (X, meia, perto, longe, alto) => poligono([[px(X - meia, perto), py(perto, alto)], [px(X - meia, longe), py(longe, alto)], [px(X + meia, longe), py(longe, alto)], [px(X + meia, perto), py(perto, alto)]]);
 
-  function bloco(X, meia, z, alto, cor, lado) {
-    const fundura = Math.min(z * 0.1, 0.32), perto = z - fundura, longe = z + fundura;
-    pincel.fillStyle = lado;
-    poligono([[px(X - meia, perto), py(perto)], [px(X - meia, perto), py(perto, alto)], [px(X + meia, perto), py(perto, alto)], [px(X + meia, perto), py(perto)]]);
-    pincel.fillStyle = cor;
-    chapa(X, meia, perto, longe, alto);
+  /* Botão redondo visto em perspectiva: a lateral embaixo, o aro colorido e o miolo escuro. */
+  function disco(X, meia, z, alto, cor, lado) {
+    const x = px(X, z), rx = largura * 0.5 * meia / z, ry = rx * 0.55, topo = py(z, alto);
+    const elipse = (y, parte, tinta) => { pincel.fillStyle = tinta; pincel.beginPath(); pincel.ellipse(x, y, rx * parte, ry * parte, 0, 0, Math.PI * 2); pincel.fill(); };
+    elipse(py(z), 1, lado);
+    elipse(topo, 1, cor);
+    elipse(topo, 0.68, cores.sinal);
   }
-  function forma(pista, z) {
-    const x = px(centro(pista), z), y = py(z, 0.04), rx = largura * 0.037 / z, ry = altura * 0.034 / z;
-    pincel.fillStyle = cores.sinal;
-    poligono(FORMAS[pista].map(([fx, fy]) => [x + fx * rx, y + fy * ry]));
+  function forma(pista, z, cor, estrela) {
+    const x = px(centro(pista), z), y = py(z, 0.04), rx = largura * 0.034 / z, ry = rx * 0.55;
+    pincel.fillStyle = cor;
+    poligono((estrela ? ESTRELA : FORMAS[pista]).map(([fx, fy]) => [x + fx * rx, y + fy * ry]));
   }
   const distancia = (tempo, agora) => ALVO + (tempo - agora) * VELOCIDADE;
   const sumindo = (z) => Math.max(0, Math.min(1, (FUNDO - z) / 2)); // nasce aos poucos lá no fundo
 
   function desenharNota(nota, agora) {
     const z = distancia(nota.tempo, agora), acertou = nota.estado === 'perfeito' || nota.estado === 'bom', apagada = nota.estado === 'errou' ? 0.35 : 1;
-    const lugares = nota.pistas.map((pista) => ({ X: centro(pista), cor: cores.pistas[pista] }));
+    const dourado = document.documentElement.classList.contains('com-especial');
+    const corDe = (pista) => (dourado ? cores.especial : cores.pistas[pista]);
+    const lugares = nota.pistas.map((pista) => ({ X: centro(pista), cor: corDe(pista) }));
     if (nota.duracao > 0) {
       const de = Math.max(z, ALVO), ate = Math.min(distancia(nota.tempo + nota.duracao, agora), FUNDO);
       if (ate > de) {
@@ -78,16 +85,21 @@ export function criarPista(tela) {
         // solta antes do fim fica apagada; a de estrela é ciano e balança enquanto é tremida
         if (nota.solta) pincel.globalAlpha *= 0.35;
         const balanco = agora - nota.tremida < 0.15 ? Math.sin(agora * 90) * 0.02 : 0;
-        for (const { X, cor } of lugares) { pincel.fillStyle = nota.frase === undefined ? cor : '#5CE1FF'; chapa(X + balanco, 0.05, de, ate, 0); }
+        for (const { X, cor } of lugares) { pincel.fillStyle = nota.frase === undefined ? cor : cores.especial; chapa(X + balanco, 0.05, de, ate, 0); }
       }
     }
     if (acertou || z < 0.8) return; // acertada some no alvo; perdida segue até sair da tela
     pincel.globalAlpha = apagada * sumindo(z);
-    if (nota.aberta) bloco(0, 0.97, z, 0.022, cores.aberta, cores.ladoAberta);
+    if (nota.aberta) {
+      const f = Math.min(z * 0.045, 0.14);
+      pincel.fillStyle = dourado ? cores.especial : cores.aberta;
+      chapa(0, 0.97, z - f, z + f, 0.022);
+    }
     for (const pista of nota.pistas) {
-      if (nota.frase !== undefined) bloco(centro(pista), 0.175, z, 0.025, '#5CE1FF', '#2A8FB0'); // aro ciano: nota de estrela
-      bloco(centro(pista), 0.145, z, 0.04, cores.pistas[pista], cores.lados[pista]);
-      forma(pista, z);
+      const estrela = nota.frase !== undefined;
+      if (estrela) disco(centro(pista), 0.18, z, 0.02, cores.especial, cores.ladoEspecial);
+      disco(centro(pista), 0.145, z, 0.045, corDe(pista), dourado ? cores.ladoEspecial : cores.lados[pista]);
+      forma(pista, z, estrela ? cores.especial : corDe(pista), estrela);
     }
   }
 
@@ -97,14 +109,20 @@ export function criarPista(tela) {
       const desde = agora - acertos[tecla], forca = Math.max(apertadas.has(tecla) ? 0.28 : 0, desde >= 0 && desde < BRILHO ? 0.75 * (1 - desde / BRILHO) : 0);
       if (!forca) continue;
       pincel.globalAlpha = forca;
-      pincel.fillStyle = tecla === 5 ? cores.aberta : cores.pistas[tecla];
-      if (tecla === 5) chapa(0, 0.97, ALVO - 0.05, ALVO + 0.06, 0); else chapa(centro(tecla), 0.165, 1.1, 1.34, 0);
+      pincel.fillStyle = document.documentElement.classList.contains('com-especial') ? cores.especial : tecla === 5 ? cores.aberta : cores.pistas[tecla];
+      if (tecla === 5) chapa(0, 0.97, ALVO - 0.05, ALVO + 0.06, 0);
+      else {
+        // o mesmo lugar do botão redondo da página (x, 828 de 1000; raios 68 e 66)
+        pincel.beginPath();
+        pincel.ellipse(px(centro(tecla), ALVO), altura * 0.828, largura * 0.068, altura * 0.066, 0, 0, Math.PI * 2);
+        pincel.fill();
+      }
     }
   }
   function faisca({ pista, x, y, forca, tamanho, giro }) {
     const cx = px(pista === 5 ? x * 4 : centro(pista) + x, ALVO), cy = py(ALVO) - y * largura * 0.5, raio = largura * 0.017 * tamanho * (0.4 + 0.6 * forca), cos = Math.cos(giro) * raio, sen = Math.sin(giro) * raio;
     pincel.globalAlpha = Math.min(1, forca * 1.6);
-    pincel.fillStyle = pista === 5 ? cores.aberta : cores.pistas[pista];
+    pincel.fillStyle = document.documentElement.classList.contains('com-especial') ? cores.especial : pista === 5 ? cores.aberta : cores.pistas[pista];
     poligono(FORMAS[pista === 5 ? 2 : pista].map(([fx, fy]) => [cx + fx * cos - fy * sen, cy + fx * sen + fy * cos]));
   }
   function letras() {

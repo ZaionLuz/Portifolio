@@ -5,7 +5,7 @@
  --chao-perto:#5A1C3C;--chao-longe:var(--bg);--serra:#4A1547;--quatro:#1B0925;--quatro-borda:#FF8A5C;--racha:#FF8A5C;
  --sol-1:#FFD98A;--sol-2:#FF8A5C;--sol-3:#FF4D7A;--miolo-1:#FFF0D2;--miolo-2:#FFC163;
  --asfalto-1:#C4400C;--asfalto-2:#4A1633;--asfalto-3:#180720;--linha:rgba(255,240,228,.2);--borda-pista:#FFB067;
- --faixa-1:#FFD07A;--faixa-2:#FF9A4D;--faixa-3:#FF6A5C;--faixa-4:#E8579A;--faixa-5:#B06AD9;--faixa-aberta:#FFF0E4;--sinal:#200B2B
+ --faixa-1:#FFD07A;--faixa-2:#FF9A4D;--faixa-3:#FF6A5C;--faixa-4:#E8579A;--faixa-5:#B06AD9;--faixa-aberta:#FFF0E4;--especial:#FFC533;--sinal:#200B2B
 }
 html[data-theme="light"]{
  --ceu:linear-gradient(#FFCB92 12%,#FFC98F 45%,#FFB47C 70%,#FF9A6B 90%,#FFE1C0);
@@ -60,10 +60,13 @@ html[data-theme="light"] .sol-icone,html:not([data-theme="light"]) .lua-icone{di
 .n3{--cor:var(--faixa-3)}
 .n4{--cor:var(--faixa-4)}
 .n5{--cor:var(--faixa-5)}
-.pista g path{fill:var(--cor)}
+.pista g path,.pista g ellipse{fill:var(--cor)}
 .pista .lado{fill:color-mix(in srgb,var(--cor) 55%,#200B2B)}
 .pista .sinal{fill:var(--sinal)}
 .pista .alvo,.pista .alvo-sinal{fill:none;stroke:var(--cor);stroke-width:2;vector-effect:non-scaling-stroke}
+.pista .alvo{fill:#200B2B;stroke-width:6}
+/* especial: todos os botões ficam da cor do sol */
+.com-especial .pista g{--cor:var(--especial)}
 .pista .alvo-sinal{fill:var(--cor);stroke:none}
 .em-jogo .enfeite,.em-jogo .batidas{display:none}
 
@@ -218,7 +221,9 @@ html:not(.motion-reduced) .quatro{transition:fill .8s,stroke .8s}
 html[data-offline] .numeros .quatro{display:none}
 #guardadas:not([hidden]){display:flex;flex-wrap:wrap;justify-content:var(--lado);gap:4px 18px}
 /* especial: a segunda barrinha, o botão quando dá para usar e o multiplicador aceso enquanto dura */
-.carga i{background:#5CE1FF;transform:scaleX(0)}
-.usar-especial{pointer-events:auto;margin-top:6px;min-height:44px;padding:8px 14px;border-radius:12px;font-weight:700;color:#06222C;background:#5CE1FF}
+.carga{height:10px;border:1px solid var(--ink)}
+.carga i{background:var(--especial);transform:scaleX(0)}
+.usar-especial{pointer-events:auto;margin-top:6px;min-height:44px;padding:8px 14px;border-radius:12px;font-weight:700;color:#200B2B;background:var(--especial);border:2px solid #200B2B}
 .usar-especial[hidden]{display:none}
-.com-especial #multiplicador{color:#5CE1FF;text-shadow:0 0 12px rgba(92,225,255,.8)}
+.com-especial #multiplicador{color:var(--especial);text-shadow:0 0 12px rgba(255,197,51,.85)}
+[data-theme="light"].com-especial #multiplicador{color:#8A4B00;text-shadow:none}
