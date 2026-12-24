@@ -26,11 +26,21 @@ async function comPasta(lista) {
   return lista.map((item) => (solto(item) ? { caminho: `${pasta}/${item.caminho}`, arquivo: item.arquivo } : item));
 }
 
-export async function guardar(lista) {
+export async function guardar(lista, aoGuardar = () => {}) {
   const usa = /(\.(chart|mid|sng|ogg|opus|mp3|m4a|wav|flac)|(^|\/)song\.ini)$/i; // vídeo e capa não ocupam espaço
   const itens = await comPasta(lista.filter(({ caminho }) => usa.test(caminho)));
-  await naLoja('readwrite', (loja) => { for (const { caminho, arquivo } of itens) loja.put({ caminho, arquivo }); });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  const musicas = new Map(); // pasta (ou o próprio .sng) -> arquivos
+  for (const item of itens) {
+    const chave = /\.sng$/i.test(item.caminho) ? item.caminho : item.caminho.slice(0, item.caminho.lastIndexOf('/') + 1);
+    if (!musicas.has(chave)) musicas.set(chave, []);
+    musicas.get(chave).push(item);
+  }
+  let feitas = 0;
+  for (const arquivos of musicas.values()) {
+    await naLoja('readwrite', (loja) => { for (const { caminho, arquivo } of arquivos) loja.put({ caminho, arquivo }); });
+    aoGuardar(++feitas, musicas.size);
+  }
 }
 export const listar = () => naLoja('readonly', (loja) => loja.getAll());
 export const esquecer = () => naLoja('readwrite', (loja) => loja.clear());

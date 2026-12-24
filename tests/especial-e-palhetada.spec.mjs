@@ -174,3 +174,66 @@ test('on a phone, the special button works while another finger is on the lanes'
   await page.screenshot({ path: testInfo.outputPath('celular.png') });
   await context.close();
 });
+
+test('the score stays a whole number while a long note is held', () => {
+  const jogo = criarPartida([longa(1, [0], 3)]);
+  jogo.apertar(0, 1);
+  jogo.passar(1.337);
+  expect(Number.isInteger(jogo.pontos)).toBe(true);
+  jogo.passar(4);
+  expect(jogo.pontos).toBe(250);
+});
+
+test('without strumming, holding one key of the next chord long before it is free', () => {
+  const jogo = criarPartida([nota(1, [2]), nota(2, [0, 1])]);
+  jogo.apertar(2, 1);
+  jogo.apertar(0, 1.5, segurando(0));
+  jogo.apertar(1, 2, segurando(0, 1));
+  expect(jogo.combo).toBe(2);
+});
+
+test('shaking a finger only shakes a star note, and never hits or penalises', () => {
+  const jogo = criarPartida([longa(1, [0], 3, 0), nota(2, [1])]);
+  jogo.apertar(0, 1);
+  const antes = jogo.pontos;
+  expect(jogo.tremer(2)).toBe(true);
+  expect(jogo.pontos).toBeGreaterThan(antes);
+  expect(jogo.combo).toBe(1); // a nota seguinte continua por tocar
+  jogo.apertar(4, 2.5); // toque errado segue valendo como erro
+  expect(jogo.combo).toBe(0);
+});
+
+test('on resume, long notes whose keys were let go end', () => {
+  const jogo = criarPartida([longa(1, [0], 3)]);
+  jogo.apertar(0, 1);
+  jogo.manter(segurando(), 2);
+  const antes = jogo.pontos;
+  jogo.passar(3);
+  expect(jogo.pontos).toBe(antes);
+});
+
+test('star phrases are read from midi files', async () => {
+  const { lerMusica } = await import('../js/jogo/musica.js');
+  const bytes = (...v) => v;
+  const trilha = bytes(0, 0xff, 3, 11, ...Buffer.from('PART GUITAR'), 0, 0x90, 116, 100, 0, 0x90, 96, 100, 96, 0x80, 96, 0, 96, 0x80, 116, 0, 0, 0x90, 97, 100, 96, 0x80, 97, 0, 0, 0xff, 0x2f, 0);
+  const midi = Uint8Array.from([...Buffer.from('MThd'), 0, 0, 0, 6, 0, 1, 0, 1, 0, 192, ...Buffer.from('MTrk'), 0, 0, 0, trilha.length, ...trilha]);
+  const { dificuldades } = lerMusica({ midi });
+  expect(dificuldades.find((d) => d.id === 'expert').notas.map((n) => n.frase)).toEqual([0, undefined]);
+});
+
+test('a whole setlist is saved song by song and survives a reload', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto('http://127.0.0.1:4173/Portifolio/qualquer/coisa');
+  const quantas = await page.evaluate(async () => {
+    const { guardar, listar } = await import('/Portifolio/js/jogo/guardadas.js');
+    const audio = new Blob([new Uint8Array(3 * 1024 * 1024)]), chart = new Blob(['x']);
+    const lista = [];
+    for (let i = 0; i < 70; i++) lista.push({ caminho: `Set/Faixa ${i}/notes.chart`, arquivo: chart }, { caminho: `Set/Faixa ${i}/song.ogg`, arquivo: audio }, { caminho: `Set/Faixa ${i}/video.mp4`, arquivo: audio });
+    const passos = [];
+    await guardar(lista, (feitas, total) => passos.push(`${feitas}/${total}`));
+    return [passos.length, passos.at(-1), (await listar()).length];
+  });
+  expect(quantas).toEqual([70, '70/70', 140]);
+  await page.reload();
+  expect(await page.evaluate(async () => (await (await import('/Portifolio/js/jogo/guardadas.js')).listar()).length)).toBe(140);
+});

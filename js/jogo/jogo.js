@@ -14,8 +14,8 @@ import { criarSorteio } from './sorteio.js';
 import { ACERVO, abrirDoAcervo } from './acervo.js';
 
 const TEXTOS = {
-  pt: { jogar: 'Jogar', abrindo: 'Abrindo o áudio...', baixando: 'Baixando a música: ', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', licenca: 'Licença ', usarMinhas: 'Use sua música', usarDoSite: 'Músicas do site', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', achado: 'Combo 40 com 4x dá 404. Página encontrada!', achou: 'Página encontrada!', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
-  en: { jogar: 'Play', abrindo: 'Opening the audio...', baixando: 'Downloading the song: ', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', licenca: 'Licence: ', usarMinhas: 'Use your own song', usarDoSite: 'Songs from this site', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', achado: 'A 40 combo at 4x makes 404. Page found!', achou: 'Page found!', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
+  pt: { guardando: 'Guardando músicas', guardadas: 'Músicas guardadas neste aparelho', jogar: 'Jogar', abrindo: 'Abrindo o áudio...', baixando: 'Baixando a música: ', continuar: 'Continuar', outra: 'Outra música', sair: 'Sair', autor: 'chart de ', licenca: 'Licença ', usarMinhas: 'Use sua música', usarDoSite: 'Músicas do site', semTitulo: 'Música sem título', denovo: 'Jogar de novo', fim: 'Fim da música', recordeNovo: 'Recorde novo!', perfeito: 'Perfeito', bom: 'Bom', errou: 'Errou', fora: 'Fora de hora', achado: 'Combo 40 com 4x dá 404. Página encontrada!', achou: 'Página encontrada!', easy: 'Fácil', medium: 'Médio', hard: 'Difícil', expert: 'Expert' },
+  en: { guardando: 'Saving songs', guardadas: 'Songs saved on this device', jogar: 'Play', abrindo: 'Opening the audio...', baixando: 'Downloading the song: ', continuar: 'Continue', outra: 'Another song', sair: 'Leave', autor: 'chart by ', licenca: 'Licence: ', usarMinhas: 'Use your own song', usarDoSite: 'Songs from this site', semTitulo: 'Untitled song', denovo: 'Play again', fim: 'End of the song', recordeNovo: 'New best score!', perfeito: 'Perfect', bom: 'Good', errou: 'Missed', fora: 'Off beat', achado: 'A 40 combo at 4x makes 404. Page found!', achou: 'Page found!', easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' }
 };
 const CHAVE_ATRASO = 'zaion.atraso';
 const CHAVE_ULTIMA = 'zaion.ultima'; // só das músicas do site: das pastas do jogador nada é guardado
@@ -214,11 +214,23 @@ export async function abrir(lista, jaGuardada = false) {
   try { musicas = separarMusicas(lista); }
   catch (falha) { erro = falha; mudar('inicio'); return; }
   // guarda para a próxima visita; se o aparelho não deixar, o jogo segue normalmente
-  if (!jaGuardada) guardar(lista).then(() => { $('guardadas').hidden = false; localStorage.setItem('zaion.jogo.guardadas', '1'); })
-    .catch(() => { $('sem-espaco').hidden = false; });
+  if (!jaGuardada) guardarNoAparelho(lista);
   $('qual-musica').replaceChildren(...musicas.map(({ nome }, i) => new Option(nome, nome, i === 0, i === 0)));
   sortear = criarSorteio(musicas.length);
   await proxima();
+}
+
+/* Uma música por vez: se faltar espaço no meio, as anteriores ficam. */
+function guardarNoAparelho(lista) {
+  const aviso = $('guardando');
+  const dizer = (texto) => { aviso.textContent = texto; aviso.hidden = false; };
+  const t = () => TEXTOS[idioma()];
+  $('sem-espaco').hidden = true;
+  guardar(lista, (feitas, total) => {
+    $('guardadas').hidden = false;
+    localStorage.setItem('zaion.jogo.guardadas', '1');
+    dizer(feitas < total ? `${t().guardando} ${feitas}/${total}...` : `${t().guardadas}: ${total}`);
+  }).catch(() => { aviso.hidden = true; $('sem-espaco').hidden = false; });
 }
 
 export async function abrirArrastados(itens) {
@@ -335,6 +347,7 @@ async function continuar() {
     if (minha !== vez) return;
   }
   $('contagem').textContent = '';
+  partida.manter(luzes.apertadas, tocador.posicao());
   await Promise.race([contexto.resume(), new Promise((ok) => setTimeout(ok, 1000))]);
   if (minha !== vez) return;
   if (contexto.state !== 'running') { pausar(); return; } // o navegador quer outro toque antes de soltar o som
@@ -439,7 +452,7 @@ addEventListener('pointermove', (evento) => {
   de.y = evento.clientY;
   if (de.soma < 24) return;
   de.soma = 0;
-  if (partida.sustentando) palhetar(evento);
+  partida.tremer(tocador.instante(evento.timeStamp));
 });
 $('toques').addEventListener('pointerdown', (evento) => {
   const caixa = $('pista-do-jogo').getBoundingClientRect();
