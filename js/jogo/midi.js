@@ -78,6 +78,7 @@ function lerNotas({ notas, abrir, abertas }, nivel, primeira, { segundos, junto,
     if (liga) trechos.push({ de: tick, ate: Infinity });
     else if (trechos.length) trechos[trechos.length - 1].ate = Math.min(trechos[trechos.length - 1].ate, tick);
   }
+  const frases = notas.filter(({ tecla }) => tecla === 116); // frases de estrela
   const acordes = [];
   for (const { tecla, tick, fim } of notas) {
     const pista = tecla - primeira;
@@ -89,8 +90,8 @@ function lerNotas({ notas, abrir, abertas }, nivel, primeira, { segundos, junto,
     if (fim - tick > corte) acorde.fim = Math.max(acorde.fim, fim); // nota curta não tem cauda
   }
   return acordes.map(({ tick, fim, pistas, aberta }) => {
-    const tempo = segundos(tick);
-    return { tempo, duracao: segundos(fim) - tempo, pistas: [...pistas].sort(), aberta };
+    const tempo = segundos(tick), frase = frases.findIndex((f) => tick >= f.tick && tick < f.fim);
+    return { ...(frase < 0 ? {} : { frase }), tempo, duracao: segundos(fim) - tempo, pistas: [...pistas].sort(), aberta };
   });
 }
 

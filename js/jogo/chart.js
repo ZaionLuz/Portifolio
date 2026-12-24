@@ -54,9 +54,14 @@ function lerNotas(linhas, segundos) {
     acorde.comprimento = Math.max(acorde.comprimento, comprimento);
     acordes.set(tick, acorde);
   }
+  // "S 2" marca uma frase de estrela
+  const frases = linhas.map((linha) => /^(\d{1,12})\s*=\s*S\s+2\s+(\d{1,12})/.exec(linha)).filter(Boolean)
+    .map((marca) => ({ de: Number(marca[1]), ate: Number(marca[1]) + Number(marca[2]) }));
   return [...acordes].sort(([a], [b]) => a - b).map(([tick, { tipos, comprimento }]) => {
     const tempo = segundos(tick);
+    const frase = frases.findIndex(({ de, ate }) => tick >= de && tick < ate);
     return {
+      ...(frase < 0 ? {} : { frase }),
       tempo,
       duracao: segundos(tick + comprimento) - tempo,
       pistas: [...tipos].filter((tipo) => tipo !== NOTA_ABERTA).sort(),

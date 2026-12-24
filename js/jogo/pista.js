@@ -75,13 +75,17 @@ export function criarPista(tela) {
       if (ate > de) {
         pincel.globalAlpha = (acertou ? 0.95 : 0.7) * apagada * sumindo(de);
         if (nota.aberta) { pincel.fillStyle = cores.aberta; pincel.globalAlpha *= 0.35; chapa(0, 0.9, de, ate, 0); pincel.globalAlpha /= 0.35; }
-        for (const { X, cor } of lugares) { pincel.fillStyle = cor; chapa(X, 0.05, de, ate, 0); }
+        // solta antes do fim fica apagada; a de estrela é ciano e balança enquanto é tremida
+        if (nota.solta) pincel.globalAlpha *= 0.35;
+        const balanco = agora - nota.tremida < 0.15 ? Math.sin(agora * 90) * 0.02 : 0;
+        for (const { X, cor } of lugares) { pincel.fillStyle = nota.frase === undefined ? cor : '#5CE1FF'; chapa(X + balanco, 0.05, de, ate, 0); }
       }
     }
     if (acertou || z < 0.8) return; // acertada some no alvo; perdida segue até sair da tela
     pincel.globalAlpha = apagada * sumindo(z);
     if (nota.aberta) bloco(0, 0.97, z, 0.022, cores.aberta, cores.ladoAberta);
     for (const pista of nota.pistas) {
+      if (nota.frase !== undefined) bloco(centro(pista), 0.175, z, 0.025, '#5CE1FF', '#2A8FB0'); // aro ciano: nota de estrela
       bloco(centro(pista), 0.145, z, 0.04, cores.pistas[pista], cores.lados[pista]);
       forma(pista, z);
     }

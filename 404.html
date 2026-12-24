@@ -80,10 +80,11 @@
     <button class="como-link" type="button" id="minhas-musicas" data-texto="minhasMusicas">Minhas músicas</button>
     <button class="como-link" type="button" id="esquecer-musicas" data-texto="esquecerMusicas">Esquecer músicas</button>
    </div>
+   <p class="dica" id="sem-espaco" data-texto="semEspaco" role="status" hidden>Não deu para guardar as músicas: o aparelho está sem espaço para o navegador.</p>
    <p class="dica" data-js-only data-texto="dicaPasta">Pasta com .chart, .mid ou .sng. Nada sai do seu aparelho.</p>
    <div id="como-jogar" data-js-only>
-    <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L. Quando vier uma barra, Espaço.</p>
-    <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas. Quando vier uma barra, use o botão de baixo.</p>
+    <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L; barra, Espaço. M palheta e treme as longas de estrela. H solta o especial.</p>
+    <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas; barra, o botão de baixo. Balance o dedo nas longas de estrela. O botão Especial aparece quando enche.</p>
    </div>
   </div>
   <!-- O jogo: js/jogo/jogo.js preenche e mostra estas partes, e só é baixado quando alguém vai jogar. -->
@@ -105,8 +106,8 @@
    <fieldset class="dificuldades" id="dificuldades"><legend data-texto="dificuldade">Dificuldade</legend><div id="opcoes"></div></fieldset>
    <div class="acoes"><button class="button button-primary" type="button" id="jogar">Jogar</button><button class="button button-secondary" type="button" id="outra">Outra música</button></div>
    <button class="como-link" type="button" id="trocar-fonte"></button>
-   <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L. Quando vier uma barra, Espaço.</p>
-   <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas. Quando vier uma barra, use o botão de baixo.</p>
+   <p class="dica ajuda ajuda-teclado" data-texto="ajudaTeclado">Teclas A, S, J, K e L; barra, Espaço. M palheta e treme as longas de estrela. H solta o especial.</p>
+   <p class="dica ajuda ajuda-toque" data-texto="ajudaToque">Toque nas pistas; barra, o botão de baixo. Balance o dedo nas longas de estrela. O botão Especial aparece quando enche.</p>
    <div class="campo" id="campo-atraso"><label for="atraso" data-texto="atraso">Atraso do som, em ms</label> <input type="number" id="atraso" min="-300" max="500" step="10" value="0" inputmode="numeric" aria-describedby="dica-atraso"></div>
    <p class="dica" id="dica-atraso" data-texto="dicaAtraso">Com fone Bluetooth, aumente até as notas baterem com a música.</p>
   </section>
@@ -117,8 +118,8 @@
   </div>
   <div class="toques" id="toques" aria-hidden="true" hidden><span class="barra" id="barra" data-texto="barra">Barra</span></div>
   <div class="placar" id="placar" hidden>
-   <div><p><b id="pontos">0</b> <span data-texto="pontos">pontos</span></p><div class="energia" aria-hidden="true"><i id="energia"></i></div></div>
-   <div><p><b id="multiplicador">1x</b></p><p><span id="combo">0</span> <span data-texto="combo">combo</span></p></div>
+   <div><p><b id="pontos">0</b> <span data-texto="pontos">pontos</span></p><div class="energia" aria-hidden="true"><i id="energia"></i></div><div class="energia carga" aria-hidden="true"><i id="carga"></i></div></div>
+   <div><p><b id="multiplicador">1x</b></p><p><span id="combo">0</span> <span data-texto="combo">combo</span></p><button type="button" class="usar-especial" id="usar-especial" data-texto="especial" hidden>Especial</button></div>
   </div>
   <p class="julgamento" id="julgamento" aria-hidden="true" hidden></p>
   <p class="achado" id="achado" role="status"></p>

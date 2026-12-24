@@ -706,14 +706,19 @@ for (const [onde, opcoes, texto, outro] of [['a computer', {}, 'Teclas A, S, J, 
   });
 }
 
+/* a gravação no aparelho termina um pouco depois de a música abrir */
+const salvas = (page, pasta) => expect.poll(() => page.evaluate(async (nome) => (await (await import('/Portifolio/js/jogo/guardadas.js')).listar()).some(({ caminho }) => caminho.startsWith(nome + '/')), pasta)).toBe(true);
+
 test('imported songs stay on the device, add up across imports and can be forgotten', async ({ page }, testInfo) => {
   await page.goto(DEEP);
   await expect(page.locator('#minhas-musicas')).toBeHidden();
   await open(page, await saveSong(testInfo.outputPath('Primeira')));
   await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  await salvas(page, 'Primeira');
   await page.reload();
   await page.locator('#pasta').setInputFiles(await saveSong(testInfo.outputPath('Segunda')));
   await expect(page.getByRole('heading', { name: 'Título' })).toBeVisible();
+  await salvas(page, 'Segunda');
   await page.reload();
   await page.locator('#minhas-musicas').click();
   await expect(page.locator('#qual-musica option')).toHaveText(['Primeira', 'Segunda']);

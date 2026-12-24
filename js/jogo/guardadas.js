@@ -27,7 +27,8 @@ async function comPasta(lista) {
 }
 
 export async function guardar(lista) {
-  const itens = await comPasta(lista);
+  const usa = /(\.(chart|mid|sng|ogg|opus|mp3|m4a|wav|flac)|(^|\/)song\.ini)$/i; // vídeo e capa não ocupam espaço
+  const itens = await comPasta(lista.filter(({ caminho }) => usa.test(caminho)));
   await naLoja('readwrite', (loja) => { for (const { caminho, arquivo } of itens) loja.put({ caminho, arquivo }); });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }

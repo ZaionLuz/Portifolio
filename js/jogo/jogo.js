@@ -114,6 +114,9 @@ function mostrarPlacar() {
   escrever('combo', numero(partida.combo));
   escrever('multiplicador', partida.multiplicador + 'x');
   $('energia').style.transform = `scaleX(${partida.energia})`;
+  $('carga').style.transform = `scaleX(${partida.especial})`;
+  $('usar-especial').hidden = partida.ativo || partida.especial < 0.5;
+  document.documentElement.classList.toggle('com-especial', partida.ativo);
 }
 
 function aoJulgar(valeu, nota) {
@@ -202,7 +205,7 @@ export async function abrirDoSite() {
   await proxima();
 }
 
-export async function abrir(lista) {
+export async function abrir(lista, jaGuardada = false) {
   sair();
   doSite = false;
   atual = -1;
@@ -211,7 +214,8 @@ export async function abrir(lista) {
   try { musicas = separarMusicas(lista); }
   catch (falha) { erro = falha; mudar('inicio'); return; }
   // guarda para a próxima visita; se o aparelho não deixar, o jogo segue normalmente
-  guardar(lista).then(() => { $('guardadas').hidden = false; localStorage.setItem('zaion.jogo.guardadas', '1'); }).catch(() => {});
+  if (!jaGuardada) guardar(lista).then(() => { $('guardadas').hidden = false; localStorage.setItem('zaion.jogo.guardadas', '1'); })
+    .catch(() => { $('sem-espaco').hidden = false; });
   $('qual-musica').replaceChildren(...musicas.map(({ nome }, i) => new Option(nome, nome, i === 0, i === 0)));
   sortear = criarSorteio(musicas.length);
   await proxima();
@@ -303,6 +307,7 @@ function terminar() {
   comoMidia(false);
   pista.limpar();
   cena.parar();
+  document.documentElement.classList.remove('com-especial');
   const { pontos, precisao, maiorCombo, contagem } = partida;
   resultado = { pontos, precisao, maiorCombo, contagem, ...guardarRecorde(`${musica.codigo}-${dificuldade}`, pontos) };
   mudar('fim');
@@ -343,6 +348,7 @@ function sair() {
   if (contexto) contexto.suspend();
   comoMidia(false);
   pista.limpar();
+  document.documentElement.classList.remove('com-especial');
   mudar(musica ? 'pronta' : 'inicio');
   if (musica) $('jogar').focus();
 }
@@ -376,8 +382,22 @@ $('mudo').addEventListener('click', () => {
 
 function apertar(tecla, evento) {
   if (estado !== 'tocando') return; // na contagem as teclas ainda não valem
-  partida.apertar(tecla, tocador.instante(evento.timeStamp));
+  partida.apertar(tecla, tocador.instante(evento.timeStamp), luzes.apertadas);
 }
+function palhetar(evento) {
+  if (estado === 'tocando') partida.palhetar(tocador.instante(evento.timeStamp), luzes.apertadas);
+}
+function soltar(tecla, evento) {
+  luzes.apertadas.delete(tecla);
+  if (estado === 'tocando') partida.soltar(tecla, tocador.instante(evento.timeStamp));
+}
+function ativarEspecial(evento) {
+  if (estado === 'tocando') partida.ativar(tocador.instante(evento.timeStamp));
+}
+const PALHETAS = ['Enter', 'ArrowUp', 'ArrowDown'];
+// no toque, o "click" não sai com outro dedo na pista; o click fica para teclado e leitor de tela
+$('usar-especial').addEventListener('pointerdown', (evento) => { evento.preventDefault(); ativarEspecial(evento); });
+$('usar-especial').addEventListener('click', (evento) => { if (!evento.detail) ativarEspecial(evento); });
 /* Pela letra e, em teclado de outro alfabeto, pela posição da tecla. */
 function teclaDoJogo({ key, code, ctrlKey, metaKey, altKey }) {
   if (!['tocando', 'contagem'].includes(estado) || ctrlKey || metaKey || altKey) return undefined;
@@ -385,6 +405,14 @@ function teclaDoJogo({ key, code, ctrlKey, metaKey, altKey }) {
 }
 addEventListener('keydown', (evento) => {
   if (evento.key === 'Escape') pausar();
+  if (['tocando', 'contagem'].includes(estado) && !evento.ctrlKey && !evento.metaKey && !evento.altKey) {
+    const palheta = PALHETAS.includes(evento.key) || evento.key.toLowerCase() === 'm';
+    if (palheta || evento.key.toLowerCase() === 'h') {
+      evento.preventDefault(); // Enter e as setas também mexeriam na página
+      if (!evento.repeat) (palheta ? palhetar : ativarEspecial)(evento);
+      return;
+    }
+  }
   const tecla = teclaDoJogo(evento);
   if (tecla === undefined) return;
   evento.preventDefault(); // Espaço também apertaria o botão usado por último
@@ -396,24 +424,38 @@ addEventListener('keyup', (evento) => {
   const tecla = teclaDoJogo(evento);
   if (tecla === undefined) return;
   evento.preventDefault();
-  luzes.apertadas.delete(tecla);
+  soltar(tecla, evento);
 });
-addEventListener('blur', () => luzes.apertadas.clear());
+addEventListener('blur', (evento) => { for (const tecla of [...luzes.apertadas]) soltar(tecla, evento); });
 
 /* Toque: cada dedo que encosta vale uma tecla. A pista sai da posição do dedo, na largura dos alvos. */
-const dedos = new Map();
+const dedos = new Map(), andado = new Map();
+// no toque, tremer a nota longa é balançar o dedo
+addEventListener('pointermove', (evento) => {
+  const de = andado.get(evento.pointerId);
+  if (!de || estado !== 'tocando') return;
+  de.soma += Math.abs(evento.clientX - de.x) + Math.abs(evento.clientY - de.y);
+  de.x = evento.clientX;
+  de.y = evento.clientY;
+  if (de.soma < 24) return;
+  de.soma = 0;
+  if (partida.sustentando) palhetar(evento);
+});
 $('toques').addEventListener('pointerdown', (evento) => {
   const caixa = $('pista-do-jogo').getBoundingClientRect();
   const X = (evento.clientX - caixa.left - caixa.width / 2) / (caixa.width / 2) * ALVO;
   const tecla = evento.target === $('barra') ? ESPACO : Math.max(0, Math.min(4, Math.floor((X + 1) / 0.4)));
   evento.preventDefault();
   dedos.set(evento.pointerId, tecla);
+  andado.set(evento.pointerId, { x: evento.clientX, y: evento.clientY, soma: 0 });
   luzes.apertadas.add(tecla);
   apertar(tecla, evento);
 });
-for (const fim of ['pointerup', 'pointercancel']) addEventListener(fim, ({ pointerId }) => {
-  if (dedos.has(pointerId)) luzes.apertadas.delete(dedos.get(pointerId));
+for (const fim of ['pointerup', 'pointercancel']) addEventListener(fim, (evento) => {
+  const { pointerId } = evento;
+  if (dedos.has(pointerId)) soltar(dedos.get(pointerId), evento);
   dedos.delete(pointerId);
+  andado.delete(pointerId);
 });
 $('toques').addEventListener('contextmenu', (evento) => evento.preventDefault());
 document.addEventListener('visibilitychange', () => {

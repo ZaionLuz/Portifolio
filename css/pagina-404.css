@@ -217,3 +217,8 @@ html:not(.motion-reduced) .quatro{transition:fill .8s,stroke .8s}
 /* sem internet não é um 404: ficam o sol e a pista, saem os dois quatros */
 html[data-offline] .numeros .quatro{display:none}
 #guardadas:not([hidden]){display:flex;flex-wrap:wrap;justify-content:var(--lado);gap:4px 18px}
+/* especial: a segunda barrinha, o botão quando dá para usar e o multiplicador aceso enquanto dura */
+.carga i{background:#5CE1FF;transform:scaleX(0)}
+.usar-especial{pointer-events:auto;margin-top:6px;min-height:44px;padding:8px 14px;border-radius:12px;font-weight:700;color:#06222C;background:#5CE1FF}
+.usar-especial[hidden]{display:none}
+.com-especial #multiplicador{color:#5CE1FF;text-shadow:0 0 12px rgba(92,225,255,.8)}
