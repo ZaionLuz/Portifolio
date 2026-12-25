@@ -120,7 +120,7 @@
 
 })();
 (function () {
-  var V = { rota304: "assets/video/rota304.webm", barbermanager: "assets/video/barbermanager.webm", fantasy: "assets/video/fantasy.webm", seudente: "assets/video/corte-navalha.webm" };
+  var V = { rota304: "assets/video/rota304.webm", barbermanager: "assets/video/barbermanager.webm", fantasy: "assets/video/fantasy.webm" };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var touch = matchMedia("(hover: none)").matches;

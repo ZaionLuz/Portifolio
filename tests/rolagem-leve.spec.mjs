@@ -65,7 +65,7 @@ test('only the card on top plays its video, never the covered ones', async ({ pa
     for (let y = scrollY, fim = alvo(); Math.abs(fim - y) > 1;) { y += Math.max(-180, Math.min(180, fim - y)); scrollTo({ top: y, behavior: 'instant' }); await new Promise((ok) => setTimeout(ok, 45)); }
   }, id);
   const tocando = () => page.evaluate(() => [...document.querySelectorAll('.fx-vid')].filter((v) => !v.paused).map((v) => v.closest('[data-project-card]').dataset.projectCard));
-  for (const [card, esperado] of [['rota304', ['rota304']], ['fantasy', ['fantasy']], ['libras', []], ['seudente', ['seudente']], ['fantasy', ['fantasy']]]) {
+  for (const [card, esperado] of [['rota304', ['rota304']], ['fantasy', ['fantasy']], ['libras', []], ['seudente', []], ['fantasy', ['fantasy']]]) {
     await irAte(card);
     await page.waitForTimeout(700);
     expect(await tocando(), card).toEqual(esperado);
