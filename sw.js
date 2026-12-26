@@ -1,5 +1,5 @@
 /* Service worker: sem internet, mostra o jogo de ritmo da 404 com uma música já guardada. */
-var CACHE = 'zaion-offline-v16';
+var CACHE = 'zaion-offline-v17';
 var CACHE_MUSICA = 'zaion-musica'; // nome fixo: a troca de versão não apaga a música já baixada
 var SHELL = ['404.html', 'css/base.css', 'css/pagina-404.css', 'js/pagina-404.js', 'assets/favicon.svg', 'assets/fonts/geist-latin.woff2', 'assets/fonts/geist-mono-latin.woff2']
   .concat(['acervo', 'cena', 'chart', 'erros', 'faiscas', 'guardadas', 'jogo', 'midi', 'musica', 'partida', 'pasta', 'pista', 'recorde', 'sng', 'som', 'song-ini', 'sorteio', 'tempo'].map(function (n) { return 'js/jogo/' + n + '.js'; }));

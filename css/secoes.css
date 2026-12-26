@@ -210,3 +210,24 @@ html[data-theme="light"] .skill-card,html[data-theme="light"] .process-grid>li,h
 @keyframes eclipse-lua{0%{translate:-135% -22%}45%,55%{translate:0 0}100%{translate:135% 22%}}
 @keyframes eclipse-coroa{0%,25%{opacity:0;scale:.8}50%{opacity:1;scale:1.08}100%{opacity:0;scale:1}}
 @media print{.eclipse{display:none}}
+
+/* linha do tempo da faculdade: o sol anda até onde estou */
+.jornada{margin:44px 0 0}
+.jornada-trilho{position:relative;height:30px}
+.jornada-trilho::before,.jornada-trilho b{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
+.jornada-trilho b{right:30%;background:var(--brand-gradient);transform-origin:0 50%}
+.jornada-trilho span{position:absolute;inset:0 30px 0 0;translate:70% 0;pointer-events:none}
+.jornada-trilho i{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand-gradient);box-shadow:0 0 22px 4px rgba(var(--accent-rgb),.45)}
+.jornada ol{list-style:none;display:flex;justify-content:space-between;margin:12px 0 0;padding:0;font-size:13px;color:var(--muted);gap:12px}
+.jornada li strong{display:block;color:var(--text);font-size:18px}
+.jornada li:nth-child(2){position:relative;left:6%;text-align:center}
+.jornada li:last-child{text-align:right}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  html:not(.leve) .jornada-trilho span{animation:viaja linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  html:not(.leve) .jornada-trilho b{animation:enche linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+ }
+}
+@keyframes viaja{from{translate:0 0}to{translate:70% 0}}
+@keyframes enche{from{scale:0 1}to{scale:1 1}}
+@media (max-width:640px){.jornada ol{font-size:11px;gap:8px}.jornada li strong{font-size:15px}.jornada li:nth-child(2){left:0}}
