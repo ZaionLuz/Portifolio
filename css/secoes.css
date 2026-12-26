@@ -157,3 +157,45 @@ html[data-theme="light"] .skill-card,html[data-theme="light"] .process-grid>li,h
 @keyframes corre{from{translate:0 0}to{translate:-30% 0}}
 @keyframes surge{from{opacity:0;translate:0 42px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
 @keyframes cresce{from{scale:.86;opacity:.2}to{scale:1;opacity:1}}
+
+/* Sol no horizonte: de dia no tema claro, pôr do sol em neon no escuro */
+.hero-bottom,.site-footer{position:relative}
+.site-footer{isolation:isolate}
+.sol{position:absolute;right:0;bottom:100%;width:clamp(150px,22vw,310px);aspect-ratio:2/1;pointer-events:none;z-index:-1}
+.sol-astro{position:absolute;inset:0;clip-path:inset(-60% -30% 0)}
+.sol-dia,.sol-noite{position:absolute;inset:0 0 auto;aspect-ratio:1;transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1)}
+.sol-dia b,.sol-noite b{position:absolute;inset:14%;border-radius:50%}
+.sol-dia b{background:radial-gradient(circle at 40% 32%,#FFF6C9,#FFC94A 45%,#FF8A2B)}
+.sol-dia i{position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(rgba(214,92,10,.34) 0 7deg,transparent 7deg 22.5deg);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.sol-noite b{overflow:hidden;background:linear-gradient(#FFE27A,#FF7A45 30%,#FF2E93 55%,#8A1FB0);mask-image:linear-gradient(#000 0 26%,transparent 26% 28%,#000 28% 34%,transparent 34% 37%,#000 37% 41%,transparent 41% 45.5%,#000 45.5%)}
+.sol-noite::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,46,147,.42),rgba(255,46,147,0))}
+[data-theme="light"] .sol-noite,[data-theme="dark"] .sol-dia{opacity:0;translate:0 45%}
+.sol-rodape{bottom:auto;top:0;translate:0 -100%;opacity:.9}
+.sol-ceu{position:absolute;inset:-120% 0 40% -140%}
+.sol-ceu i{position:absolute;opacity:0}
+[data-theme="dark"] .sol-ceu i{width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#FFD9A8);rotate:24deg;top:8%;left:18%}
+[data-theme="dark"] .sol-ceu i+i{top:30%;left:56%;width:60px}
+[data-theme="light"] .sol-ceu i{width:96px;height:26px;border-radius:26px;background:#FFF4E6;top:34%;left:30%}
+[data-theme="light"] .sol-ceu i::before{content:"";position:absolute;left:22px;top:-15px;width:42px;height:42px;border-radius:50%;background:inherit}
+[data-theme="light"] .sol-ceu i+i{top:66%;left:62%;scale:.7}
+@media (max-width:640px){.sol{width:132px}.sol-ceu{inset:-90% 0 40% -60%}}
+@media print{.sol{display:none}}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.leve) .sol-dia i{animation:gira 40s linear infinite}
+ html:not(.leve) .sol-noite::before{animation:pulsa 4s ease-in-out infinite alternate}
+ html:not(.leve)[data-theme="dark"] .sol-ceu i{animation:cadente 7s ease-in infinite}
+ html:not(.leve)[data-theme="dark"] .sol-ceu i+i{animation-delay:3.4s}
+ html:not(.leve)[data-theme="light"] .sol-ceu i{animation:nuvem 14s ease-in-out infinite alternate;opacity:.85}
+ html:not(.leve)[data-theme="light"] .sol-ceu i+i{animation-duration:19s;animation-direction:alternate-reverse}
+ @supports (animation-timeline:view()){
+  /* o sol se põe quando a primeira tela sai e nasce de novo no rodapé */
+  html:not(.leve) .hero-bottom .sol-astro>div{animation:poente linear both;animation-timeline:scroll();animation-range:0 70vh}
+  html:not(.leve) .sol-rodape .sol-astro>div{animation:nascente linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+ }
+}
+@keyframes gira{to{rotate:360deg}}
+@keyframes pulsa{from{opacity:.55;scale:.94}to{opacity:1;scale:1.06}}
+@keyframes cadente{0%{opacity:0;translate:0 0}4%{opacity:1}16%,100%{opacity:0;translate:170px 76px}}
+@keyframes nuvem{from{translate:-24px 0}to{translate:36px 0}}
+@keyframes poente{from{transform:translateY(0)}to{transform:translateY(55%)}}
+@keyframes nascente{from{transform:translateY(60%)}to{transform:translateY(0)}}
