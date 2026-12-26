@@ -199,3 +199,14 @@ html[data-theme="light"] .skill-card,html[data-theme="light"] .process-grid>li,h
 @keyframes nuvem{from{translate:-24px 0}to{translate:36px 0}}
 @keyframes poente{from{transform:translateY(0)}to{transform:translateY(55%)}}
 @keyframes nascente{from{transform:translateY(60%)}to{transform:translateY(0)}}
+
+/* eclipse na troca de tema: a lua atravessa o sol no meio da tela */
+.eclipse{position:fixed;left:50%;top:42%;translate:-50% -50%;width:min(44vw,260px);aspect-ratio:1;z-index:1200;pointer-events:none;animation:eclipse-vida 1.8s ease both}
+.eclipse i,.eclipse b{position:absolute;inset:0;border-radius:50%}
+.eclipse i{background:var(--brand-gradient)}
+.eclipse::before{content:"";position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--accent-rgb),.55),transparent);animation:eclipse-coroa 1.8s ease both}
+.eclipse b{inset:3%;background:#200B2B;animation:eclipse-lua 1.8s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes eclipse-vida{0%{opacity:0;scale:.7}12%,82%{opacity:1;scale:1}100%{opacity:0;scale:1.12}}
+@keyframes eclipse-lua{0%{translate:-135% -22%}45%,55%{translate:0 0}100%{translate:135% 22%}}
+@keyframes eclipse-coroa{0%,25%{opacity:0;scale:.8}50%{opacity:1;scale:1.08}100%{opacity:0;scale:1}}
+@media print{.eclipse{display:none}}

@@ -14,3 +14,15 @@ test('the sun follows the theme and stays still with reduced motion', async ({ p
   expect(await page.locator('.hero-bottom .sol-dia i').evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
   await expect(page.locator('.sol-rodape')).toHaveCount(1);
 });
+
+test.describe('eclipse', () => {
+  test.use({ reducedMotion: 'no-preference', contextOptions: { reducedMotion: 'no-preference' } });
+  test('plays once when the theme changes and then leaves the page', async ({ page }) => {
+    await page.goto(BASE + 'index.html');
+    await expect(page.locator('html.fx-ready')).toHaveCount(1);
+    await expect(page.locator('.eclipse')).toHaveCount(0);
+    await page.locator('#theme-toggle').click();
+    await expect(page.locator('.eclipse')).toHaveCount(1);
+    await expect(page.locator('.eclipse')).toHaveCount(0, { timeout: 8000 });
+  });
+});
